@@ -2092,5 +2092,17 @@
 })();
 </script>
 <!-- /instalar-app -->
+<script>
+/* auto-actualizar */
+(function(){
+  var inter=false, et=null, busy=false;
+  ['pointerdown','keydown','input','touchstart'].forEach(function(e){addEventListener(e,function(){inter=true},true)});
+  function get(){return fetch('sw.js',{method:'HEAD',cache:'no-store'}).then(function(r){return r.headers.get('etag')||r.headers.get('last-modified')}).catch(function(){return null})}
+  function chk(){ if(busy)return; busy=true; get().then(function(v){busy=false; if(!v)return; if(et===null){et=v;return} if(v!==et&&!inter){location.reload()}})}
+  get().then(function(v){ if(et===null) et=v; });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ inter=false; chk(); } });
+  addEventListener('pageshow',chk);
+})();
+</script>
 </body>
 </html>
