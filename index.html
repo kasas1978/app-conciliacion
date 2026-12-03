@@ -2060,7 +2060,6 @@
 <!-- instalar-app -->
 <script>
 (function(){
-  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
   var st = document.createElement('style');
   st.textContent = '#ia-btn{display:block;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#7c3aed,#f97316);color:#fff;border:0;border-radius:0;padding:11px 12px;text-align:center;font:700 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}'
   + '#ia-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}'
@@ -2088,7 +2087,6 @@
   b.onclick = function(){ o.classList.add('on'); };
   o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
   o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
-  window.addEventListener('appinstalled', function(){ b.remove(); o.remove(); });
 })();
 </script>
 <!-- /instalar-app -->
