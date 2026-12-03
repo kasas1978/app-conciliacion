@@ -2085,6 +2085,7 @@
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp = e; go.style.display = 'block'; });
   go.onclick = function(){ if (dp) { dp.prompt(); dp = null; go.style.display = 'none'; o.classList.remove('on'); } };
   b.onclick = function(){ o.classList.add('on'); };
+  if (!(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone)) setTimeout(function(){ o.classList.add('on'); }, 600);
   o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
   o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
 })();
@@ -2105,7 +2106,7 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-03',items:["La app se actualiza sola al abrirla.", "Nuevo botón <b>«Instala esta app»</b> arriba, con los pasos para instalarla en Android e iPhone."]};
+  var NOV={id:'2026-12-03b',items:['Al abrir la web sale un aviso de cómo instalar la app, hasta que la instales.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
