@@ -700,8 +700,9 @@
             <li>Sin tiempo mínimo.</li>
             <li>2 primeros meses con SUELDO ÍNTEGRO del último destino.</li>
             <li>Reserva destino 6 meses. Los 6 primeros meses computan para tiempo de servicios, ascensos, trienios y derechos pasivos. A efectos de Seguridad Social, solo cotizan los 2 meses retribuidos.</li>
-            <li>Prorrogable por periodos de 3 meses, hasta un máximo de 18, si las actuaciones judiciales lo exigen.</li>
+            <li>Si las actuaciones judiciales lo exigen, la <strong>reserva del destino y su cómputo</strong> (los 6 primeros meses) se pueden prorrogar por periodos de 3 meses, hasta un máximo de 18.</li>
         </ul>
+        <p class="fuente">RD 1111/2015 art. 30.5 a 30.7</p>
     </div>
 </section>
 
@@ -749,7 +750,7 @@
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Derecho:</strong> 1 día de descanso por guardias, servicios o instrucción continuada de 24h o más ininterrumpidas. <strong class="text-tactical-orange font-bold">NO POSTERGABLE:</strong> el día inmediatamente posterior o, si la actividad acaba en víspera de festivo o no laborable, el primer día laborable.</li>
+            <li><strong>Derecho:</strong> 1 día de descanso por guardias, servicios o instrucción continuada de 24h o más ininterrumpidas. <strong class="text-tactical-orange font-bold">NO POSTERGABLE:</strong> el día inmediatamente posterior o, si la actividad acaba en víspera de festivo o no laborable, el primer día laborable. La Orden dice que se disfruta según las necesidades del servicio, pero por su finalidad de recuperación no se puede retrasar. <span class="text-gray-400">(Art. 11.1 ODEF 1363/2016 · Criterio DIGENPER 12/02/2020)</span></li>
         </ul>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -946,7 +947,7 @@
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
             <li><strong>Reducción Jornada:</strong> Si se reduce 1/3 o menos, <strong class="text-tactical-orange">NO pierde sueldo</strong>.</li>
-            <li><strong>Excedencia:</strong> Sin tiempo mínimo previo ni permanencia mínima. 2 primeros meses cobrando 100%. Los 6 primeros meses computan para tiempo de servicios, ascenso, reserva de destino, trienios y derechos pasivos (para la Seguridad Social solo cotizan los 2 meses retribuidos). Prorrogable de 3 en 3 meses, hasta un máximo de 18.</li>
+            <li><strong>Excedencia:</strong> Sin tiempo mínimo previo ni permanencia mínima. 2 primeros meses cobrando 100%. Los 6 primeros meses computan para tiempo de servicios, ascenso, reserva de destino, trienios y derechos pasivos (para la Seguridad Social solo cotizan los 2 meses retribuidos). Si las actuaciones judiciales lo exigen, la reserva del destino y su cómputo se prorrogan de 3 en 3 meses, hasta un máximo de 18 (RD 1111/2015 art. 30.6).</li>
             <li><strong>Faltas de asistencia:</strong> justificadas en el tiempo y las condiciones que determinen los servicios sociales o de salud.</li>
         </ul>
     </div>
@@ -1084,7 +1085,7 @@
         <input type="number" id="clHijos" class="calc-input" min="1" max="8" value="1" inputmode="numeric" oninput="calcLactancia()">
         <label class="calc-label" for="clFestivos">Festivos entre semana en ese periodo (calendario de tu localidad)</label>
         <input type="number" id="clFestivos" class="calc-input" min="0" value="0" inputmode="numeric" oninput="calcLactancia()">
-        <label class="calc-label" for="clVac">Días de vacaciones que restar (por defecto, las de un año: 22 o más según antigüedad)</label>
+        <label class="calc-label" for="clVac">Días de vacaciones de un año (22 o más según antigüedad; la guía los resta enteros)</label>
         <input type="number" id="clVac" class="calc-input" min="0" value="22" inputmode="numeric" oninput="calcLactancia()">
         <label class="calc-label" for="clOtros">Días laborables de asuntos particulares u otros permisos ya disfrutados desde el nacimiento</label>
         <input type="number" id="clOtros" class="calc-input" min="0" value="0" inputmode="numeric" oninput="calcLactancia()">
@@ -1341,7 +1342,9 @@
     }
 
     window.addEventListener('popstate', function (e) {
-        const id = e.state && e.state.pantalla;
+        // Sin estado guardado (dirección cambiada a mano), manda la parte de la dirección tras #
+        const id = e.state ? e.state.pantalla : location.hash.replace('#', '');
+        if (!e.state && esPantalla(id)) history.replaceState({ pantalla: id }, '', '#' + id);
         if (esPantalla(id)) { mostrarPantalla(id); return; }
         // Si se vuelve a un punto sin búsqueda, se quita la búsqueda (volver a empezar)
         const campo = document.getElementById('buscador');
@@ -1715,9 +1718,6 @@
         const dias = Math.max(0, laborables - festivos - vac - otros);
         const horas = dias * hijos; // 1 hora por día laborable, que aumenta en proporción si son varios hijos (norma 8ª)
         const diasAcum = horas / horasDia;
-        // Parte de las vacaciones anuales que corresponde al periodo (solo como referencia)
-        const diasPeriodo = Math.round((ultimoDia - fin) / 86400000);
-        const vacProp = Math.round(vac * diasPeriodo / 365);
 
         let html = '<p class="calc-total">' + Math.floor(diasAcum) + ' <span>jornadas completas</span></p>';
         html += filaResultado('Días laborables (L-V) tras el permiso', laborables);
@@ -1733,7 +1733,6 @@
         html += filaResultado('÷ ' + String(horasDia).replace('.', ',') + ' h/día', diasAcum.toFixed(2).replace('.', ',') + ' días');
         html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">'
             + '<li>Se disfruta a continuación del permiso por nacimiento, sin fraccionar, y decae el ' + fmt(ultimoDia) + ' (víspera de que cumpla 12 meses).</li>'
-            + (vacProp < vac ? '<li>Se restan las vacaciones de un año entero. Si tu unidad solo resta la parte del periodo (unos ' + vacProp + ' días), pon esa cifra en «Días de vacaciones que restar».</li>' : '')
             + (hijos > 1 ? '<li>Con varios hijos, la hora diaria aumenta en proporción (norma 8ª). Confirma con tu unidad cómo lo aplica en la acumulada.</li>' : '')
             + '<li>Cálculo orientativo: tu unidad lo hará con el calendario laboral de tu localidad de destino. Pregunta cómo redondea la fracción de día.</li>'
             + '<li>Exonera de guardias hasta que se agota el periodo acumulado.</li></ul>';
@@ -2168,7 +2167,7 @@
   b.onclick = function(){ o.classList.add('on'); };
   // La ventana se abre sola una única vez, en la primera visita; después, con la barra de arriba
   // Quien ya usaba la app (tiene guardada la ayuda) no la ve de golpe junto a «Novedades»
-  var visto = null; try { visto = localStorage.getItem('instalarVistoAJ') || localStorage.getItem('ayudaVistaAJ'); } catch (e) {}
+  var visto = null; try { visto = ['instalarVistoAJ','ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){ return localStorage.getItem(k) !== null; }); } catch (e) {}
   if (!instalada && !visto) setTimeout(function(){ o.classList.add('on'); try { localStorage.setItem('instalarVistoAJ', '1'); } catch (e) {} }, 600);
   o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
   o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
@@ -2197,9 +2196,11 @@
     'Arreglados la calculadora de fallecimiento al quitar el desplazamiento y las ventanas que salían a la vez al abrir la app.',
     'Aclarados los textos de excedencias (qué cuenta como tiempo de servicio) y del resumen de guardias.',
     'Nuevo apartado 8.1 (excedencia por servicios en el sector público), marco legal actualizado (jornada de 35 h para militares) y el buscador encuentra «paternidad» y «maternidad».',
-    'En iPhone ya no se amplía la pantalla al escribir, y la calculadora de adopción también enlaza con la de lactancia.']};
+    'En iPhone ya no se amplía la pantalla al escribir, y la calculadora de adopción también enlaza con la de lactancia.',
+    'Violencia de género: aclarado que lo que se prorroga hasta 18 meses es la reserva del destino, no la excedencia.']};
   var key='novedades-'+location.host, last=null, usuario=null;
-  try{last=localStorage.getItem(key); usuario=localStorage.getItem('ayudaVistaAJ')}catch(e){}
+  // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
+  try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
   if(last===NOV.id) return;
   // Primera visita: no hay nada «nuevo» que contar; se marca como visto
   if(last===null&&usuario===null){try{localStorage.setItem(key,NOV.id)}catch(e){} return;}
