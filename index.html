@@ -39,14 +39,14 @@
         .fuente { margin-top: 0.75rem; font-size: 0.7rem; color: #a0aec0; font-style: italic; border-top: 1px dashed #4a5568; padding-top: 0.4rem; }
         mark.resaltado { background-color: #ff8c00; color: #000; padding: 0 2px; border-radius: 2px; }
         .calc-label { display: block; font-size: 0.75rem; color: #cbd5e0; margin-top: 0.75rem; margin-bottom: 0.25rem; }
-        .calc-input { width: 100%; padding: 0.55rem; border-radius: 4px; color: #000; font-weight: bold; font-size: 0.9rem; background: #fff; }
+        .calc-input { width: 100%; padding: 0.55rem; border-radius: 4px; color: #000; font-weight: bold; font-size: 1rem; background: #fff; }
         .calc-resultado { margin-top: 1rem; background-color: #2d2b55; padding: 0.75rem; border-radius: 6px; }
         .calc-total { font-size: 1.6rem; font-weight: bold; color: #ff8c00; text-align: center; margin-bottom: 0.5rem; }
         .calc-total span { font-size: 0.8rem; color: #fff; }
         .calc-fila { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.8rem; padding: 0.3rem 0; border-bottom: 1px solid #3f3d6b; }
         .calc-fila strong { text-align: right; color: #fff; }
         .calc-enlace { margin-top: 0.75rem; width: 100%; background: #ff8c00; color: #000; font-weight: bold; padding: 0.5rem; border-radius: 4px; font-size: 0.8rem; }
-        .cd-anio { color: #000; font-weight: bold; font-size: 0.8rem; padding: 0.2rem 0.4rem; border-radius: 4px; background: #fff; }
+        .cd-anio { color: #000; font-weight: bold; font-size: 1rem; padding: 0.2rem 0.4rem; border-radius: 4px; background: #fff; }
         .cd-barra { height: 8px; background: #1a1a2e; border-radius: 4px; overflow: hidden; margin-top: 0.25rem; }
         .cd-barra div { height: 100%; background: #ff8c00; transition: width 0.2s; }
         .cd-barra div.cd-lleno { background: #f87171; }
@@ -72,7 +72,8 @@
         #cabecera > .flex { margin-bottom: 0; }
         #tituloHeader h1 { font-size: 1.05rem; }
         #contenedorBuscador { margin-top: 0.4rem; }
-        #buscador { padding-right: 2.4rem; }
+        /* 16 px como mínimo: con menos, el iPhone amplía la pantalla al tocar el campo */
+        #buscador { padding-right: 2.4rem; font-size: 1rem; }
         #chipsBusca { margin-top: 0.4rem; }
         .btn-limpiar { position: absolute; top: 0; bottom: 0; right: 0; width: 2.4rem; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; color: #374151; background: transparent; border: 0; }
         .btn-limpiar.hidden { display: none; }
@@ -148,12 +149,12 @@
 <!-- MENÚ PRINCIPAL -->
 <main id="menuPrincipal" class="p-4 fade-in">
     <div class="space-y-3" id="listaMenu">
-        <button data-keywords="calculadoras calcular dias permiso fallecimiento enfermedad grave hospitalizacion nacimiento adopcion fechas semanas lactancia acumulada jornadas descansos guardias jic do da dpp tope 10 dias contador actividades preparacion sueldo nomina retribuciones cobro descuento paga extra anexo ii reduccion jornada" onclick="abrirPantalla('pantalla_calc')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>🧮 Calculadoras de Permisos<small class="menu-sub">Calcula tus días y fechas de permiso, tu sueldo con reducción y lleva la cuenta de descansos</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="calculadoras calcular dias permiso fallecimiento enfermedad grave hospitalizacion nacimiento adopcion fechas semanas lactancia acumulada paternidad maternidad jornadas descansos guardias jic do da dpp tope 10 dias contador actividades preparacion sueldo nomina retribuciones cobro descuento paga extra anexo ii reduccion jornada" onclick="abrirPantalla('pantalla_calc')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>🧮 Calculadoras de Permisos<small class="menu-sub">Calcula tus días y fechas de permiso, tu sueldo con reducción y lleva la cuenta de descansos</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="anexo i anexo 1 tabla dias normas primera segunda tercera cuarta quinta sexta septima octava novena resumen orden def 253 2015 cuantos dias plazos" onclick="abrirPantalla('pantalla_anexo')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>📋 Anexo I: Tabla Rápida de Días<small class="menu-sub">Todos los días de cada permiso de un vistazo (normas 1ª a 9ª)</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="consideraciones generales necesidades servicio silencio administrativo vacaciones permisos reducciones licencias recursos computo plazos respuesta contestar resolver jefe acreditacion justificante documentacion" onclick="abrirPantalla('pantalla1')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>1. Consideraciones Generales<small class="menu-sub">Cómo y dónde se piden vacaciones, permisos y reducciones</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="vacaciones dias anuales antiguedad trienios aplazamiento interrupcion verano estival incapacidad baja extranjero compensacion" onclick="abrirPantalla('pantalla2')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>2. Vacaciones<small class="menu-sub">Cuántos días tienes y cuándo se pueden aplazar o interrumpir</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="permisos asuntos particulares propios moscosos accidente enfermedad grave cirugia fallecimiento traslado mudanza deber inexcusable ausencia indispuesto indisposicion sin baja malo enfermedad propia 4 dias az dias az" onclick="abrirPantalla('pantalla3')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>3. Permisos Generales<small class="menu-sub">Asuntos propios, enfermedad, fallecimiento y otros permisos</small></span><span class="text-tactical-orange">❯</span></button>
-        <button data-keywords="conciliacion nacimiento parto adopcion acogimiento guarda tutela internacional lactancia permiso parental matrimonio boda pareja hecho fecundacion prenatales medicos prematuros gestacion embarazo organos donacion monoparental" onclick="abrirPantalla('pantalla4')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>4. Conciliación y Nacimiento<small class="menu-sub">Boda, nacimiento, adopción, gestación, lactancia y parental</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="conciliacion nacimiento paternidad maternidad permiso de paternidad permiso de maternidad bebe hijo parto adopcion acogimiento guarda tutela internacional lactancia permiso parental matrimonio boda pareja hecho fecundacion prenatales medicos prematuros gestacion embarazo organos donacion monoparental" onclick="abrirPantalla('pantalla4')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>4. Conciliación y Nacimiento<small class="menu-sub">Boda, nacimiento, adopción, gestación, lactancia y parental</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="reduccion jornada enfermedad muy grave cuidado menores guarda legal discapacidad cancer prematuros hospitalizados exoneracion guardias custodia compartida monoparental mayores terrorismo" onclick="abrirPantalla('pantalla5')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>5. Reducción de Jornada<small class="menu-sub">Reducir la jornada por hijos o familiares y qué libra de guardias</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="licencias asuntos propios estudios meses sin retribucion sueldo formativas mtm" onclick="abrirPantalla('pantalla6')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>6. Licencias<small class="menu-sub">Asuntos propios sin sueldo y licencia por estudios</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="apoyo formacion examenes cursos mtm temporales empleo academico" onclick="abrirPantalla('pantalla7')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>7. Apoyo a la Formación<small class="menu-sub">Permisos para exámenes y cursos</small></span><span class="text-tactical-orange">❯</span></button>
@@ -248,7 +249,7 @@
             <tr><td>Hijo con cáncer o enfermedad grave</td><td>1 día hábil</td></tr>
             <tr><td>Guarda legal de hijo menor de 12 años</td><td>10 días hábiles</td></tr>
             <tr><td>Cuidado de mayor o persona con discapacidad</td><td>10 días hábiles</td></tr>
-            <tr><td>Pareja en operación, despliegue o misión</td><td>10 días hábiles</td></tr>
+            <tr><td>Otro progenitor militar en operación, despliegue o misión</td><td>10 días hábiles</td></tr>
             <tr><td>Víctimas del terrorismo</td><td>10 días hábiles</td></tr>
         </table>
         <div class="faq-box">
@@ -424,19 +425,20 @@
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Matrimonio/Pareja Hecho:</strong> 15 días naturales continuados. Si el servicio lo permite, pueden <strong>desplazarse</strong> (no fraccionarse): disfrutarse más tarde, justo antes del hecho causante o parte antes y parte después, pero siempre como 15 días naturales seguidos.</li>
+            <li><strong>Matrimonio/Pareja Hecho:</strong> 15 días naturales continuados. Si el servicio lo permite, pueden <strong>desplazarse</strong> (no fraccionarse): disfrutarse más tarde, justo antes del hecho causante o parte antes y parte después, pero siempre como 15 días naturales seguidos. <span class="text-gray-400">(La Orden solo fija «quince días»; lo de desplazarlos es un criterio de aplicación de la guía: confírmalo con tu unidad.)</span></li>
             <li><strong>Fecundación Asistida:</strong> Tiempo necesario dentro de la jornada.</li>
             <li><strong>Exámenes Prenatales:</strong> Tiempo necesario (aplica a embarazada y a su cónyuge o pareja militar). En adopción/acogimiento: tiempo indispensable para sesiones informativas e informes psicológicos y sociales previos a la idoneidad.</li>
             <li><strong>Personas Dependientes:</strong> Tiempo indispensable para reuniones de coordinación en su centro educativo, acompañarlo a apoyo sanitario o social, o gestiones administrativas ligadas a la discapacidad.</li>
             <li><strong>Donación de órganos:</strong> Tiempo indispensable para actos preparatorios.</li>
         </ul>
+        <p class="fuente">ODEF 253/2015 art. 7.a a 7.d y 7.k · norma 5ª anexo I</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Nacimiento y Adopción</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
-        <p class="mb-2"><strong>19 semanas</strong> totales (32 en monoparentales). Derecho individual.</p>
+        <p class="mb-2"><strong>19 semanas</strong> totales (32 en monoparentales). Derecho individual. Sustituye a los antiguos permisos de maternidad y paternidad.</p>
         <ul class="list-disc pl-5 space-y-2 mb-3">
             <li><strong>6 semanas obligatorias:</strong> ininterrumpidas tras el parto/resolución.</li>
             <li><strong>11 semanas voluntarias:</strong> (22 si monoparental) periodos semanales hasta 12 meses. Preaviso 15 días.</li>
@@ -659,7 +661,17 @@
         <p class="text-xs text-gray-300">Por regla general, en las excedencias queda en suspenso la condición militar y no se cobra sueldo. Lo que cuenta como tiempo de servicio depende de cada tipo: mira cada apartado (cuidado de familiares y violencia de género tienen reglas propias).</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
-        <span>8.3 Interés Particular</span><span class="chevron text-tactical-orange text-lg">▼</span>
+        <span>8.1 Servicios en el Sector Público</span><span class="chevron text-tactical-orange text-lg">▼</span>
+    </button>
+    <div class="accordion-content">
+        <ul class="list-disc pl-5 space-y-2 text-sm">
+            <li><strong>Cuándo:</strong> el militar de carrera pasa a esta excedencia si entra en servicio activo en otro cuerpo o escala de cualquier Administración Pública, o pasa a trabajar en ellas o en organismos o entidades del sector público, y no le corresponde quedar en servicio activo, servicios especiales o servicio en la Administración civil.</li>
+            <li><strong>Tiempos mínimos:</strong> como en la de interés particular, se exigen tiempos mínimos de servicio; si no se cumplen, hay que resarcir al Estado.</li>
+        </ul>
+        <p class="fuente">Ley 39/2007 art. 110.2 · RD 1111/2015 art. 26</p>
+    </div>
+    <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
+        <span>8.2 Interés Particular</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <p class="text-sm text-gray-300">Tiempos mínimos de servicio: Oficiales Cuerpos Generales (8 años); Oficiales de Intendencia, Ingenieros y Cuerpos Comunes, y Suboficiales (5 años); Tropa de carrera y MTM L.D. (2 años). Pilotos y Medicina con grado en centro militar (12 años). Si no se cumplen, hay que resarcir al Estado.</p>
@@ -671,7 +683,7 @@
         </div>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
-        <span>8.4 y 8.5 Familiares</span><span class="chevron text-tactical-orange text-lg">▼</span>
+        <span>8.3 Familiares (Agrupación y Cuidado)</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
@@ -681,7 +693,7 @@
         <p class="fuente">RD 1111/2015 art. 27-29 · Guía pág. 60-65</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
-        <span>8.6 Violencia Género / Sexual</span><span class="chevron text-tactical-orange text-lg">▼</span>
+        <span>8.4 Violencia Género / Sexual</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
@@ -698,7 +710,7 @@
     <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">9. MEDIDAS DE JORNADA</h2>
     <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange mt-4">
         <p class="text-sm font-bold">Jornada Habitual:</p>
-        <p class="text-xs text-gray-300 mt-1">General = 35 h/sem (promedio anual de 1.533 horas). Especial Dedicación = 37,5 h/sem. Pausa de 30 min = Trabajo efectivo.</p>
+        <p class="text-xs text-gray-300 mt-1">General = 35 h/sem (promedio anual de 1.533 horas), desde el 10/10/2026 (Orden DEF/1064/2026). Especial Dedicación = 37,5 h/sem. En jornada continuada, la pausa de 30 min cuenta como trabajo efectivo; en jornada de mañana y tarde, la interrupción para comer (mínimo media hora) <strong>no</strong> cuenta.</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>9.2 Jornada de Verano</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -722,7 +734,7 @@
             <li>La flexibilidad <strong>no reduce sueldo</strong> (se cumple la jornada completa) y puede pedirse solo para algunos días de la semana.</li>
             <li><strong>Familia lejos del destino (Ejército de Tierra):</strong> si tu familia vive en otra localidad y la distancia no te permite incorporarte a tiempo, puedes tener un horario distinto el lunes, el viernes o ambos, completando las horas semanales el resto de la semana (sin contar la comida). Siempre que lo permitan las necesidades del servicio; lo conceden los Mandos de Primer Nivel. <span class="text-gray-400">(Orientaciones ET ODEF 1363/2016, apdo. 6)</span></li>
         </ul>
-        <p class="fuente">ODEF 1363/2016 art. 7-9 · Guía pág. 67-72</p>
+        <p class="fuente">ODEF 1363/2016 art. 7-9 (modificada por la Orden DEF/1064/2026) · Guía pág. 67-72</p>
     </div>
 </section>
 
@@ -741,7 +753,7 @@
         </ul>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
-        <span>10.3 Descansos Adicionales</span><span class="chevron text-tactical-orange text-lg">▼</span>
+        <span>10.2 Descansos Adicionales</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
@@ -756,7 +768,7 @@
         </div>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
-        <span>10.4 y 10.5 Misiones y Prolongación</span><span class="chevron text-tactical-orange text-lg">▼</span>
+        <span>10.3 Misiones y Prolongación</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2 text-sm">
@@ -949,9 +961,9 @@
     <div class="accordion-content">
         <p class="text-sm text-gray-300">Recopilatorio de medidas operativas en Z.O.:</p>
         <ul class="list-disc pl-5 space-y-2 mt-2">
-            <li>Aplazamiento de Comisiones en el exterior (Punto 11.3).</li>
-            <li>Reducción Jornada y exoneración de guardias para quien se queda a cargo de menores si la pareja despliega (Punto 5.2).</li>
-            <li>Descansos acumulables post-misión (Punto 10.4).</li>
+            <li>Aplazamiento de comisiones en el exterior. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla11')">Ver en 11. Parejas ❯</button></li>
+            <li>Reducción de jornada y exoneración de guardias para quien se queda a cargo de menores de 12 años si el otro progenitor militar despliega. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla5')">Ver en 5. Reducción ❯</button></li>
+            <li>Descansos al terminar la misión. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla10')">Ver en 10. Descansos ❯</button></li>
             <li><strong>Permiso por nacimiento o adopción:</strong> si por estar comisionado en una misión internacional no pudiste disfrutarlo, lo disfrutas a la vuelta, sin perder el resto de permisos (normas 6ª, 7ª y 7ª bis del Anexo I).</li>
             <li><strong>Vacaciones y asuntos particulares:</strong> si no pudiste cogerlos en el año por razones operativas justificadas, puedes disfrutarlos en el primer semestre del año siguiente (art. 5.8 y 6.a).</li>
             <li>La concesión y disfrute de permisos durante operaciones en el exterior los regula el JEMAD (disposición final cuarta).</li>
@@ -1191,12 +1203,14 @@
             <li>Ley 39/2015 (Procedimiento Administrativo Común).</li>
             <li>RDL 5/2015 (Estatuto Básico del Empleado Público).</li>
             <li>Real Decreto 456/2011 (Reglamento de destinos).</li>
-            <li>Real Decreto 1111/2015 (Situaciones administrativas).</li>
+            <li>Real Decreto 1111/2015 (Situaciones administrativas), modificado por el Real Decreto 46/2025 (excedencia por interés particular).</li>
             <li>Orden Ministerial 76/2011 (Destinos y comisiones de servicio).</li>
-            <li>Orden DEF/253/2015 (Vacaciones, permisos y licencias). <a class="text-tactical-orange underline" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-1620" target="_blank" rel="noopener noreferrer">Texto consolidado en el BOE</a> (última modificación: 31/07/2026).</li>
-            <li>Orden DEF/1363/2016 (Jornada y horario habitual).</li>
+            <li>Orden DEF/253/2015 (Vacaciones, permisos y licencias). <a class="text-tactical-orange underline" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-1620" target="_blank" rel="noopener noreferrer">Texto consolidado en el BOE</a> (última modificación: 31/07/2026, por la Orden DEF/787/2026).</li>
+            <li>Orden DEF/1363/2016 (Jornada y horario habitual), modificada por la Orden DEF/1064/2026 (jornada de 35 horas para los militares, en vigor desde el 10/10/2026).</li>
             <li>Orden DEF/111/2019 (Observatorio Militar para la Igualdad).</li>
-            <li>Resolución de 14 de abril de 2026, SEFP (jornada y horarios AGE).</li>
+            <li>Resolución de 14 de abril de 2026, SEFP (jornada y horarios del personal civil de la AGE; no se aplica directamente a los militares).</li>
+            <li>Real Decreto-ley 9/2025 (ampliación del permiso de nacimiento y cuidado).</li>
+            <li>Instrucción 1/2013 SEDEF (bajas temporales para el servicio).</li>
             <li>Criterios vigentes SUBDEF, DIGENPER y DGFP.</li>
         </ul>
         <h3 class="text-tactical-orange font-bold mb-2 uppercase border-t border-gray-600 pt-3">Consultas oficiales</h3>
@@ -1262,7 +1276,7 @@
         ajustarAlturaCabecera();
         // Si la URL trae una pantalla (#pantalla3), se abre directamente
         const inicial = location.hash.replace('#', '');
-        if (inicial && document.getElementById(inicial)) {
+        if (esPantalla(inicial)) {
             history.replaceState({ pantalla: inicial }, '', '#' + inicial);
             mostrarPantalla(inicial);
         } else {
@@ -1306,8 +1320,14 @@
     }
 
     // 3. NAVEGACIÓN (con historial: el botón "atrás" del móvil vuelve al menú)
+    // Solo se abren pantallas de verdad (un enlace a #buscador, por ejemplo, deja ver el menú)
+    function esPantalla(id) {
+        const el = id ? document.getElementById(id) : null;
+        return !!(el && el.classList.contains('pantalla-detalle'));
+    }
+
     function abrirPantalla(idPantalla) {
-        if (!document.getElementById(idPantalla)) return;
+        if (!esPantalla(idPantalla)) return;
         history.pushState({ pantalla: idPantalla }, '', '#' + idPantalla);
         mostrarPantalla(idPantalla);
     }
@@ -1322,7 +1342,7 @@
 
     window.addEventListener('popstate', function (e) {
         const id = e.state && e.state.pantalla;
-        if (id && document.getElementById(id)) { mostrarPantalla(id); return; }
+        if (esPantalla(id)) { mostrarPantalla(id); return; }
         // Si se vuelve a un punto sin búsqueda, se quita la búsqueda (volver a empezar)
         const campo = document.getElementById('buscador');
         if (!(e.state && e.state.busqueda) && campo.value !== '') {
@@ -1641,7 +1661,9 @@
         if (adopcion) notas.push('Adopción internacional con desplazamiento: hasta 2 meses más (solo retribuciones básicas) y puede empezar hasta 4 semanas antes de la resolución.');
         notas.push('Las ' + finales + ' semanas finales se aplican a hechos causantes desde el 2/8/2024.');
         html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">' + notas.map(n => '<li>' + n + '</li>').join('') + '</ul>';
-        if (!adopcion) html += '<button type="button" class="calc-enlace" onclick="pasarALactancia()">Usar estas fechas en la calculadora de lactancia ❯</button>';
+        html += '<button type="button" class="calc-enlace" onclick="pasarALactancia()">' + (adopcion
+            ? 'Usar la fecha de fin en la calculadora de lactancia (si el menor tiene menos de 12 meses) ❯'
+            : 'Usar estas fechas en la calculadora de lactancia ❯') + '</button>';
         res.innerHTML = html;
     }
 
@@ -1651,9 +1673,11 @@
         const mono = document.getElementById('cnMono').checked;
         const disc = document.getElementById('cnDisc').checked;
         const hijos = Math.max(1, Math.round(numero('cnHijos', 1)));
-        const hosp = Math.min(Math.round(numero('cnHosp', 0)), 91);
+        const adopcion = document.getElementById('cnTipo').value === 'adopcion';
+        const hosp = adopcion ? 0 : Math.min(Math.round(numero('cnHosp', 0)), 91);
         const dias = (6 + (mono ? 22 : 11) + (disc ? 2 : 0) + (hijos - 1)) * 7 + hosp;
-        document.getElementById('clNac').value = aISO(inicio);
+        // En adopción la fecha de inicio es la de la resolución: la de nacimiento del menor la pone el usuario
+        document.getElementById('clNac').value = adopcion ? '' : aISO(inicio);
         document.getElementById('clFin').value = aISO(sumarDias(inicio, dias - 1));
         document.getElementById('clHijos').value = hijos;
         calcLactancia();
@@ -1661,6 +1685,7 @@
         cambiarAcordeon(btnLact, true);
         actualizarBotonExpandir();
         btnLact.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (adopcion) document.getElementById('clNac').focus({ preventScroll: true });
     }
 
     // 7.3 Lactancia acumulada
@@ -2170,7 +2195,9 @@
     'Lactancia acumulada: ahora tiene en cuenta el número de hijos (parto o adopción múltiple).',
     'Descansos por JIC: puedes indicar cuántos días dura y la fecha del descanso sale bien.',
     'Arreglados la calculadora de fallecimiento al quitar el desplazamiento y las ventanas que salían a la vez al abrir la app.',
-    'Aclarados los textos de excedencias (qué cuenta como tiempo de servicio) y del resumen de guardias.']};
+    'Aclarados los textos de excedencias (qué cuenta como tiempo de servicio) y del resumen de guardias.',
+    'Nuevo apartado 8.1 (excedencia por servicios en el sector público), marco legal actualizado (jornada de 35 h para militares) y el buscador encuentra «paternidad» y «maternidad».',
+    'En iPhone ya no se amplía la pantalla al escribir, y la calculadora de adopción también enlaza con la de lactancia.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   try{last=localStorage.getItem(key); usuario=localStorage.getItem('ayudaVistaAJ')}catch(e){}
   if(last===NOV.id) return;
