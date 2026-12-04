@@ -39,3 +39,9 @@ La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`
 - Calendario: `eventosCal[clave]` + `descargarICS(clave, nombre)`. Copia del contador: `exportarDescansos()` / `importarDescansos()`.
 - Botón «Compartir» de la cabecera: `compartirPantalla()`. Días por antigüedad: `diasVacaciones()` y `diasAP()`.
 - Cabecera con el degradado común (#7e22ce → #f97316) y theme_color #7e22ce. Fuente de contenido: Guía de Conciliación de noviembre de 2026 (en el Drive del propietario).
+
+## Cambios v31 (05/12/2026)
+- Calculadora de fallecimiento/enfermedad: `cfGrado` tiene varias opciones con el mismo valor (`1`, `2`, `conviviente`, `no` = 3er grado o más).
+- `irACalc(idBoton)` abre una calculadora concreta; `recordatorioEnero()` descarga el .ics del 31 de enero (botón `btnRecordatorio` de la calculadora de antigüedad).
+- `MS_TIPOS`: el 6º elemento, si existe, sustituye al destinatario (excedencia → Subsecretario de Defensa).
+- Numeración de las pantallas 8 y 10 igualada a la de la guía. Los 6 días se llaman siempre «asuntos particulares»; «asuntos propios» es solo la licencia sin sueldo.
