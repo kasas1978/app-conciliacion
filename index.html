@@ -1426,12 +1426,12 @@
             const pantalla = document.getElementById(id);
             const apartados = pantalla ? [...pantalla.querySelectorAll('.acordeon-btn')].map(b => ({
                 titulo: b.querySelector('span').textContent.trim(),
-                texto: normalizar(b.textContent + ' ' + b.nextElementSibling.textContent)
+                texto: normalizar(b.textContent + ' ' + b.nextElementSibling.textContent).replace(/\s+/g, ' ')
             })) : [];
             return {
                 btn: btn,
-                claves: normalizar(btn.getAttribute('data-keywords') + ' ' + btn.textContent),
-                texto: normalizar(pantalla ? pantalla.textContent : ''),
+                claves: normalizar(btn.getAttribute('data-keywords') + ' ' + btn.textContent).replace(/\s+/g, ' '),
+                texto: normalizar(pantalla ? pantalla.textContent : '').replace(/\s+/g, ' '),
                 apartados: apartados
             };
         });
@@ -1439,7 +1439,10 @@
 
     function terminosBusqueda() {
         const input = document.getElementById('buscador');
-        return normalizar(input ? input.value : '').split(/\s+/).filter(t => t.length > 1);
+        const texto = normalizar(input ? input.value : '').trim().replace(/\s+/g, ' ');
+        // Si la frase entera aparece tal cual (p. ej. "dias az"), se busca la frase exacta
+        if (texto.includes(' ') && indice.some(i => (i.claves + ' ' + i.texto).includes(texto))) return [texto];
+        return texto.split(' ').filter(t => t.length > 1);
     }
 
     function filtrarContenido() {
@@ -2124,7 +2127,7 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04',items:['El apartado 3.7 Ausencias por enfermedad sin baja ahora también se llama «Días AZ», para encontrarlo más fácil.']};
+  var NOV={id:'2026-12-04b',items:['El buscador ahora encuentra frases exactas: escribe «días az» y te lleva directo al apartado 3.7.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
