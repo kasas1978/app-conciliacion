@@ -151,7 +151,7 @@
         <button data-keywords="anexo i anexo 1 tabla dias normas primera segunda tercera cuarta quinta sexta septima octava novena resumen orden def 253 2015 cuantos dias plazos" onclick="abrirPantalla('pantalla_anexo')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>📋 Anexo I: Tabla Rápida de Días<small class="menu-sub">Todos los días de cada permiso de un vistazo (normas 1ª a 9ª)</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="consideraciones generales necesidades servicio silencio administrativo vacaciones permisos reducciones licencias recursos computo plazos respuesta contestar resolver jefe acreditacion justificante documentacion" onclick="abrirPantalla('pantalla1')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>1. Consideraciones Generales<small class="menu-sub">Cómo y dónde se piden vacaciones, permisos y reducciones</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="vacaciones dias anuales antiguedad trienios aplazamiento interrupcion verano estival incapacidad baja extranjero compensacion" onclick="abrirPantalla('pantalla2')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>2. Vacaciones<small class="menu-sub">Cuántos días tienes y cuándo se pueden aplazar o interrumpir</small></span><span class="text-tactical-orange">❯</span></button>
-        <button data-keywords="permisos asuntos particulares propios moscosos accidente enfermedad grave cirugia fallecimiento traslado mudanza deber inexcusable" onclick="abrirPantalla('pantalla3')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>3. Permisos Generales<small class="menu-sub">Asuntos propios, enfermedad, fallecimiento y otros permisos</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="permisos asuntos particulares propios moscosos accidente enfermedad grave cirugia fallecimiento traslado mudanza deber inexcusable ausencia indispuesto indisposicion sin baja malo enfermedad propia 4 dias az dias az" onclick="abrirPantalla('pantalla3')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>3. Permisos Generales<small class="menu-sub">Asuntos propios, enfermedad, fallecimiento y otros permisos</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="conciliacion nacimiento parto adopcion acogimiento guarda tutela internacional lactancia permiso parental matrimonio boda pareja hecho fecundacion prenatales medicos prematuros gestacion embarazo organos donacion monoparental" onclick="abrirPantalla('pantalla4')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>4. Conciliación y Nacimiento<small class="menu-sub">Boda, nacimiento, adopción, gestación, lactancia y parental</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="reduccion jornada enfermedad muy grave cuidado menores guarda legal discapacidad cancer prematuros hospitalizados exoneracion guardias custodia compartida monoparental mayores terrorismo" onclick="abrirPantalla('pantalla5')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>5. Reducción de Jornada<small class="menu-sub">Reducir la jornada por hijos o familiares y qué libra de guardias</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="licencias asuntos propios estudios meses sin retribucion sueldo formativas mtm" onclick="abrirPantalla('pantalla6')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>6. Licencias<small class="menu-sub">Asuntos propios sin sueldo y licencia por estudios</small></span><span class="text-tactical-orange">❯</span></button>
@@ -393,6 +393,24 @@
             <li><strong>Competición Oficial:</strong> Días necesarios para competiciones oficiales internacionales y sus concentraciones preparatorias (deportistas de alto nivel acreditados).</li>
         </ul>
         <p class="fuente">ODEF 253/2015 art. 6.c, 6.g y 6.h · norma 4ª anexo I</p>
+    </div>
+
+    <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
+        <span>3.7 Ausencias por enfermedad sin baja</span><span class="chevron text-tactical-orange text-lg">▼</span>
+    </button>
+    <div class="accordion-content">
+        <p class="mb-2">Si te pones malo (enfermedad o accidente propio) y no necesitas parte de baja, puedes faltar sin pedir la baja.</p>
+        <ul class="list-disc pl-5 space-y-2 text-sm">
+            <li><strong>Hasta 4 días</strong> por año natural.</li>
+            <li><strong>Máximo 3 seguidos.</strong></li>
+            <li><strong class="text-green-400">Sin descuento de sueldo.</strong></li>
+            <li>Al volver, justifica la causa <strong>de inmediato</strong> ante el Jefe de tu UCO (justificante médico).</li>
+        </ul>
+        <div class="faq-box">
+            <p class="faq-question">¿Y si necesito más días?</p>
+            <p class="faq-answer">Si pasas de 3 días seguidos o ya has gastado los 4 del año, hay que tramitar la baja temporal para el servicio.</p>
+        </div>
+        <p class="fuente">Instrucción 1/2013 SEDEF, de 14 de enero, sobre bajas temporales para el servicio, apartado 9.2</p>
     </div>
 </section>
 
