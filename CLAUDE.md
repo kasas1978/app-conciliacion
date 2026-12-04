@@ -32,3 +32,10 @@ Envía por fetch no-cors al formulario de Google común a las apps (cuenta de Gm
 con `entry.372053091` = «Guía Conciliación», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
 La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`: no la quites o el buzón deja de enviar.
 `window.abrirBuzon(texto)` abre la ventana con la pregunta ya escrita.
+
+## Herramientas añadidas en v30 (05/12/2026)
+- Pantallas nuevas: `pantalla_quien` («¿Qué me corresponde?», reglas en `calcQuien()` y `QM_SIT`), `pantalla_modelos` (borradores, `MS_TIPOS`) y `pantalla_glosario`.
+- Calculadoras nuevas en `pantalla_calc` (van al final; `pasarALactancia()` usa el índice 2, no cambies el orden de las tres primeras): plazo de respuesta (`calcPlazo`), vacaciones y AP proporcionales (`calcProporcional`), excedencia por cuidado (`calcExcedencia`).
+- Calendario: `eventosCal[clave]` + `descargarICS(clave, nombre)`. Copia del contador: `exportarDescansos()` / `importarDescansos()`.
+- Botón «Compartir» de la cabecera: `compartirPantalla()`. Días por antigüedad: `diasVacaciones()` y `diasAP()`.
+- Cabecera con el degradado común (#7e22ce → #f97316) y theme_color #7e22ce. Fuente de contenido: Guía de Conciliación de noviembre de 2026 (en el Drive del propietario).
