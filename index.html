@@ -543,7 +543,7 @@
     <div class="accordion-content text-sm">
         <ul class="list-disc pl-5 space-y-3">
             <li><strong>Enfermedad Muy Grave (Fam 1º):</strong> Máximo 1 mes. Reducción hasta 50%. <strong class="text-green-400">SIN merma de sueldo</strong>. Exonera guardias directamente. Si varios militares tienen derecho por el mismo familiar, pueden repartirse el mes, pero <strong>solo uno</strong> queda libre de guardias.</li>
-            <li><strong>Pareja en Misión:</strong> 1h a 1/2 jornada (con merma). Exonera directamente guardias si se tiene hijo <12 años.</li>
+            <li><strong>Otro progenitor militar en misión:</strong> 1h a 1/2 jornada (con merma), si tienes la guarda legal de un hijo menor de 12 años y el otro progenitor, también militar, está en operación, despliegue o misión (en el extranjero o en territorio nacional). Exonera directamente de guardias.</li>
             <li><strong>Discapacidad y Mayores:</strong> 1 h a 1/2 jornada (con merma). La persona a tu cargo no debe tener un trabajo pagado (cobrar una pensión no cuenta como trabajo).
                 <br>Discapacidad: Exonera directamente.
                 <br>Mayores/Familiar enfermo: Exoneración supeditada al servicio.
@@ -573,7 +573,7 @@
         <ul class="list-disc pl-5 space-y-1 text-xs mb-3 text-gray-200">
             <li>Lactancia (diaria o acumulada).</li>
             <li>Enfermedad muy grave (1 mes).</li>
-            <li>Pareja en Misión/Despliegue.</li>
+            <li>Otro progenitor militar en operación, despliegue o misión, con hijo menor de 12 años.</li>
             <li>Cuidado de persona con discapacidad.</li>
             <li>Guarda Legal menor 4 años.</li>
             <li>Monoparental hijo < 12 años.</li>
@@ -583,7 +583,7 @@
         </ul>
         <p class="text-sm font-bold text-tactical-orange mb-2 border-t border-gray-600 pt-2">Exoneración Supeditada al Servicio:</p>
         <ul class="list-disc pl-5 space-y-1 text-xs mb-3 text-gray-200">
-            <li>Mayor especial dedicación / familiar enfermo 2º grado.</li>
+            <li>Cuidado de mayor que requiere especial dedicación o de familiar hasta 2º grado que no puede valerse por sí mismo.</li>
             <li>Guarda legal hijo 4 a 12 años (caso estándar).</li>
             <li>Reducción de jornada para víctimas del terrorismo.</li>
         </ul>
@@ -656,7 +656,7 @@
 <section id="pantalla8" class="pantalla-detalle hidden p-4 fade-in">
     <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">8. EXCEDENCIAS</h2>
     <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange mt-4">
-        <p class="text-xs text-gray-300">En todas (salvo V. Género) se suspende la condición militar y no devengan sueldo ni tiempo de servicio efectivo.</p>
+        <p class="text-xs text-gray-300">Por regla general, en las excedencias queda en suspenso la condición militar y no se cobra sueldo. Lo que cuenta como tiempo de servicio depende de cada tipo: mira cada apartado (cuidado de familiares y violencia de género tienen reglas propias).</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>8.3 Interés Particular</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -2169,7 +2169,8 @@
     'El botón para subir al principio pasa a la izquierda, para que no lo tape «💬 Pregúntanos».',
     'Lactancia acumulada: ahora tiene en cuenta el número de hijos (parto o adopción múltiple).',
     'Descansos por JIC: puedes indicar cuántos días dura y la fecha del descanso sale bien.',
-    'Arreglados la calculadora de fallecimiento al quitar el desplazamiento y las ventanas que salían a la vez al abrir la app.']};
+    'Arreglados la calculadora de fallecimiento al quitar el desplazamiento y las ventanas que salían a la vez al abrir la app.',
+    'Aclarados los textos de excedencias (qué cuenta como tiempo de servicio) y del resumen de guardias.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   try{last=localStorage.getItem(key); usuario=localStorage.getItem('ayudaVistaAJ')}catch(e){}
   if(last===NOV.id) return;
