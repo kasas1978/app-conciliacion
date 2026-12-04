@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Conciliación">
     <!-- Seguridad: solo se cargan recursos de este mismo sitio (GitHub Pages no permite cabeceras) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2127,7 +2127,7 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04b',items:['El buscador ahora encuentra frases exactas: escribe «días az» y te lleva directo al apartado 3.7.']};
+  var NOV={id:'2026-12-04c',items:['Nuevo botón «💬 Pregúntanos»: si no encuentras lo que buscas, envíanos tu duda y te responderemos.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
@@ -2140,6 +2140,73 @@
     o.querySelector('button').onclick=function(){try{localStorage.setItem(key,NOV.id)}catch(e){} o.remove()};
     document.body.appendChild(o);
   },700);
+})();
+</script>
+<!-- buzón «Pregúntanos» (común a las apps de appsfas.com): envía la duda al formulario de Google «Buzón de preguntas · Apps FAS» -->
+<style>
+.bzaj-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:#ff7a00;color:#1b1330;font:800 15px system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer}
+.bzaj-ov{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.bzaj-ov[hidden]{display:none}
+.bzaj-box{background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:16px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:10px;text-align:left}
+.bzaj-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bzaj-hd h2{margin:0;font-size:20px;color:#fff}
+.bzaj-x{width:44px;height:44px;border:0;border-radius:10px;background:#374151;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.bzaj-box p{margin:0}
+.bzaj-box label.bzaj-l{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#c4b5fd}
+.bzaj-box textarea,.bzaj-box input[type=email]{font:inherit;font-size:16px;color:#fff;background:#111827;border:1px solid #4b5563;border-radius:12px;padding:12px;width:100%;box-sizing:border-box}
+.bzaj-box textarea{min-height:7rem;resize:vertical}
+.bzaj-ck{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}
+.bzaj-ck input{width:22px;height:22px;flex:none;accent-color:#ff7a00}
+.bzaj-note{font-size:13px;color:#d1d5db}
+.bzaj-send{min-height:48px;border:0;border-radius:12px;background:#ff7a00;color:#1b1330;font:800 16px system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}
+.bzaj-send:disabled{opacity:.6}
+.bzaj-msg{font-size:14px;font-weight:700;min-height:1em}
+.bzaj-msg.ok{color:#5fd0a0}.bzaj-msg.err{color:#ff8fa3}
+.bzaj-box label,.bzaj-box span,.bzaj-box p{text-transform:none!important;letter-spacing:normal!important}
+.bzaj-ck span{color:#fff!important;font-weight:400!important;font-size:14px!important}
+.bzaj-box textarea,.bzaj-box input[type=email]{font-weight:400!important}
+.bzaj-box label.bzaj-l{color:#c4b5fd!important;font-size:13px!important}
+</style>
+<script>
+/* buzón: window.abrirBuzon(texto) abre la ventana; el botón flotante se crea si BZAJ_FAB es true */
+(function(){
+  var BZAJ_APP='Guía Conciliación', BZAJ_FAB=true;
+  var URL_F='https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse';
+  var ov=document.createElement('div');ov.className='bzaj-ov';ov.hidden=true;
+  ov.innerHTML='<form class="bzaj-box" role="dialog" aria-modal="true" aria-labelledby="bzaj-t" novalidate>'+
+    '<div class="bzaj-hd"><h2 id="bzaj-t">💬 Pregúntanos</h2><button type="button" class="bzaj-x" aria-label="Cerrar">✕</button></div>'+
+    '<p>¿No encuentras lo que buscas? Escríbenos tu duda y te responderemos lo antes posible. Las preguntas que se repitan las añadiremos a la app.</p>'+
+    '<label class="bzaj-l">Tu pregunta<textarea id="bzaj-q" maxlength="1500" required placeholder="Escribe tu duda con tus palabras"></textarea></label>'+
+    '<label class="bzaj-l">Correo para contestarte (opcional)<input id="bzaj-m" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></label>'+
+    '<label class="bzaj-ck"><input type="checkbox" id="bzaj-ok"><span>He leído el aviso de abajo.</span></label>'+
+    '<p class="bzaj-note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Tu pregunta se envía a un formulario de Google de los responsables de la app. Es una app informativa y no oficial.</p>'+
+    '<button type="submit" class="bzaj-send">Enviar pregunta</button><p class="bzaj-msg" role="status" aria-live="polite"></p></form>';
+  function q(s){return ov.querySelector(s);}
+  function cerrar(){ov.hidden=true;document.body.style.overflow='';}
+  window.abrirBuzon=function(t){ov.hidden=false;document.body.style.overflow='hidden';var a=q('#bzaj-q');if(t&&!a.value.trim()){a.value=t;}q('.bzaj-msg').textContent='';q('.bzaj-msg').className='bzaj-msg';setTimeout(function(){a.focus();},50);};
+  function init(){
+    document.body.appendChild(ov);
+    if(BZAJ_FAB){var b=document.createElement('button');b.type='button';b.className='bzaj-fab';b.textContent='💬 Pregúntanos';b.setAttribute('aria-label','Pregúntanos: envía tu duda');b.onclick=function(){window.abrirBuzon();};document.body.appendChild(b);}
+    q('.bzaj-x').onclick=cerrar;
+    ov.addEventListener('click',function(e){if(e.target===ov){cerrar();}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){cerrar();}});
+    q('form').addEventListener('submit',function(e){
+      e.preventDefault();
+      var t=q('#bzaj-q').value.trim(),m=q('#bzaj-m').value.trim(),msg=q('.bzaj-msg'),btn=q('.bzaj-send');
+      function err(x){msg.className='bzaj-msg err';msg.textContent=x;}
+      if(t.length<5){err('Escribe tu pregunta.');return;}
+      if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err('Revisa el correo o déjalo vacío.');return;}
+      if(!q('#bzaj-ok').checked){err('Marca la casilla del aviso para enviar.');return;}
+      if(!navigator.onLine){err('No tienes conexión. Tu pregunta sigue escrita: envíala cuando tengas cobertura.');return;}
+      var body=new URLSearchParams();body.append('entry.372053091',BZAJ_APP);body.append('entry.2126165734',t);body.append('entry.192458388',m);
+      btn.disabled=true;msg.className='bzaj-msg';msg.textContent='Enviando…';
+      fetch(URL_F,{method:'POST',mode:'no-cors',body:body}).then(function(){
+        msg.className='bzaj-msg ok';msg.textContent='Recibido, gracias. '+(m?'Te contestaremos a tu correo.':'Si se repite, añadiremos la respuesta a la app.');
+        q('#bzaj-q').value='';q('#bzaj-m').value='';q('#bzaj-ok').checked=false;
+      },function(){err('No se ha podido enviar. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.');}).then(function(){btn.disabled=false;});
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
 </body>
