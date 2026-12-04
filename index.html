@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Guía Conciliación</title>
-    <meta name="theme-color" content="#ff8c00">
+    <meta name="theme-color" content="#7e22ce">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Conciliación">
@@ -59,6 +59,8 @@
         .chip-busca { flex-shrink: 0; background: #000; color: #fff; font-weight: 700; font-size: 0.75rem; border-radius: 9999px; padding: 0.2rem 0.7rem; min-height: 30px; }
         .chip-busca.activo { background: #fff; color: #000; }
         #chipsBusca { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 2px; margin-top: 0.5rem; }
+        .mr-2 { margin-right: .5rem; } .gap-2 { gap: .5rem; }
+        .flex-wrap { flex-wrap: wrap; } .justify-center { justify-content: center; } .gap-3 { gap: .75rem; }
         .btn-herramienta { background: #1f2937; color: #fff; font-weight: 700; font-size: 0.85rem; border: 1px solid #4b5563; border-radius: 0.5rem; padding: 0.6rem 0.9rem; min-height: 44px; }
         /* A la izquierda: la esquina derecha la ocupa el botón «Pregúntanos» */
         .btn-subir { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; width: 48px; height: 48px; border-radius: 9999px; border: 0; background: #ff8c00; color: #000; font-size: 1.4rem; font-weight: 800; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
@@ -68,6 +70,11 @@
         .aviso-version span { flex: 1; }
         .aviso-version button { background: #6b21a8; color: #fff; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 0.375rem; }
         /* Cabecera compacta: en móviles con muesca se respeta la zona segura */
+        /* Estilo común de las apps: degradado morado → naranja */
+        #cabecera { background: linear-gradient(90deg, #7e22ce, #f97316); color: #fff; }
+        #tituloHeader h1 { font-weight: 900; letter-spacing: .08em; }
+        #subtituloHeader { font-size: .68rem; opacity: .95; margin-top: 2px; }
+        .btn-cab { font-weight: 700; background: #000; color: #fff; padding: .5rem .75rem; border-radius: .25rem; font-size: .75rem; min-height: 40px; }
         #cabecera { padding-top: max(0.6rem, calc(env(safe-area-inset-top, 0px) + 0.2rem)); padding-bottom: 0.5rem; }
         #cabecera > .flex { margin-bottom: 0; }
         #tituloHeader h1 { font-size: 1.05rem; }
@@ -95,13 +102,14 @@
 <body class="pb-10">
 
 <!-- HEADER FIJO -->
-<header id="cabecera" class="bg-tactical-orange text-black p-4 pt-14 sticky top-0 z-50 shadow-lg">
+<header id="cabecera" class="p-4 pt-14 sticky top-0 z-50 shadow-lg">
     <div class="flex justify-between items-center mb-2">
         <button id="btnVolver" onclick="volverMenu()" class="hidden font-bold bg-black text-white px-3 py-2 rounded shadow text-sm active:bg-gray-800 transition">❮ VOLVER</button>
         <div class="flex-1 text-center" id="tituloHeader">
             <h1 class="text-xl font-bold uppercase leading-tight tracking-wide">Guía Conciliación</h1>
-            <p class="text-xs font-bold tracking-widest"></p>
+            <p id="subtituloHeader" class="font-bold tracking-widest">MEDIDAS DE CONCILIACIÓN EN LAS FAS</p>
         </div>
+        <button type="button" id="btnCompartir" onclick="compartirPantalla()" class="hidden btn-cab mr-2" aria-label="Compartir este apartado">Compartir</button>
         <button id="btnExpandirTodo" onclick="toggleTodosAcordeones()" class="hidden font-bold bg-black text-white px-3 py-2 rounded shadow text-xs active:bg-gray-800 transition">EXPANDIR</button>
     </div>
 
@@ -150,7 +158,9 @@
 <main id="menuPrincipal" class="p-4 fade-in">
     <div class="space-y-3" id="listaMenu">
         <button data-keywords="calculadoras calcular dias permiso fallecimiento enfermedad grave hospitalizacion nacimiento adopcion fechas semanas lactancia acumulada paternidad maternidad jornadas descansos guardias jic do da dpp tope 10 dias contador actividades preparacion sueldo nomina retribuciones cobro descuento paga extra anexo ii reduccion jornada" onclick="abrirPantalla('pantalla_calc')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>🧮 Calculadoras de Permisos<small class="menu-sub">Calcula tus días y fechas de permiso, tu sueldo con reducción y lleva la cuenta de descansos</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="que me corresponde mi situacion asistente medidas derechos tengo hijos pareja militar familiar enfermo embarazada que puedo pedir" onclick="abrirPantalla('pantalla_quien')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>🧭 ¿Qué me corresponde?<small class="menu-sub">Marca tu situación y te digo qué medidas tienes</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="anexo i anexo 1 tabla dias normas primera segunda tercera cuarta quinta sexta septima octava novena resumen orden def 253 2015 cuantos dias plazos" onclick="abrirPantalla('pantalla_anexo')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>📋 Anexo I: Tabla Rápida de Días<small class="menu-sub">Todos los días de cada permiso de un vistazo (normas 1ª a 9ª)</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="modelos solicitud instancia escrito pedir permiso plantilla redactar borrador" onclick="abrirPantalla('pantalla_modelos')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>📝 Modelos de Solicitud<small class="menu-sub">Borrador de la instancia para pedir cada permiso o reducción</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="consideraciones generales necesidades servicio silencio administrativo vacaciones permisos reducciones licencias recursos computo plazos respuesta contestar resolver jefe acreditacion justificante documentacion" onclick="abrirPantalla('pantalla1')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>1. Consideraciones Generales<small class="menu-sub">Cómo y dónde se piden vacaciones, permisos y reducciones</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="vacaciones dias anuales antiguedad trienios aplazamiento interrupcion verano estival incapacidad baja extranjero compensacion" onclick="abrirPantalla('pantalla2')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>2. Vacaciones<small class="menu-sub">Cuántos días tienes y cuándo se pueden aplazar o interrumpir</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="permisos asuntos particulares propios moscosos accidente enfermedad grave cirugia fallecimiento traslado mudanza deber inexcusable ausencia indispuesto indisposicion sin baja malo enfermedad propia 4 dias az dias az" onclick="abrirPantalla('pantalla3')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>3. Permisos Generales<small class="menu-sub">Asuntos propios, enfermedad, fallecimiento y otros permisos</small></span><span class="text-tactical-orange">❯</span></button>
@@ -164,7 +174,8 @@
         <button data-keywords="parejas agrupacion familiar destinos forzosos vacantes comisiones servicio aplazamiento turnos guardias simultaneas embarazo lactancia puesto asignacion temporal excepcional" onclick="abrirPantalla('pantalla11')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>11. Parejas y Agrupación Familiar<small class="menu-sub">Destinos, comisiones, guardias y puesto en embarazo o lactancia</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="violencia genero sexual mujer proteccion destino urgente jornada reduccion" onclick="abrirPantalla('pantalla12')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>12. Violencia de Género / Sexual<small class="menu-sub">Cambio de destino inmediato, jornada y excedencia</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="misiones operaciones exterior aplazamiento reduccion descansos" onclick="abrirPantalla('pantalla13')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>13. Misiones y Operaciones<small class="menu-sub">Resumen de medidas en misiones y operaciones</small></span><span class="text-tactical-orange">❯</span></button>
-        <button data-keywords="marco legal aviso leyes reales decretos ordenes de defensa exencion contacto omi telefono correo consultas" onclick="abrirPantalla('pantalla_legal')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-6 active:scale-[0.98] transition-transform"><span>Marco Legal y Aviso<small class="menu-sub">Leyes en las que se basa, aviso y contacto de la OMI</small></span><span class="text-white">❯</span></button>
+        <button data-keywords="glosario siglas abreviaturas que significa do da dpp jeuco uco it mtm omi siperdef digenper subdef jemad emad" onclick="abrirPantalla('pantalla_glosario')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-6 active:scale-[0.98] transition-transform"><span>📖 Glosario de Siglas<small class="menu-sub">Qué significan DO, DA, JEUCO, UCO, IT, MTM y demás</small></span><span class="text-white">❯</span></button>
+        <button data-keywords="marco legal aviso leyes reales decretos ordenes de defensa exencion contacto omi telefono correo consultas" onclick="abrirPantalla('pantalla_legal')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-3 active:scale-[0.98] transition-transform"><span>Marco Legal y Aviso<small class="menu-sub">Leyes en las que se basa, aviso y contacto de la OMI</small></span><span class="text-white">❯</span></button>
     </div>
     <p id="msgSinResultados" class="hidden text-center text-tactical-orange font-bold mt-6 bg-gray-800 p-4 rounded">Ningún apartado coincide con la búsqueda.</p>
     <div class="flex flex-wrap justify-center gap-3 mt-6">
@@ -268,28 +279,26 @@
     </button>
     <div class="accordion-content">
         <div class="faq-box">
-            <p class="faq-question">¿Se pueden acumular horas de reducción?</p>
-            <p class="faq-answer">NO. Es una reducción de jornada DIARIA. No se acumulan ni se disfrutan en días completos.</p>
+            <p class="faq-question">¿Cómo se pide una reducción?</p>
+            <p class="faq-answer">Por conducto reglamentario a tu jefe de unidad, con la documentación que justifique tu caso, indicando las circunstancias, cuánta jornada quieres reducir y las fechas de inicio y de fin. Tu jefe puede fijar qué documentos pide, pero solo los necesarios para comprobar que cumples los requisitos.</p>
         </div>
         <div class="faq-box">
-            <p class="faq-question">¿Aplica la reducción a la jornada de verano?</p>
-            <p class="faq-answer">NO. Opera sobre la jornada general, no sobre la intensiva de verano.</p>
+            <p class="faq-question">¿Se pueden acumular horas de reducción?</p>
+            <p class="faq-answer">NO. Es una reducción de jornada DIARIA. No se acumulan ni se disfrutan en días completos.</p>
         </div>
         <div class="faq-box">
             <p class="faq-question">¿Retribuciones sin exoneración de guardias?</p>
             <p class="faq-answer">En reducciones sin exoneración de guardias, NO se descontarán retribuciones los días que se presten dichas guardias, ni los días en los que se disfrute de los descansos generados por ellas.</p>
         </div>
+        <p class="text-xs text-gray-300 mt-2">La reducción no se aplica sobre la jornada de verano: ver la pantalla 9.</p>
+        <p class="fuente">ODEF 253/2015 art. 22 · Guía pág. 10-12</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>1.5 a 1.7 Licencias y Recursos</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
-        <p class="mb-2"><strong>Licencias:</strong> Competencia de los Jefes de Mandos/Jefatura de Personal o DIGENPER. Se piden por escrito en tu unidad, indicando fecha de inicio, lugar y duración (en la de estudios, con el justificante de matrícula). La unidad la informa en 5 días hábiles y la autoridad resuelve en 1 mes (silencio positivo). Conviene pedirla con al menos 1 mes de antelación. Si el informe de tu jefe es desfavorable, te darán trámite de audiencia para alegar. Puedes renunciar a una licencia ya concedida.</p>
-        <div class="faq-box">
-            <p class="faq-question">¿Repercute la licencia en vacaciones?</p>
-            <p class="faq-answer">Sí. Los periodos en licencia por asuntos propios o por estudios sin retribución NO computan para determinar los días de vacaciones anuales.</p>
-        </div>
+        <p class="mb-2"><strong>Licencias:</strong> Competencia de los Jefes de Mandos/Jefatura de Personal o DIGENPER. Se piden por escrito en tu unidad, indicando fecha de inicio, lugar y duración (en la de estudios, con el justificante de matrícula). Plazos de respuesta: ver «¿Cuánto tarda el jefe en contestar?». Conviene pedirla con al menos 1 mes de antelación. Si el informe de tu jefe es desfavorable, te darán trámite de audiencia para alegar. Puedes renunciar a una licencia ya concedida.</p>
         <p class="mt-3 mb-2"><strong>Excedencias:</strong> Se solicitan por conducto reglamentario al <strong>Subsecretario de Defensa</strong>, con la documentación que acredite los requisitos. Solo exigen tiempos mínimos de servicio la de sector público y la de interés particular (si no se cumplen, hay que resarcir al Estado). Solo se reserva el destino en la de cuidado de familiares, en la de violencia de género o sexual y en la de interés particular de tropa para aceptar una oferta de empleo.</p>
         <p class="mt-3 mb-2"><strong>Recursos:</strong> En recursos administrativos contra denegaciones, se solicitará informe preceptivo a la Secretaría Permanente del Observatorio Militar para la Igualdad.</p>
         <p class="fuente">ODEF 253/2015 art. 24-25 · RD 1111/2015 art. 25 · Guía pág. 13-15</p>
@@ -308,14 +317,14 @@
             <li><strong>Días anuales:</strong> 22 días hábiles (sábados inhábiles).</li>
             <li><strong>Disfrute:</strong> Hasta el 31 de enero del año siguiente. Si las necesidades operativas y del servicio, debidamente justificadas, no permitieron disfrutarlas en el año natural: primer semestre del año siguiente.</li>
             <li><strong>Periodos:</strong> Mínimos de 5 días hábiles consecutivos. Se permite hasta 5 días hábiles sueltos/independientes, que <strong>se pueden juntar con los días de asuntos particulares</strong>.</li>
-            <li><strong>Estival:</strong> Al menos 10 días entre el 15 de junio y 15 de septiembre.</li>
+            <li><strong>Estival:</strong> Al menos 10 días entre el 15 de junio y 15 de septiembre, salvo que las misiones de tu unidad o las necesidades del servicio obliguen a otras fechas.</li>
             <li><strong>Antigüedad:</strong> 15 años: 23 días · 20 años: 24 · 25 años: 25 · 30 o más: 26 (desde el día siguiente al cumplimiento).</li>
             <li><strong>Extranjero:</strong> destinado o en comisión en el extranjero (sin estar desplegado en misión): <strong>+7 días naturales</strong> o la parte proporcional.</li>
             <li><strong>Parejas de militares</strong> con hijo &lt;12 años: al menos 5 días hábiles en las mismas fechas en vacaciones escolares de verano (según servicio).</li>
             <li><strong>Proporcionalidad:</strong> si el tiempo de servicio del año fue menor, los días son proporcionales.</li>
             <li><strong>Exclusiones:</strong> NO computa como tiempo para generar vacaciones: alumno de formación, licencia por asuntos propios o por estudios sin retribución, suspensión de funciones o de empleo, situaciones que suspenden la condición militar y activo sin destino o reserva sin destino (salvo comisión).</li>
             <li><strong>Profesores y alumnos</strong> de centros docentes militares: las vacaciones dependen del calendario académico del centro.</li>
-            <li><strong>No se cambian por dinero.</strong> Solo hay compensación económica si la relación de servicios termina por causa ajena a la voluntad del militar (por ejemplo, retiro por incapacidad o fallecimiento, hasta un máximo de 18 meses).</li>
+            <li><strong>No se cambian por dinero.</strong> Solo hay compensación económica si la relación de servicios termina por causa ajena a la voluntad del militar (por ejemplo, retiro por incapacidad o fallecimiento, hasta un máximo de 18 meses). Si renuncias voluntariamente, se te garantiza disfrutar las vacaciones ya generadas.</li>
         </ul>
         <p class="fuente">ODEF 253/2015 art. 5 y norma 1ª anexo I · Guía pág. 16-18</p>
     </div>
@@ -326,16 +335,13 @@
     <div class="accordion-content">
         <div class="faq-box">
             <p class="faq-question">¿En qué casos se pueden aplazar?</p>
-            <p class="faq-answer">Si antes de iniciar coinciden con Incapacidad Temporal (IT) (art. 5 ODEF 253/2015: se disfrutan en fecha distinta), riesgo por lactancia/embarazo o permisos por nacimiento, adopción o lactancia acumulada. En IT, máximo 18 meses desde fin de año de origen para disfrutarlas.</p>
+            <p class="faq-answer">Si antes de iniciar coinciden con Incapacidad Temporal (IT) (art. 5 ODEF 253/2015: se disfrutan en fecha distinta), riesgo por lactancia/embarazo o permisos por nacimiento, adopción o lactancia acumulada. Si por estas causas no puedes empezarlas en el año, las disfrutas en otro año; en IT, como máximo 18 meses desde el final del año en que se generaron.</p>
         </div>
         <div class="faq-box">
             <p class="faq-question">¿Puedo interrumpirlas por fallecimiento de familiar?</p>
             <p class="faq-answer">NO. Solo se interrumpen si sobreviene nacimiento, adopción/acogimiento, lactancia acumulada, riesgo embarazo/lactancia o baja IT. La norma no contempla interrumpirlas por fallecimiento de familiar.</p>
         </div>
-        <div class="faq-box">
-            <p class="faq-question">¿Y si me las deniegan por servicio?</p>
-            <p class="faq-answer">Se podrán disfrutar durante el primer semestre del año siguiente al devengo.</p>
-        </div>
+        <p class="fuente">ODEF 253/2015 art. 5.5 a 5.8 · Guía pág. 16-18</p>
     </div>
 </section>
 
@@ -376,7 +382,7 @@
         </ul>
         <div class="faq-box">
             <p class="faq-question">¿Ampliaciones por desplazamiento?</p>
-            <p class="faq-answer">Hay +2 días hábiles extra si implica desplazamiento desde el extranjero (por destino), entre islas, o entre península, islas y Ceuta/Melilla.</p>
+            <p class="faq-answer">Los mismos +2 días hábiles que en enfermedad grave, en los mismos casos de desplazamiento.</p>
         </div>
         <div class="faq-box">
             <p class="faq-question">¿Qué es "distinta localidad"?</p>
@@ -425,7 +431,7 @@
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Matrimonio/Pareja Hecho:</strong> 15 días naturales continuados. Si el servicio lo permite, pueden <strong>desplazarse</strong> (no fraccionarse): disfrutarse más tarde, justo antes del hecho causante o parte antes y parte después, pero siempre como 15 días naturales seguidos. <span class="text-gray-400">(La Orden solo fija «quince días»; lo de desplazarlos es un criterio de aplicación de la guía: confírmalo con tu unidad.)</span></li>
+            <li><strong>Matrimonio/Pareja Hecho:</strong> 15 días naturales continuados. Si el servicio lo permite, pueden <strong>desplazarse</strong> (no fraccionarse): disfrutarse más tarde, justo antes del hecho causante o parte antes y parte después, pero siempre como 15 días naturales seguidos, que se cuentan desde tu primer día laborable a partir del hecho causante. <span class="text-gray-400">(La Orden solo fija «quince días»; lo de desplazarlos es un criterio de aplicación de la guía: confírmalo con tu unidad.)</span></li>
             <li><strong>Fecundación Asistida:</strong> Tiempo necesario dentro de la jornada.</li>
             <li><strong>Exámenes Prenatales:</strong> Tiempo necesario (aplica a embarazada y a su cónyuge o pareja militar). En adopción/acogimiento: tiempo indispensable para sesiones informativas e informes psicológicos y sociales previos a la idoneidad.</li>
             <li><strong>Personas Dependientes:</strong> Tiempo indispensable para reuniones de coordinación en su centro educativo, acompañarlo a apoyo sanitario o social, o gestiones administrativas ligadas a la discapacidad.</li>
@@ -435,7 +441,7 @@
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
-        <span>Nacimiento y Adopción</span><span class="chevron text-tactical-orange text-lg">▼</span>
+        <span>Nacimiento</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <p class="mb-2"><strong>19 semanas</strong> totales (32 en monoparentales). Derecho individual. Sustituye a los antiguos permisos de maternidad y paternidad.</p>
@@ -524,7 +530,7 @@
         <p class="text-sm font-bold text-tactical-orange mb-1 border-t border-gray-600 pt-2">PERMISO PARENTAL:</p>
         <ul class="list-disc pl-5 space-y-1 text-sm">
             <li>Hasta 8 semanas continuas/discontinuas.</li>
-            <li>Hasta los 8 años del menor.</li>
+            <li>Para cuidar a un hijo o a un menor acogido por más de un año, hasta que cumpla 8 años.</li>
             <li><strong class="text-red-400">NO ES RETRIBUIDO</strong>. Requiere preaviso de 15 días.</li>
             <li>Se pide por semanas completas, a tiempo completo o parcial. Es individual y no se puede pasar al otro progenitor.</li>
             <li>Si los dos progenitores están en la misma unidad, piden las mismas fechas y eso altera seriamente el servicio, el jefe puede aplazarlo un tiempo razonable, por escrito y tras ofrecer una alternativa más flexible.</li>
@@ -568,11 +574,11 @@
                 <br>Discapacidad: Exonera directamente.
                 <br>Mayores/Familiar enfermo: Exoneración supeditada al servicio.
             </li>
-            <li><strong>Guarda Legal (Hijo <12 años):</strong>
+            <li><strong>Guarda Legal (Hijo <12 años):</strong> 1 h a 1/2 jornada (con merma); también si eres familia monoparental.
                 <ul class="list-[circle] pl-4 mt-1 text-gray-300 text-xs space-y-1">
                     <li>Menor de 4 años: Exonera directo.</li>
                     <li>De 4 a 12 años: Supeditado al servicio.</li>
-                    <li>Monoparental: Exonera directo.</li>
+                    <li>Monoparental: misma reducción y exonera directo.</li>
                     <li>Otro progenitor, también militar, destinado o en comisión de servicio forzosa en otra zona distinta del domicilio familiar: exonera directo durante 1 año desde que se incorpora.</li>
                     <li>Custodia compartida: solo durante los periodos en que tienes al menor (y no eres familia monoparental).</li>
                     <li>Da derecho la guarda y custodia, no la patria potestad.</li>
@@ -632,6 +638,7 @@
             <li>Si es por enfermedad grave de familiar 1º: 90 días CADA AÑO.</li>
             <li>Sin retribución.</li>
             <li>Los 90 días se pueden repartir en varias licencias, pero <strong>cada licencia se disfruta de forma seguida</strong> (art. 24.5). Excluir sistemáticamente los días no laborables es abuso de derecho.</li>
+            <li>Se pueden pedir periodos de menos de 7 días si el servicio lo permite, pero pedirlos muy seguido puede considerarse abuso de derecho.</li>
             <li>No computa como tiempo para generar vacaciones.</li>
         </ul>
         <p class="fuente">ODEF 253/2015 art. 17, 18 y 24</p>
@@ -660,8 +667,10 @@
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
             <li><strong>Exámenes:</strong> Tiempo indispensable. Incluye el viaje si el examen es <em>obligatoriamente</em> fuera de la localidad (no por opción tuya). Si empezaste los estudios <strong>antes</strong> de llegar a tu destino actual, también tienes derecho al tiempo del viaje.</li>
-            <li><strong>Cursos:</strong> Para capacitación del puesto o reorientación profesional.</li>
+            <li><strong>Cursos de la Administración civil:</strong> los que te ayudan a desempeñar las tareas de tu destino.</li>
+            <li><strong>Cursos de reorientación profesional:</strong> los programados por Defensa para cambiar de trayectoria o para salir a la vida civil.</li>
         </ul>
+        <p class="fuente">ODEF 253/2015 art. 6.d, 6.e y 6.f · Guía pág. 56</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>7.2 Formación Empleo (MTM)</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -671,6 +680,7 @@
             <li><strong>Quién:</strong> MTM temporales a los que falten < 2 años para finalizar compromiso L.D. por edad.</li>
             <li><strong>Beneficio:</strong> Exonerados de guardias de 24h que impidan asistir al curso (FP, grado o formación para el empleo) cuando las faltas por servicio excedan la mitad del porcentaje de baja del curso y se acredite el aprovechamiento. Ampliable hasta completar 2 cursos académicos. Supeditado a las necesidades del servicio (art. 16 ter).</li>
         </ul>
+        <p class="fuente">ODEF 253/2015 art. 16 ter · Guía pág. 56-57</p>
     </div>
 </section>
 
@@ -717,13 +727,8 @@
         <span>8.4 Violencia Género / Sexual</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
-        <ul class="list-disc pl-5 space-y-2">
-            <li>Sin tiempo mínimo.</li>
-            <li>2 primeros meses con SUELDO ÍNTEGRO del último destino.</li>
-            <li>Reserva destino 6 meses. Los 6 primeros meses computan para tiempo de servicios, ascensos, trienios y derechos pasivos. A efectos de Seguridad Social, solo cotizan los 2 meses retribuidos.</li>
-            <li>Si las actuaciones judiciales lo exigen, la <strong>reserva del destino y su cómputo</strong> (los 6 primeros meses) se pueden prorrogar por periodos de 3 meses, hasta un máximo de 18.</li>
-        </ul>
-        <p class="fuente">RD 1111/2015 art. 30.5 a 30.7</p>
+        <p class="text-sm">Sin tiempo mínimo de servicio ni de permanencia, con los 2 primeros meses cobrando y reserva del destino. Todo el detalle está en la pantalla 12. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla12')">Ver en 12. Violencia ❯</button></p>
+        <p class="fuente">RD 1111/2015 art. 30 · Guía pág. 65 y 86-87</p>
     </div>
 </section>
 
@@ -744,13 +749,14 @@
             <li><strong>Ampliada (Conciliación):</strong> 1 de junio al 30 de septiembre, con hijos o tutelados de hasta 12 años (incluido el año en que los cumplen) o sin límite de edad si tienen discapacidad ≥33%, que convivan y estén a cargo. Derecho individual de ambos padres.</li>
             <li><em>Ojo: La reducción de jornada laboral no opera sobre la de verano, sino sobre la general de invierno.</em></li>
         </ul>
+        <p class="fuente">ODEF 1363/2016 art. 9 · Guía pág. 67-68</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>9.3 y 9.4 Flexibilidad / Reducción</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2 text-sm">
-            <li><strong>Reducida por IP:</strong> Nivel 28 o inf. De 9:00 a 14:00 ininterrumpidas (75% del sueldo). <strong>Incompatible</strong> con las reducciones de jornada de la ODEF 253/2015 (sí compatible con flexibilidad). No para especial dedicación.</li>
+            <li><strong>Reducida por IP:</strong> Nivel 28 o inf. De 9:00 a 14:00 ininterrumpidas (75% del sueldo). <strong>Incompatible</strong> con las reducciones de jornada de la ODEF 253/2015 (sí compatible con flexibilidad). No para especial dedicación, salvo que antes pases a dedicación ordinaria (y dejes de cobrar el complemento de dedicación especial).</li>
             <li><strong>1 Hora Diaria Flex (Sin Merma):</strong> A cargo de personas mayores, hijos o tutelados/acogidos menores de 12 años (incluido el año en que los cumplen), personas con discapacidad o un <strong>familiar hasta 2º grado con enfermedad grave</strong>. También por otras personas dependientes que convivan y no puedan valerse por sí mismas, militares aptos con limitaciones (por prescripción médica) y víctimas de violencia doméstica.</li>
             <li><strong>2 Horas Diarias Flex:</strong> Hijos con discapacidad (para coordinar con sus centros educativos, sanitarios o sociales) o, excepcionalmente, autorización del Jefe de Unidad por conciliación o familia monoparental.</li>
             <li><strong>Adaptación Quimio/Radioterapia:</strong> Adaptación progresiva de hasta el 25% de la jornada diaria durante 1 mes desde el alta, ampliable 1 mes más si se justifica. Cuenta como trabajo efectivo. El jefe resuelve en 3 días. Excepcionalmente, también tras otros tratamientos de especial gravedad.</li>
@@ -784,11 +790,14 @@
             <li><strong>Actividades de varios días fuera de la localidad:</strong> descanso a la vuelta, según su duración.</li>
             <li><strong>Máximo 10 días al año</strong> de descanso adicional por guardias de 24h, instrucciones continuadas, ejercicios y actividades de varios días fuera (apartados 1 y 3 del art. 11), preferentemente en periodos de baja actividad.</li>
             <li><strong>Guardia localizada:</strong> si te hacen incorporarte fuera de horario, generas descanso según el tiempo desde que entras hasta que sales.</li>
+            <li>Los descansos adicionales concedidos y disfrutados se anotan en <strong>SIPERDEF</strong>.</li>
+            <li>Los Jefes de Estado Mayor pueden permitir cambiar descansos adicionales por reducciones de jornada (en el Ejército de Tierra no se permite).</li>
         </ul>
         <div class="faq-box mt-3">
             <p class="faq-question">Normas de Consumo (Crit. DIGENPER)</p>
             <p class="faq-answer">Los adicionales se pueden disfrutar, previa autorización, hasta el 31 de enero del año siguiente al de su concesión. Si las necesidades operativas y del servicio, debidamente justificadas, lo impiden, pasan al 1er semestre del año siguiente. <strong>NUNCA se pierden al cambiar de destino</strong>. <span class="text-gray-400">(Criterio DIGENPER 12/02/2020)</span></p>
         </div>
+        <p class="fuente">ODEF 1363/2016 art. 11.2 a 11.5 · Guía pág. 73-75</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>10.3 Misiones y Prolongación</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -798,6 +807,7 @@
             <li><strong>Operaciones Fin Misión:</strong> Nunca inferiores a los festivos/no hábiles pasados en zona; se cuentan en días naturales. Si no se pueden disfrutar en el año por servicio, pasan al año natural siguiente (Criterio DIGENPER 26/2/2019). Si la misión dura más de 6 meses, hay descanso a mitad de misión. Para el personal del EMAD en operaciones, ver la Directiva JEMAD 09/26.</li>
             <li><strong>Prolongación Ocasional:</strong> El jefe podrá conceder descanso si alarga el horario por operatividad de forma puntual.</li>
         </ul>
+        <p class="fuente">ODEF 1363/2016 art. 12 y disp. final 4ª · Guía pág. 76-77</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mt-4 mb-1 shadow border-l-4 border-orange-300 acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -911,6 +921,7 @@
             <li>No se puede ser subordinado orgánico directo del cónyuge, pareja o pariente hasta 2º grado.</li>
             <li><strong>Concurso de méritos:</strong> puntúan el destino previo del cónyuge o pareja (militar o funcionario) en el municipio de la vacante, el cuidado de hijos menores de 12 años y el cuidado de un familiar hasta 2º grado que no pueda valerse por sí mismo (este último no se suma al de hijos).</li>
         </ul>
+        <p class="fuente">RD 456/2011 art. 7.6, 10, 20.2, 21.9, 22.9 y 22.10 · Guía pág. 78-80</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Comisiones y Guardias (Hijos <12)</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -928,6 +939,7 @@
             </li>
             <li><strong>Guardias:</strong> si sois pareja estable con un hijo menor de 12 años y lo pedís en vuestra unidad con 1 mes de antelación (cada uno con copia de la solicitud del otro), los jefes <strong>procurarán</strong> que no os coincidan guardias ni servicios. Si estáis en unidades distintas, indicad a cuál se le cambia primero; se permite el contacto directo entre unidades. Depende de las necesidades del servicio. <span class="text-gray-400">(Criterio DIGENPER 22/11/2018)</span></li>
         </ul>
+        <p class="fuente">RD 456/2011 art. 30 · OM 76/2011 art. 19 · Criterios DIGENPER 22/11/2018 y 23/02/2021 · Guía pág. 81-84</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Asignación Temporal Excepcional</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -935,6 +947,7 @@
     <div class="accordion-content">
         <p class="text-sm">Por motivos de salud, discapacidad o dependencia del militar o sus familiares (valora una comisión de estudio). Se pide al Mando/Jefatura de Personal o a DIGENPER (cuerpos comunes). Vacante directa en el municipio o creación de un puesto ex profeso. Máx 3 años (ampliables a 5). Sin plazo de mínima permanencia. Solo se puede pedir una vez, salvo que cambien de forma sustancial las causas o cesas por ascenso o por cambios en tu unidad.</p>
         <p class="text-sm mt-2"><strong>Comisiones:</strong> no te pueden nombrar para misiones internacionales, ni fuera del término municipal para cometidos ajenos al destino, cubrir vacantes temporales o reforzar unidades.</p>
+        <p class="fuente">RD 456/2011 art. 27 bis y 29.7 · Guía pág. 80-81</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Puesto en Embarazo y Lactancia</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -962,7 +975,9 @@
         <ul class="list-disc pl-5 space-y-2">
             <li>Asignación inmediata por protección (creando plaza si hace falta), sin plazo de permanencia y cesando en el anterior. A efectos de indemnizaciones se considera forzoso.</li>
             <li>Reserva del destino de origen durante 6 meses; en ese tiempo puedes volver a él voluntariamente.</li>
+            <li><strong>Cómo se acredita:</strong> sentencia condenatoria, orden de protección, informe del Ministerio Fiscal (hasta que haya orden de protección), resolución judicial con medidas cautelares o certificado de atención especializada de un organismo público competente.</li>
         </ul>
+        <p class="fuente">RD 456/2011 art. 27 · Guía pág. 85-86</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Jornada y Excedencia</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -972,7 +987,9 @@
             <li><strong>Reducción Jornada:</strong> Si se reduce 1/3 o menos, <strong class="text-tactical-orange">NO pierde sueldo</strong>.</li>
             <li><strong>Excedencia:</strong> Sin tiempo mínimo previo ni permanencia mínima. 2 primeros meses cobrando 100%. Los 6 primeros meses computan para tiempo de servicios, ascenso, reserva de destino, trienios y derechos pasivos (para la Seguridad Social solo cotizan los 2 meses retribuidos). Si las actuaciones judiciales lo exigen, la reserva del destino y su cómputo se prorrogan de 3 en 3 meses, hasta un máximo de 18 (RD 1111/2015 art. 30.6).</li>
             <li><strong>Faltas de asistencia:</strong> justificadas en el tiempo y las condiciones que determinen los servicios sociales o de salud.</li>
+            <li><strong>Flexibilidad:</strong> también tienes derecho a flexibilizar 1 hora diaria la parte fija de tu horario. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla9')">Ver en 9. Jornada ❯</button></li>
         </ul>
+        <p class="fuente">ODEF 253/2015 art. 8 · RD 1111/2015 art. 30 · Guía pág. 86-87</p>
     </div>
 </section>
 
@@ -990,8 +1007,7 @@
             <li>Descansos al terminar la misión. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla10')">Ver en 10. Descansos ❯</button></li>
             <li><strong>Permiso por nacimiento o adopción:</strong> si por estar comisionado en una misión internacional no pudiste disfrutarlo, lo disfrutas a la vuelta, sin perder el resto de permisos (normas 6ª, 7ª y 7ª bis del Anexo I).</li>
             <li><strong>Vacaciones y asuntos particulares:</strong> si no pudiste cogerlos en el año por razones operativas justificadas, puedes disfrutarlos en el primer semestre del año siguiente (art. 5.8 y 6.a).</li>
-            <li>La concesión y disfrute de permisos durante operaciones en el exterior los regula el JEMAD (disposición final cuarta).</li>
-            <li>Los descansos de fin de misión los regulan el JEMAD y los Jefes de Estado Mayor (disp. final 4ª ODEF 1363/2016). Personal del EMAD: Directiva JEMAD 09/26.</li>
+            <li><strong>Permisos y descansos en operaciones en el exterior:</strong> los regula el JEMAD (disp. final 4ª ODEF 253/2015); los descansos de fin de misión, también los Jefes de Estado Mayor (disp. final 4ª ODEF 1363/2016). Personal del EMAD: Directiva JEMAD 09/26.</li>
         </ul>
         <p class="fuente">ODEF 253/2015 art. 5.8, 6.a, 11 y disp. final 4ª · normas 6ª, 7ª y 7ª bis anexo I</p>
     </div>
@@ -1211,10 +1227,172 @@
                 <select id="cdAnio" class="cd-anio" onchange="pintarContador()" aria-label="Año del contador"></select>
             </div>
             <div id="cdContador"></div>
-            <p class="text-xs text-gray-400 mt-2">Se guarda solo en este dispositivo. Si cambias de móvil o borras los datos del navegador, se pierde.</p>
+            <p class="text-xs text-gray-400 mt-2">Se guarda solo en este dispositivo. Si cambias de móvil o borras los datos del navegador, se pierde: haz una copia de seguridad.</p>
+            <div class="flex flex-wrap gap-2 mt-2">
+                <button type="button" class="btn-herramienta" onclick="exportarDescansos()">💾 Guardar copia</button>
+                <button type="button" class="btn-herramienta" onclick="document.getElementById('cdImportar').click()">📂 Recuperar copia</button>
+                <input type="file" id="cdImportar" accept=".json,application/json" class="hidden" onchange="importarDescansos(this)">
+            </div>
+            <p id="cdCopiaMsg" class="text-xs mt-1" role="status"></p>
         </div>
         <p class="fuente">Art. 11 y 12 y Disp. Final 2ª ODEF 1363/2016 · Anexo I Orientaciones ET · Criterio DIGENPER</p>
     </div>
+
+    <!-- CALC 6: PLAZO DE RESPUESTA (SILENCIO POSITIVO) -->
+    <button id="btnCalcPlazo" class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
+        <span>¿Hasta Cuándo Tiene el Jefe para Contestar?</span><span class="chevron text-tactical-orange text-lg">▼</span>
+    </button>
+    <div class="accordion-content">
+        <p class="text-xs text-gray-300 mb-2">Si tu jefe no te notifica la resolución dentro del plazo, la petición se entiende concedida (silencio positivo, art. 23.3 de la Orden DEF/253/2015).</p>
+        <label class="calc-label" for="cpFecha">Día en que presentaste la petición</label>
+        <input type="date" id="cpFecha" class="calc-input" onchange="calcPlazo()">
+        <label class="calc-label" for="cpTipo">Qué pediste</label>
+        <select id="cpTipo" class="calc-input" onchange="calcPlazo()">
+            <option value="1">Fallecimiento, enfermedad grave, nacimiento, lactancia, violencia de género, y reducciones por enfermedad muy grave, prematuros o hijo con cáncer (1 día hábil)</option>
+            <option value="3">Adopción o acogimiento, deber inexcusable, personas dependientes, exámenes prenatales (3 días hábiles)</option>
+            <option value="10">Asuntos particulares, boda, mudanza, gestación, exámenes, cursos, fecundación, sesiones de adopción y reducciones por guarda legal, cuidado, misión o terrorismo (10 días hábiles)</option>
+            <option value="lic">Licencia por asuntos propios o por estudios (5 días hábiles la unidad + 1 mes la autoridad)</option>
+        </select>
+        <label class="calc-label" for="cpFestivos">Festivos entre semana dentro del plazo (en tu localidad)</label>
+        <input type="number" id="cpFestivos" class="calc-input" min="0" value="0" inputmode="numeric" oninput="calcPlazo()">
+        <div id="cpResultado" class="calc-resultado"></div>
+        <p class="fuente">ODEF 253/2015 art. 23.3 y 24.3 · Ley 39/2015 art. 24 y 30</p>
+    </div>
+
+    <!-- CALC 7: VACACIONES Y ASUNTOS PARTICULARES PROPORCIONALES -->
+    <button id="btnCalcProporcional" class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
+        <span>Vacaciones y Asuntos Propios Proporcionales</span><span class="chevron text-tactical-orange text-lg">▼</span>
+    </button>
+    <div class="accordion-content">
+        <p class="text-xs text-gray-300 mb-2">Para quien se incorpora o cesa a mitad de año, o ha estado un tiempo que no genera vacaciones (licencia sin sueldo, alumno de formación, suspensión de funciones o de empleo, excedencia…).</p>
+        <label class="calc-label" for="cvAnio">Año</label>
+        <input type="number" id="cvAnio" class="calc-input" min="2000" max="2100" inputmode="numeric" oninput="calcProporcional()">
+        <label class="calc-label" for="cvAnios">Años de servicio</label>
+        <input type="number" id="cvAnios" class="calc-input" min="0" max="60" inputmode="numeric" oninput="calcProporcional()">
+        <label class="calc-label" for="cvAlta">Fecha de incorporación (solo si fue en ese año)</label>
+        <input type="date" id="cvAlta" class="calc-input" onchange="calcProporcional()">
+        <label class="calc-label" for="cvBaja">Fecha de cese (solo si fue en ese año)</label>
+        <input type="date" id="cvBaja" class="calc-input" onchange="calcProporcional()">
+        <label class="calc-label" for="cvExcluidos">Días naturales que no generan vacaciones</label>
+        <input type="number" id="cvExcluidos" class="calc-input" min="0" value="0" inputmode="numeric" oninput="calcProporcional()">
+        <label class="calc-label" for="cvExtranjero">Meses destinado o comisionado en el extranjero (sin estar desplegado en misión)</label>
+        <input type="number" id="cvExtranjero" class="calc-input" min="0" max="12" step="0.5" value="0" inputmode="decimal" oninput="calcProporcional()">
+        <div id="cvResultado" class="calc-resultado"></div>
+        <p class="fuente">ODEF 253/2015 art. 5.3 y normas 1ª y 2ª anexo I · Criterio DIGENPER 23/04/2019 · Guía pág. 16-20</p>
+    </div>
+
+    <!-- CALC 8: EXCEDENCIA POR CUIDADO DE FAMILIARES -->
+    <button id="btnCalcExcedencia" class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
+        <span>Excedencia por Cuidado de Familiares</span><span class="chevron text-tactical-orange text-lg">▼</span>
+    </button>
+    <div class="accordion-content">
+        <label class="calc-label" for="ceTipo">Para cuidar a</label>
+        <select id="ceTipo" class="calc-input" onchange="calcExcedencia()">
+            <option value="hijo">Un hijo (por nacimiento, adopción, guarda o acogimiento permanente)</option>
+            <option value="familiar">Un familiar hasta 2º grado que no puede valerse por sí mismo</option>
+        </select>
+        <div id="ceNacWrap">
+            <label class="calc-label" for="ceNac">Fecha de nacimiento o de la resolución</label>
+            <input type="date" id="ceNac" class="calc-input" onchange="calcExcedencia()">
+        </div>
+        <label class="calc-label" for="ceInicio">Día en que empiezas la excedencia</label>
+        <input type="date" id="ceInicio" class="calc-input" onchange="calcExcedencia()">
+        <label class="calc-label" for="ceUsado">Días que ya estuviste antes en excedencia por esta misma persona</label>
+        <input type="number" id="ceUsado" class="calc-input" min="0" value="0" inputmode="numeric" oninput="calcExcedencia()">
+        <label class="calc-label" for="ceNumerosa">Familia numerosa</label>
+        <select id="ceNumerosa" class="calc-input" onchange="calcExcedencia()">
+            <option value="0">No</option>
+            <option value="3">Categoría general (+3 meses de reserva)</option>
+            <option value="6">Categoría especial (+6 meses de reserva)</option>
+        </select>
+        <div id="ceResultado" class="calc-resultado"></div>
+        <p class="fuente">RD 1111/2015 art. 29 · Guía pág. 63-65</p>
+    </div>
+</section>
+
+<!-- PANTALLA ¿QUÉ ME CORRESPONDE? -->
+<section id="pantalla_quien" class="pantalla-detalle hidden p-4 fade-in">
+    <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">¿QUÉ ME CORRESPONDE?</h2>
+    <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange mt-4">
+        <p class="text-xs text-gray-300">Marca lo que te pasa y te digo qué medidas puedes pedir. Toca cada una para ver el detalle. No se guarda nada.</p>
+    </div>
+    <label class="calc-label" for="qmHijo">Tu hijo más pequeño</label>
+    <select id="qmHijo" class="calc-input" onchange="calcQuien()">
+        <option value="">No tengo hijos menores de 12 años</option>
+        <option value="emb">Estoy esperando un hijo (embarazo)</option>
+        <option value="b12">Tiene menos de 12 meses</option>
+        <option value="m4">Tiene entre 1 y 4 años</option>
+        <option value="m12">Tiene entre 4 y 12 años</option>
+    </select>
+    <div id="qmChecks" class="calc-resultado space-y-2"></div>
+    <div id="qmResultado" class="calc-resultado"></div>
+</section>
+
+<!-- PANTALLA MODELOS DE SOLICITUD -->
+<section id="pantalla_modelos" class="pantalla-detalle hidden p-4 fade-in">
+    <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">MODELOS DE SOLICITUD</h2>
+    <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange mt-4">
+        <p class="text-xs text-gray-300">Rellena los datos y copia el texto. Es un borrador orientativo: si tu unidad usa un modelo propio o SIPERDEF, sigue ese. Lo que escribas aquí no se guarda.</p>
+    </div>
+    <label class="calc-label" for="msTipo">Qué quieres pedir</label>
+    <select id="msTipo" class="calc-input" onchange="generarSolicitud()"></select>
+    <label class="calc-label" for="msUnidad">Unidad, centro u organismo de destino</label>
+    <input type="text" id="msUnidad" class="calc-input" autocomplete="off" placeholder="Ej: Regimiento ..." oninput="generarSolicitud()">
+    <label class="calc-label" for="msNombre">Tu empleo, nombre y apellidos</label>
+    <input type="text" id="msNombre" class="calc-input" autocomplete="off" placeholder="Ej: Cabo Juan García López" oninput="generarSolicitud()">
+    <label class="calc-label" for="msDesde">Desde</label>
+    <input type="date" id="msDesde" class="calc-input" onchange="generarSolicitud()">
+    <label class="calc-label" for="msHasta">Hasta (si se sabe)</label>
+    <input type="date" id="msHasta" class="calc-input" onchange="generarSolicitud()">
+    <label class="calc-label" for="msDetalle">Detalle (opcional): horario, motivo, parentesco…</label>
+    <input type="text" id="msDetalle" class="calc-input" autocomplete="off" oninput="generarSolicitud()">
+    <label class="calc-label" for="msLugar">Lugar de la firma</label>
+    <input type="text" id="msLugar" class="calc-input" autocomplete="off" oninput="generarSolicitud()">
+    <label class="calc-label" for="msTexto">Borrador</label>
+    <textarea id="msTexto" class="calc-input" rows="14" readonly style="font-weight:400;font-size:.95rem"></textarea>
+    <div class="flex flex-wrap gap-2 mt-3">
+        <button type="button" class="btn-herramienta" onclick="copiarTexto(document.getElementById('msTexto').value, 'msMsg')">📋 Copiar</button>
+        <button type="button" class="btn-herramienta" onclick="compartirTexto('Solicitud', document.getElementById('msTexto').value, 'msMsg')">📤 Compartir</button>
+    </div>
+    <p id="msMsg" class="text-xs mt-1" role="status"></p>
+    <p id="msNota" class="text-xs text-gray-300 mt-2"></p>
+</section>
+
+<!-- PANTALLA GLOSARIO -->
+<section id="pantalla_glosario" class="pantalla-detalle hidden p-4 fade-in">
+    <h2 class="sticky-section-header text-white text-xl font-bold mb-4 border-b border-white pb-2 uppercase">GLOSARIO DE SIGLAS</h2>
+    <table class="tabla-dias mt-4" id="tablaGlosario">
+        <tr><th>Sigla</th><th>Significado</th></tr>
+        <tr><td><strong>AGE</strong></td><td>Administración General del Estado</td></tr>
+        <tr><td><strong>AP</strong></td><td>Días de asuntos particulares («moscosos»)</td></tr>
+        <tr><td><strong>BAE</strong></td><td>Base, acuartelamiento o establecimiento</td></tr>
+        <tr><td><strong>BOD</strong></td><td>Boletín Oficial del Ministerio de Defensa</td></tr>
+        <tr><td><strong>DA</strong></td><td>Descanso adicional</td></tr>
+        <tr><td><strong>DGFP</strong></td><td>Dirección General de la Función Pública</td></tr>
+        <tr><td><strong>DIGENPER</strong></td><td>Dirección General de Personal (Ministerio de Defensa)</td></tr>
+        <tr><td><strong>DO</strong></td><td>Descanso obligatorio</td></tr>
+        <tr><td><strong>DPP</strong></td><td>Descanso por preparación</td></tr>
+        <tr><td><strong>EMAD</strong></td><td>Estado Mayor de la Defensa</td></tr>
+        <tr><td><strong>ET</strong></td><td>Ejército de Tierra</td></tr>
+        <tr><td><strong>IP</strong></td><td>Interés particular (excedencia o jornada reducida)</td></tr>
+        <tr><td><strong>IRE</strong></td><td>Indemnización por residencia eventual</td></tr>
+        <tr><td><strong>IT</strong></td><td>Incapacidad temporal (baja médica)</td></tr>
+        <tr><td><strong>JEMAD</strong></td><td>Jefe de Estado Mayor de la Defensa</td></tr>
+        <tr><td><strong>JEUCO</strong></td><td>Jefe de unidad, centro u organismo</td></tr>
+        <tr><td><strong>JIC</strong></td><td>Jornada de instrucción continuada</td></tr>
+        <tr><td><strong>LD</strong></td><td>Compromiso de larga duración (tropa y marinería)</td></tr>
+        <tr><td><strong>MTM</strong></td><td>Militar de tropa y marinería</td></tr>
+        <tr><td><strong>ODEF / OM</strong></td><td>Orden del Ministerio de Defensa / Orden ministerial</td></tr>
+        <tr><td><strong>OMI</strong></td><td>Observatorio Militar para la Igualdad entre mujeres y hombres en las FAS</td></tr>
+        <tr><td><strong>RD</strong></td><td>Real decreto</td></tr>
+        <tr><td><strong>SEFP</strong></td><td>Secretaría de Estado de Función Pública</td></tr>
+        <tr><td><strong>SIPERDEF</strong></td><td>Sistema de información de personal del Ministerio de Defensa</td></tr>
+        <tr><td><strong>SUBDEF</strong></td><td>Subsecretaría (o Subsecretario) de Defensa</td></tr>
+        <tr><td><strong>TN</strong></td><td>Territorio nacional</td></tr>
+        <tr><td><strong>UCO</strong></td><td>Unidad, centro u organismo</td></tr>
+        <tr><td><strong>VG</strong></td><td>Violencia de género</td></tr>
+        <tr><td><strong>Z.O.</strong></td><td>Zona de operaciones</td></tr>
+    </table>
 </section>
 
 <!-- PANTALLA MARCO LEGAL -->
@@ -1326,24 +1504,16 @@
 
         guardarAlmacen(CLAVE_ANIOS, String(anios));
 
-        // Vacaciones: norma primera, apartado 6, anexo I ODEF 253/2015
-        let vac = 22;
-        if (anios >= 30) vac = 26;
-        else if (anios >= 25) vac = 25;
-        else if (anios >= 20) vac = 24;
-        else if (anios >= 15) vac = 23;
-
-        // Asuntos particulares: +2 desde el 6º trienio, +1 por trienio desde el 8º
-        let ap = 6;
-        const trienios = Math.floor(anios / 3);
-        if (trienios === 6 || trienios === 7) ap = 8;
-        else if (trienios >= 8) ap = 8 + (trienios - 7);
+        const vac = diasVacaciones(anios); // norma 1ª.6 anexo I
+        const ap = diasAP(anios);          // norma 2ª anexo I
 
         document.getElementById('resVacacionesGlobal').innerText = vac;
         document.getElementById('resAPGlobal').innerText = ap;
         resultado.classList.remove('hidden');
         const clVac = document.getElementById('clVac');
         if (clVac) { clVac.value = vac; calcLactancia(); }
+        const cvAnios = document.getElementById('cvAnios');
+        if (cvAnios) { cvAnios.value = anios; calcProporcional(); }
     }
 
     // 3. NAVEGACIÓN (con historial: el botón "atrás" del móvil vuelve al menú)
@@ -1388,6 +1558,7 @@
         document.getElementById('contenedorBuscador').classList.add('hidden');
         document.getElementById('btnVolver').classList.remove('hidden');
         document.getElementById('btnExpandirTodo').classList.remove('hidden');
+        document.getElementById('btnCompartir').classList.remove('hidden');
         document.getElementById('tituloHeader').classList.add('hidden');
 
         document.querySelectorAll('.pantalla-detalle').forEach(p => p.classList.add('hidden'));
@@ -1429,6 +1600,7 @@
         document.getElementById('contenedorBuscador').classList.remove('hidden');
         document.getElementById('btnVolver').classList.add('hidden');
         document.getElementById('btnExpandirTodo').classList.add('hidden');
+        document.getElementById('btnCompartir').classList.add('hidden');
         document.getElementById('tituloHeader').classList.remove('hidden');
         reanimar(document.getElementById('menuPrincipal'));
         ajustarAlturaCabecera();
@@ -1693,6 +1865,12 @@
         html += '<button type="button" class="calc-enlace" onclick="pasarALactancia()">' + (adopcion
             ? 'Usar la fecha de fin en la calculadora de lactancia (si el menor tiene menos de 12 meses) ❯'
             : 'Usar estas fechas en la calculadora de lactancia ❯') + '</button>';
+        eventosCal.nac = [
+            { fecha: finObligatorias, titulo: 'Fin de las 6 semanas obligatorias del permiso' },
+            { fecha: finSeguido, titulo: 'Fin del permiso si lo enlazo todo seguido' },
+            { fecha: limiteVoluntarias, titulo: 'Límite para las semanas voluntarias del permiso (12 meses)' }
+        ];
+        html += botonCalendario('nac', 'permiso-nacimiento.ics', 'Añadir estas fechas al calendario');
         res.innerHTML = html;
     }
 
@@ -1831,6 +2009,8 @@
                 let dia = siguienteLaborable(sumarDias(fecha, jicDias - 1));
                 if (document.getElementById('cdFestivo').checked) dia = siguienteLaborable(dia);
                 html += filaResultado('Descanso Obligatorio (no postergable)', fmt(dia));
+                eventosCal.do = [{ fecha: dia, titulo: 'Descanso obligatorio' }];
+                notas.push(botonCalendario('do', 'descanso-obligatorio.ics', 'Añadir el descanso al calendario'));
             } else {
                 html += filaResultado('Descanso Obligatorio (no postergable)', 'el día siguiente');
             }
@@ -1905,8 +2085,8 @@
         const dpp = delAnio.reduce((s, r) => s + (r.dpp || 0), 0);
         let html = barraTope('Descansos Adicionales (DA)', da) + barraTope('Descansos por Preparación (DPP)', dpp);
         const avisos = [];
-        if (da > TOPE_ANUAL) avisos.push('Superas el tope de DA en ' + (da - TOPE_ANUAL) + ' días: el art. 11.4 limita los DA de guardias, JIC y actividades fuera a ' + TOPE_ANUAL + ' al año.');
-        if (dpp > TOPE_ANUAL) avisos.push('Superas el tope de DPP en ' + (dpp - TOPE_ANUAL) + ' días.');
+        if (da > TOPE_ANUAL) avisos.push('Superas el tope de DA en ' + (da - TOPE_ANUAL) + (da - TOPE_ANUAL === 1 ? ' día' : ' días') + ': el art. 11.4 limita los DA de guardias, JIC y actividades fuera a ' + TOPE_ANUAL + ' al año.');
+        if (dpp > TOPE_ANUAL) avisos.push('Superas el tope de DPP en ' + (dpp - TOPE_ANUAL) + (dpp - TOPE_ANUAL === 1 ? ' día.' : ' días.'));
         if (avisos.length) html += '<ul class="list-disc pl-5 space-y-1 text-xs text-red-400 mt-2">' + avisos.map(a => '<li>' + a + '</li>').join('') + '</ul>';
 
         if (delAnio.length) {
@@ -2013,14 +2193,20 @@
         pintarContador();
         const anios = parseInt(leerAlmacen(CLAVE_ANIOS), 10);
         if (!isNaN(anios)) {
-            let vac = 22;
-            if (anios >= 30) vac = 26; else if (anios >= 25) vac = 25; else if (anios >= 20) vac = 24; else if (anios >= 15) vac = 23;
-            document.getElementById('clVac').value = vac;
+            document.getElementById('clVac').value = diasVacaciones(anios);
+            document.getElementById('cvAnios').value = anios;
         }
+        document.getElementById('cvAnio').value = new Date().getFullYear();
         calcFamiliar();
         calcNacimiento();
         calcLactancia();
         calcSueldo();
+        calcPlazo();
+        calcProporcional();
+        calcExcedencia();
+        iniciarQuien();
+        iniciarModelos();
+        iniciarAccesibilidad();
     }
 
     // 8. INSTALACIÓN COMO APP (PWA): solo se activa publicada en un servidor https
@@ -2057,6 +2243,7 @@
             const el = document.getElementById('versionApp');
             if (!version) { el.classList.add('hidden'); return; }
             el.textContent = 'Versión ' + version;
+            document.getElementById('subtituloHeader').textContent = 'MEDIDAS DE CONCILIACIÓN EN LAS FAS · ' + version;
             el.classList.remove('hidden');
         }).catch(function () {});
     }
@@ -2158,6 +2345,456 @@
         btnSubir.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     }
 
+
+    // ==================== v30: NUEVAS HERRAMIENTAS ====================
+
+    // Días de vacaciones (norma 1ª.6) y de asuntos particulares (norma 2ª) según los años de servicio
+    function diasVacaciones(anios) {
+        if (anios >= 30) return 26;
+        if (anios >= 25) return 25;
+        if (anios >= 20) return 24;
+        if (anios >= 15) return 23;
+        return 22;
+    }
+    function diasAP(anios) {
+        const trienios = Math.floor(anios / 3);
+        if (trienios >= 8) return 8 + (trienios - 7);
+        if (trienios >= 6) return 8;
+        return 6;
+    }
+
+    // Accesibilidad: los apartados dicen si están abiertos y la flecha no se lee en voz alta
+    function iniciarAccesibilidad() {
+        document.querySelectorAll('.acordeon-btn').forEach(b => {
+            if (!b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', 'false');
+            const c = b.querySelector('.chevron');
+            if (c) c.setAttribute('aria-hidden', 'true');
+        });
+    }
+
+    // --- Copiar, compartir y descargar ---
+    function avisar(idMsg, texto) {
+        const el = document.getElementById(idMsg);
+        if (!el) return;
+        el.textContent = texto;
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.textContent = ''; }, 4000);
+    }
+    function copiarTexto(texto, idMsg) {
+        const ok = () => avisar(idMsg, 'Copiado. Ya puedes pegarlo donde quieras.');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto).then(ok, () => copiarAntiguo(texto) ? ok() : avisar(idMsg, 'No se ha podido copiar.'));
+        } else if (copiarAntiguo(texto)) { ok(); } else { avisar(idMsg, 'No se ha podido copiar.'); }
+    }
+    function copiarAntiguo(texto) {
+        const t = document.createElement('textarea');
+        t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        t.remove();
+        return ok;
+    }
+    function compartirTexto(titulo, texto, idMsg) {
+        if (navigator.share) {
+            navigator.share({ title: titulo, text: texto }).catch(() => {});
+        } else {
+            copiarTexto(texto, idMsg);
+        }
+    }
+    function compartirPantalla() {
+        const p = pantallaVisible();
+        if (!p) return;
+        const url = location.origin + location.pathname + '#' + p.id;
+        const titulo = 'Guía Conciliación · ' + p.querySelector('h2').textContent.trim();
+        const btn = document.getElementById('btnCompartir');
+        const hecho = () => { btn.textContent = '¡Copiado!'; setTimeout(() => { btn.textContent = 'Compartir'; }, 2000); };
+        if (navigator.share) {
+            navigator.share({ title: titulo, url: url }).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(hecho, () => { if (copiarAntiguo(url)) hecho(); });
+        } else if (copiarAntiguo(url)) { hecho(); }
+    }
+    function descargarArchivo(contenido, tipo, nombre) {
+        const url = URL.createObjectURL(new Blob([contenido], { type: tipo }));
+        const a = document.createElement('a');
+        a.href = url; a.download = nombre;
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+    }
+
+    // --- Calendario (.ics): eventos de día completo ---
+    const eventosCal = {};
+    function icsTexto(x) { return String(x).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+    function descargarICS(clave, nombre) {
+        const eventos = eventosCal[clave];
+        if (!eventos || !eventos.length) return;
+        const dia = d => aISO(d).replace(/-/g, '');
+        const sello = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        let t = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Guia Conciliacion FAS//ES\r\nCALSCALE:GREGORIAN\r\n';
+        eventos.forEach((e, i) => {
+            t += 'BEGIN:VEVENT\r\nUID:' + Date.now() + '-' + i + '@conciliacion.appsfas.com\r\nDTSTAMP:' + sello
+                + '\r\nDTSTART;VALUE=DATE:' + dia(e.fecha) + '\r\nDTEND;VALUE=DATE:' + dia(sumarDias(e.fecha, 1))
+                + '\r\nSUMMARY:' + icsTexto(e.titulo) + '\r\n'
+                + (e.desc ? 'DESCRIPTION:' + icsTexto(e.desc) + '\r\n' : '') + 'END:VEVENT\r\n';
+        });
+        t += 'END:VCALENDAR\r\n';
+        descargarArchivo(t, 'text/calendar;charset=utf-8', nombre);
+    }
+    function botonCalendario(clave, nombre, texto) {
+        return '<button type="button" class="calc-enlace" onclick="descargarICS(\'' + clave + '\', \'' + nombre + '\')">📅 ' + (texto || 'Añadir al calendario') + '</button>';
+    }
+
+    // --- Copia de seguridad del contador de descansos ---
+    function exportarDescansos() {
+        const lista = leerDescansos();
+        if (!lista.length) { avisar('cdCopiaMsg', 'Aún no hay nada que guardar.'); return; }
+        const hoy = aISO(new Date());
+        descargarArchivo(JSON.stringify({ app: 'conciliacion', tipo: 'descansos', fecha: hoy, datos: lista }, null, 1),
+            'application/json', 'descansos-conciliacion-' + hoy + '.json');
+        avisar('cdCopiaMsg', 'Copia descargada. Guárdala en tu móvil o en la nube.');
+    }
+    function importarDescansos(input) {
+        const archivo = input.files && input.files[0];
+        if (!archivo) return;
+        const lector = new FileReader();
+        lector.onload = () => {
+            try {
+                const d = JSON.parse(lector.result);
+                const nuevos = Array.isArray(d) ? d : (d && Array.isArray(d.datos) ? d.datos : []);
+                const lista = leerDescansos();
+                const ids = new Set(lista.map(r => r.id));
+                const entero = v => Math.min(TOPE_ANUAL * 3, Math.max(0, Math.round(Number(v) || 0)));
+                let n = 0;
+                nuevos.forEach(r => {
+                    if (r && Number.isFinite(r.id) && Number.isInteger(r.anio)
+                        && Object.prototype.hasOwnProperty.call(TIPOS_DESCANSO, r.tipo) && !ids.has(r.id)) {
+                        lista.push({ id: r.id, tipo: r.tipo, anio: r.anio,
+                            fecha: /^\d{4}-\d{2}-\d{2}$/.test(r.fecha) ? r.fecha : null, da: entero(r.da), dpp: entero(r.dpp) });
+                        ids.add(r.id); n++;
+                    }
+                });
+                guardarDescansos(lista);
+                pintarContador();
+                calcDescansos();
+                avisar('cdCopiaMsg', n ? 'Recuperados ' + n + (n === 1 ? ' registro.' : ' registros.') : 'Esa copia no tenía registros nuevos.');
+            } catch (e) {
+                avisar('cdCopiaMsg', 'Ese archivo no es una copia válida del contador.');
+            }
+            input.value = '';
+        };
+        lector.readAsText(archivo);
+    }
+
+    // --- Plazo de respuesta del jefe (silencio positivo) ---
+    function sumarHabiles(fecha, n) {
+        let d = new Date(fecha), c = 0;
+        while (c < n) { d = sumarDias(d, 1); if (!esFinDeSemana(d)) c++; }
+        return d;
+    }
+    function sumarMeses(fecha, meses) {
+        const f = new Date(fecha), dia = f.getDate();
+        f.setMonth(f.getMonth() + meses);
+        if (f.getDate() !== dia) f.setDate(0); // p. ej. 31 de enero + 1 mes = 28/29 de febrero
+        return f;
+    }
+    function calcPlazo() {
+        const res = document.getElementById('cpResultado');
+        const f = leerFecha('cpFecha');
+        if (!f) { res.innerHTML = '<p class="text-xs text-gray-400">Pon el día en que presentaste la petición.</p>'; return; }
+        const tipo = document.getElementById('cpTipo').value;
+        const fest = Math.round(numero('cpFestivos', 0));
+        let limite, html = '';
+        const notas = ['Los plazos en días hábiles empiezan a contar el día siguiente a la presentación y no cuentan sábados, domingos ni festivos (Ley 39/2015, art. 30).'];
+        if (tipo === 'lic') {
+            const unidad = sumarHabiles(f, 5 + fest);
+            limite = sumarMeses(unidad, 1);
+            while (esFinDeSemana(limite)) limite = sumarDias(limite, 1);
+            html += '<p class="calc-total" style="font-size:1.2rem">' + fmt(limite) + ' <span>(aprox.)</span></p>';
+            html += filaResultado('Tu unidad debe informarla y enviarla como tarde el', fmt(unidad));
+            html += filaResultado('La autoridad debe resolver como tarde el', fmt(limite));
+            notas.push('El mes cuenta desde que la autoridad recibe la petición, así que la fecha es aproximada. Si no te notifican nada en plazo, se entiende concedida.');
+        } else {
+            limite = sumarHabiles(f, parseInt(tipo, 10) + fest);
+            html += '<p class="calc-total" style="font-size:1.2rem">' + fmt(limite) + '</p>';
+            html += filaResultado('Plazo', tipo + (tipo === '1' ? ' día hábil' : ' días hábiles') + (fest ? ' + ' + fest + ' festivo' + (fest === 1 ? '' : 's') : ''));
+            notas.push('Si al terminar ese día no te han notificado la resolución, la petición se entiende <strong>concedida</strong> (silencio positivo).');
+        }
+        notas.push('Si quitas la petición antes de que se resuelva, el jefe tiene el mismo plazo para contestar; si no lo hace, se acepta que la retiras (art. 23.4).');
+        eventosCal.plazo = [{ fecha: limite, titulo: 'Fin del plazo de respuesta de mi petición', desc: 'Si no me han notificado la resolución, se entiende concedida (silencio positivo).' }];
+        html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">' + notas.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+        html += botonCalendario('plazo', 'plazo-respuesta.ics');
+        res.innerHTML = html;
+    }
+
+    // --- Vacaciones y asuntos particulares proporcionales ---
+    function calcProporcional() {
+        const res = document.getElementById('cvResultado');
+        const anio = Math.round(numero('cvAnio', new Date().getFullYear())) || new Date().getFullYear();
+        const anios = parseFloat(document.getElementById('cvAnios').value);
+        if (isNaN(anios) || anios < 0) { res.innerHTML = '<p class="text-xs text-gray-400">Pon tus años de servicio.</p>'; return; }
+        const total = ((anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0) ? 366 : 365;
+        let ini = new Date(anio, 0, 1), fin = new Date(anio, 11, 31);
+        const alta = leerFecha('cvAlta'), baja = leerFecha('cvBaja');
+        if (alta && alta.getFullYear() === anio) ini = alta;
+        if (baja && baja.getFullYear() === anio) fin = baja;
+        if (fin < ini) { res.innerHTML = '<p class="text-sm text-red-400">La fecha de cese es anterior a la de incorporación.</p>'; return; }
+        const periodo = Math.round((fin - ini) / 86400000) + 1;
+        const excl = Math.min(periodo, Math.round(numero('cvExcluidos', 0)));
+        const cuentan = periodo - excl;
+        const baseVac = diasVacaciones(Math.floor(anios)), baseAP = diasAP(Math.floor(anios));
+        const vac = baseVac * cuentan / total, ap = baseAP * cuentan / total;
+        const meses = Math.min(12, numero('cvExtranjero', 0));
+        const ext = 7 * meses / 12;
+        const uno = n => n.toFixed(1).replace('.', ',');
+        let html = '<p class="calc-total">' + uno(vac) + ' <span>días hábiles de vacaciones</span></p>';
+        html += filaResultado('Días del año que cuentan', cuentan + ' de ' + total);
+        html += filaResultado('Vacaciones (año completo: ' + baseVac + ')', uno(vac) + ' días hábiles');
+        html += filaResultado('Asuntos particulares (año completo: ' + baseAP + ')', uno(ap) + ' días');
+        if (meses) html += filaResultado('Extra por el extranjero (7 al año)', uno(ext) + ' días naturales');
+        html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">'
+            + '<li>Cálculo orientativo: tu unidad decide cómo redondea los decimales.</li>'
+            + '<li>Los asuntos particulares son proporcionales al tiempo efectivamente trabajado (criterio DIGENPER 23/04/2019); lo que cuenta como trabajado puede no coincidir del todo con las vacaciones.</li>'
+            + '<li>Los días extra por antigüedad se tienen desde el día siguiente a cumplir los años: si los cumples este año, pregunta en tu unidad cómo te los reparten.</li></ul>';
+        res.innerHTML = html;
+    }
+
+    // --- Excedencia por cuidado de familiares ---
+    function calcExcedencia() {
+        const res = document.getElementById('ceResultado');
+        const hijo = document.getElementById('ceTipo').value === 'hijo';
+        document.getElementById('ceNacWrap').classList.toggle('hidden', !hijo);
+        const inicio = leerFecha('ceInicio');
+        const nac = leerFecha('ceNac');
+        if (!inicio || (hijo && !nac)) { res.innerHTML = '<p class="text-xs text-gray-400">Pon las fechas para ver el cálculo.</p>'; return; }
+        const usado = Math.round(numero('ceUsado', 0));
+        let limite;
+        if (hijo) {
+            if (inicio < nac) { res.innerHTML = '<p class="text-sm text-red-400">La excedencia no puede empezar antes del nacimiento o de la resolución.</p>'; return; }
+            limite = sumarDias(sumarAnios(nac, 3), -1); // 3 años contados desde el nacimiento o la resolución
+        } else {
+            limite = sumarDias(sumarAnios(inicio, 3), -1 - usado); // 3 años por persona, restando lo ya disfrutado
+        }
+        if (inicio > limite) {
+            res.innerHTML = '<p class="text-sm text-red-400">Ya no puedes empezarla: el plazo de 3 años terminó el ' + fmt(limite) + '.</p>';
+            return;
+        }
+        const minimo = (a, b) => (a < b ? a : b);
+        const extra = hijo ? parseInt(document.getElementById('ceNumerosa').value, 10) : 0;
+        const reserva = minimo(sumarDias(sumarMeses(inicio, 12 + extra), -1), limite);
+        const servicio = minimo(sumarDias(sumarAnios(inicio, 1), -1), limite);
+        const ascenso = minimo(sumarDias(sumarAnios(inicio, 2), -1), limite);
+        let html = '<p class="calc-total" style="font-size:1.2rem">Hasta el ' + fmt(limite) + ' <span>como máximo</span></p>';
+        html += filaResultado('Te reservan el destino hasta', fmt(reserva) + ' (' + (12 + extra) + ' meses)');
+        html += filaResultado('Cuenta como tiempo de servicio hasta', fmt(servicio));
+        html += filaResultado('Puedes ascender (si cumples las condiciones) hasta', fmt(ascenso));
+        const notas = [
+            'No cobras sueldo, pero cuenta para trienios y Seguridad Social. El primer año cuenta como tiempo de servicio (salvo para resarcimiento y cambio de situación administrativa).',
+            hijo ? 'Los 3 años se cuentan desde el nacimiento o la resolución, aunque la cojas más tarde o en varios periodos.' : 'Máximo 3 años por cada persona; puedes repartirlos en varios periodos.',
+            'Hay que firmar una declaración responsable de que no tienes otra actividad que impida el cuidado. Si otra persona da derecho a una nueva excedencia, al empezar la nueva termina la anterior.'
+        ];
+        if (usado && hijo) notas.push('Si ya la disfrutaste antes por este hijo, la reserva de destino y el año que cuenta como servicio pueden estar ya gastados en parte: confírmalo en tu unidad.');
+        html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">' + notas.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+        eventosCal.exc = [
+            { fecha: reserva, titulo: 'Fin de la reserva de destino (excedencia por cuidado)' },
+            { fecha: limite, titulo: 'Último día posible de la excedencia por cuidado' }
+        ];
+        html += botonCalendario('exc', 'excedencia-cuidado.ics');
+        res.innerHTML = html;
+    }
+
+    // --- ¿Qué me corresponde? ---
+    const QM_SIT = [
+        ['mono', 'Soy familia monoparental'],
+        ['parejamil', 'Mi pareja también es militar'],
+        ['mision', 'El otro progenitor, también militar, está en una operación, despliegue o misión'],
+        ['forzoso', 'El otro progenitor, también militar, ha sido destinado o comisionado de forma forzosa a otra zona'],
+        ['custodia', 'Tengo la custodia compartida'],
+        ['discap', 'Tengo a mi cargo a una persona con discapacidad (también un hijo)'],
+        ['mayor', 'Cuido de una persona mayor o de un familiar hasta 2º grado que no puede valerse por sí mismo'],
+        ['muygrave', 'Un familiar de 1er grado tiene una enfermedad muy grave'],
+        ['grave', 'Un familiar ha tenido un accidente o enfermedad grave, está hospitalizado u operado con reposo'],
+        ['fallec', 'Ha fallecido un familiar'],
+        ['prema', 'Mi bebé nació prematuro o sigue hospitalizado'],
+        ['cancer', 'Mi hijo tiene cáncer u otra enfermedad grave'],
+        ['vg', 'Soy víctima de violencia de género o sexual'],
+        ['terror', 'Soy víctima del terrorismo'],
+        ['boda', 'Me caso o me inscribo como pareja de hecho'],
+        ['mudanza', 'Me mudo de casa sin cambiar de destino'],
+        ['estudios', 'Estoy estudiando o tengo exámenes'],
+        ['salud', 'Tengo limitaciones de salud o vuelvo tras quimioterapia o radioterapia'],
+        ['lejos', 'Mi familia vive lejos de mi destino (Ejército de Tierra)'],
+        ['mtm', 'Soy de tropa temporal y me quedan menos de 2 años de compromiso']
+    ];
+    const QM_NOMBRES = { pantalla1: '1. Generales', pantalla2: '2. Vacaciones', pantalla3: '3. Permisos', pantalla4: '4. Nacimiento', pantalla5: '5. Reducción', pantalla6: '6. Licencias', pantalla7: '7. Formación', pantalla8: '8. Excedencias', pantalla9: '9. Jornada', pantalla10: '10. Descansos', pantalla11: '11. Parejas', pantalla12: '12. Violencia', pantalla_calc: 'Calculadoras' };
+    function iniciarQuien() {
+        document.getElementById('qmChecks').innerHTML = QM_SIT.map(s =>
+            '<label class="flex items-start gap-2 text-sm"><input type="checkbox" class="mt-1" id="qm_' + s[0] + '" onchange="calcQuien()"><span>' + s[1] + '</span></label>').join('');
+        calcQuien();
+    }
+    function calcQuien() {
+        const h = document.getElementById('qmHijo').value;
+        const si = id => { const c = document.getElementById('qm_' + id); return !!(c && c.checked); };
+        const hijo12 = h === 'b12' || h === 'm4' || h === 'm12';
+        const peque = h === 'b12' || h === 'm4';
+        const lista = [], vistos = new Set();
+        const m = (texto, pant) => { if (!vistos.has(texto)) { vistos.add(texto); lista.push([texto, pant]); } };
+        if (h === 'emb') {
+            m('Permiso de gestación: desde la semana 37 de embarazo (35 si es múltiple)', 'pantalla4');
+            m('Tiempo para exámenes prenatales y preparación al parto (también tu pareja)', 'pantalla4');
+            m('Puesto adaptado al embarazo, por prescripción médica, sin perder el destino', 'pantalla11');
+            m(si('mono') ? 'Permiso por nacimiento de 32 semanas (familia monoparental)' : 'Permiso por nacimiento de 19 semanas para cada progenitor', 'pantalla4');
+        }
+        if (h === 'b12') {
+            m(si('mono') ? 'Permiso por nacimiento de 32 semanas (familia monoparental)' : 'Permiso por nacimiento: 19 semanas (6 obligatorias y 11 antes de que cumpla 12 meses)', 'pantalla4');
+            m('Lactancia: 1 hora al día o jornadas completas acumuladas; te libra de guardias', 'pantalla4');
+            m('Puesto adaptado durante la lactancia si tus ausencias no encajan con el servicio', 'pantalla11');
+        }
+        if (peque) m('Reducción de jornada por guarda legal: con un hijo menor de 4 años te libra directamente de guardias', 'pantalla5');
+        if (h === 'm12') m('Reducción de jornada por guarda legal (de 4 a 12 años, librarte de guardias depende del servicio)', 'pantalla5');
+        if (hijo12) {
+            m('Flexibilidad horaria de 1 hora diaria, sin perder sueldo', 'pantalla9');
+            m('Jornada de verano ampliada, del 1 de junio al 30 de septiembre', 'pantalla9');
+            m('Permiso parental: hasta 8 semanas sin sueldo, hasta que cumpla 8 años', 'pantalla4');
+            m('Las 2 últimas semanas del permiso por nacimiento, hasta que cumpla 8 años (nacidos desde el 2/8/2024)', 'pantalla4');
+            m('Puntos por cuidado de hijos en los concursos de méritos de destinos', 'pantalla11');
+        }
+        if (peque) m('Excedencia por cuidado de hijo, hasta que cumpla 3 años', 'pantalla8');
+        if (si('parejamil')) {
+            m('Pedir vacantes condicionadas a que los dos obtengáis destino en la misma provincia', 'pantalla11');
+            m('Sin plazo mínimo para pedir vacante en la provincia a la que destinen a tu pareja', 'pantalla11');
+            if (hijo12) {
+                m('Al menos 5 días de vacaciones en las mismas fechas en verano', 'pantalla2');
+                m('No os pueden destinar forzosos a otra provincia si estáis en la misma', 'pantalla11');
+                m('Si os nombran comisiones a la vez, uno puede quedarse; y procurarán que no os coincidan guardias', 'pantalla11');
+            }
+        }
+        if (si('mision')) m(hijo12 ? 'Reducción de jornada mientras el otro progenitor está en misión; te libra directamente de guardias'
+            : 'La reducción por misión del otro progenitor exige tener un hijo menor de 12 años', 'pantalla5');
+        if (si('forzoso')) {
+            if (hijo12) m('Con reducción por guarda legal, te libra directamente de guardias durante 1 año', 'pantalla5');
+            m('Sin plazo mínimo para pedir vacante en la provincia del otro progenitor', 'pantalla11');
+        }
+        if (si('mono')) {
+            if (hijo12) m('Reducción por guarda legal que te libra directamente de guardias (familia monoparental)', 'pantalla5');
+            m('Flexibilidad excepcional de hasta 2 horas', 'pantalla9');
+        }
+        if (si('custodia')) {
+            m('Reducción por guarda legal solo en tus periodos de custodia (no eres familia monoparental)', 'pantalla5');
+            if (hijo12) m('Tampoco os pueden destinar forzosos a otra provincia si los dos sois militares', 'pantalla11');
+        }
+        if (si('discap')) {
+            m('Reducción para cuidar a una persona con discapacidad; te libra directamente de guardias', 'pantalla5');
+            m('Tiempo para reuniones en su centro, acompañarla al médico o hacer gestiones', 'pantalla4');
+            m('Flexibilidad de 1 hora (hasta 2 horas si es un hijo con discapacidad)', 'pantalla9');
+            m('Jornada de verano ampliada sin límite de edad (discapacidad del 33 % o más)', 'pantalla9');
+            m('Excedencia por cuidado de familiares, hasta 3 años', 'pantalla8');
+        }
+        if (si('mayor')) {
+            m('Reducción de jornada por cuidado directo (librarte de guardias depende del servicio)', 'pantalla5');
+            m('Flexibilidad horaria de 1 hora diaria', 'pantalla9');
+            m('Excedencia por cuidado de familiares, hasta 3 años', 'pantalla8');
+            m('Licencia por asuntos propios sin sueldo', 'pantalla6');
+            m('Destino temporal por circunstancias excepcionales de salud, discapacidad o dependencia', 'pantalla11');
+        }
+        if (si('muygrave')) {
+            m('Reducción de hasta el 50 % durante 1 mes sin perder sueldo; te libra de guardias', 'pantalla5');
+            m('Licencia por asuntos propios: hasta 90 días cada año si es por enfermedad grave de un familiar de 1er grado', 'pantalla6');
+        }
+        if (si('muygrave') || si('grave')) {
+            m('Permiso de 5 días hábiles (1er grado) o 4 (2º grado), +2 si hay desplazamiento', 'pantalla3');
+            m('Flexibilidad de 1 hora si cuidas de un familiar con enfermedad grave hasta 2º grado', 'pantalla9');
+            m('Calculadora de días por enfermedad grave', 'pantalla_calc');
+        }
+        if (si('fallec')) {
+            m('Permiso por fallecimiento: 3 o 5 días hábiles (1er grado), 2 o 4 (2º grado)', 'pantalla3');
+            m('Calculadora de días por fallecimiento', 'pantalla_calc');
+        }
+        if (si('prema')) {
+            m('El permiso por nacimiento se amplía tantos días como esté hospitalizado (máximo 13 semanas)', 'pantalla4');
+            m('Ausencia de hasta 2 horas al día sin perder sueldo (y 2 más con descuento); te libra de guardias', 'pantalla5');
+        }
+        if (si('cancer')) m('Reducción de al menos la mitad de la jornada con sueldo íntegro; te libra de guardias', 'pantalla5');
+        if (si('vg')) {
+            m('Cambio de destino inmediato, sin plazo de permanencia y con reserva del destino de origen', 'pantalla12');
+            m('Reducción o reordenación de la jornada (sin perder sueldo si reduces un tercio o menos)', 'pantalla12');
+            m('Excedencia sin tiempo mínimo, con los 2 primeros meses cobrando', 'pantalla12');
+            m('Flexibilidad horaria de 1 hora diaria', 'pantalla9');
+        }
+        if (si('terror')) m('Reducción de jornada para víctimas del terrorismo', 'pantalla5');
+        if (si('boda')) m('Permiso por matrimonio o pareja de hecho: 15 días naturales', 'pantalla4');
+        if (si('mudanza')) m('Permiso de 1 día por traslado de domicilio', 'pantalla3');
+        if (si('estudios')) {
+            m('Tiempo para exámenes finales y pruebas de aptitud (y el viaje si es fuera)', 'pantalla7');
+            m('Licencia por estudios: hasta 40 horas cobrando las básicas o hasta 3 meses sin sueldo', 'pantalla6');
+        }
+        if (si('salud')) {
+            m('Flexibilidad de 1 hora si eres apto con limitaciones', 'pantalla9');
+            m('Adaptación de hasta el 25 % de la jornada al volver tras quimioterapia o radioterapia', 'pantalla9');
+            m('Hasta 4 días al año de ausencia por enfermedad sin baja (máximo 3 seguidos)', 'pantalla3');
+        }
+        if (si('lejos')) m('Horario distinto el lunes y/o el viernes para viajar (Ejército de Tierra)', 'pantalla9');
+        if (si('mtm')) {
+            m('Exoneración de guardias de 24 horas que te impidan ir a tus cursos de formación', 'pantalla7');
+            m('Licencia por estudios para prepararte para la vida civil', 'pantalla6');
+        }
+        m('Para todos: vacaciones (22 días hábiles o más) y asuntos particulares (6 días o más)', 'pantalla2');
+        const res = document.getElementById('qmResultado');
+        res.innerHTML = '<p class="font-bold text-tactical-orange text-sm uppercase mb-1">Puedes pedir (' + lista.length + ')</p>'
+            + lista.map(x => '<button type="button" class="fila-enlace" onclick="abrirPantalla(\'' + x[1] + '\')"><span>' + x[0]
+                + '</span><span class="dias">' + (QM_NOMBRES[x[1]] || '') + ' ❯</span></button>').join('')
+            + '<p class="text-xs text-gray-400 mt-2">Resumen orientativo. Cada medida tiene requisitos: tócala para ver el detalle.</p>';
+    }
+
+    // --- Modelos de solicitud ---
+    const MS_TIPOS = [
+        ['Días por asuntos particulares', 'los días por asuntos particulares', 'artículo 6.a de la Orden DEF/253/2015', 'No es necesario aportar justificación.', ''],
+        ['Vacaciones', 'las vacaciones', 'artículo 5 y norma primera del anexo I de la Orden DEF/253/2015', 'No es necesario aportar justificación.', 'En periodos de al menos 5 días hábiles seguidos (puedes pedir hasta 5 días sueltos al año).'],
+        ['Enfermedad grave de un familiar', 'el permiso por accidente o enfermedad grave, hospitalización o intervención quirúrgica de un familiar', 'artículo 6.b y norma tercera del anexo I de la Orden DEF/253/2015', 'Informe médico o justificante de hospitalización y documento que acredite el parentesco (se puede aportar después).', 'Indica en el detalle el parentesco y si tienes que desplazarte.'],
+        ['Fallecimiento de un familiar', 'el permiso por fallecimiento de un familiar', 'artículo 6.b bis y norma tercera bis del anexo I de la Orden DEF/253/2015', 'Certificado de defunción y documento que acredite el parentesco (se puede aportar después).', 'Indica en el detalle el parentesco y la localidad.'],
+        ['Traslado de domicilio', 'el permiso por traslado de domicilio', 'artículo 6.c y norma cuarta del anexo I de la Orden DEF/253/2015', 'Justificante del cambio de domicilio.', ''],
+        ['Deber inexcusable', 'el permiso por cumplimiento de un deber inexcusable', 'artículo 6.g de la Orden DEF/253/2015', 'Citación o documento que acredite el deber.', 'Indica en el detalle cuál es el deber y el tiempo que necesitas.'],
+        ['Matrimonio o pareja de hecho', 'el permiso por matrimonio o constitución de pareja de hecho', 'artículo 7.a y norma quinta del anexo I de la Orden DEF/253/2015', 'Certificado de matrimonio o de inscripción de la pareja de hecho (se puede aportar después).', ''],
+        ['Permiso por nacimiento', 'el permiso por nacimiento', 'artículo 7.e o 7.f y normas sexta o séptima del anexo I de la Orden DEF/253/2015', 'Certificado de nacimiento o libro de familia.', 'Indica en el detalle cómo repartes las semanas; si es a trozos, pide cada periodo con 15 días de antelación.'],
+        ['Adopción, guarda o acogimiento', 'el permiso por adopción, guarda con fines de adopción o acogimiento', 'artículo 7.f bis y norma séptima bis del anexo I de la Orden DEF/253/2015', 'Resolución judicial o decisión administrativa.', ''],
+        ['Lactancia', 'el permiso por lactancia', 'artículo 7.g y norma octava del anexo I de la Orden DEF/253/2015', 'Certificado de nacimiento o libro de familia.', 'Indica en el detalle la modalidad: 1 hora diaria (al entrar, al salir o media y media) o acumulada en jornadas completas.'],
+        ['Permiso parental', 'el permiso parental', 'artículo 7.j de la Orden DEF/253/2015', 'Libro de familia o documento que acredite el acogimiento.', 'Con 15 días de preaviso y por semanas completas. No es retribuido.'],
+        ['Reducción por guarda legal (hijo menor de 12 años)', 'la reducción de jornada por guarda legal de un hijo menor de doce años', 'artículo 13 (o 14 si es familia monoparental) de la Orden DEF/253/2015', 'Libro de familia y, si procede, convenio regulador o sentencia sobre la custodia.', 'Indica en el detalle cuánto reduces (entre 1 hora y media jornada), el horario y si pides la exoneración de guardias.'],
+        ['Reducción por cuidado de mayor, discapacidad o familiar', 'la reducción de jornada para el cuidado directo de una persona mayor, de una persona con discapacidad o de un familiar', 'artículo 12 de la Orden DEF/253/2015', 'Documentos que acrediten la situación de la persona y que la cuidas directamente.', 'Indica en el detalle cuánto reduces y el horario.'],
+        ['Reducción por enfermedad muy grave de un familiar', 'la reducción de jornada por enfermedad muy grave de un familiar de primer grado', 'artículo 10 de la Orden DEF/253/2015', 'Informe médico.', 'Hasta el 50 % durante 1 mes, sin perder sueldo.'],
+        ['Flexibilidad horaria', 'la flexibilidad horaria', 'artículo 8 de la Orden DEF/1363/2016', 'Documento que acredite tu situación (libro de familia, discapacidad, etc.).', 'Indica en el detalle la hora de entrada y de salida que propones.'],
+        ['Jornada de verano ampliada', 'la jornada de verano ampliada, del 1 de junio al 30 de septiembre', 'artículo 9.3 de la Orden DEF/1363/2016', 'Libro de familia o documento que acredite la edad o la discapacidad.', ''],
+        ['Licencia por asuntos propios', 'la licencia por asuntos propios', 'artículos 18 y 24 de la Orden DEF/253/2015', 'Ninguna (si es por enfermedad grave de un familiar de 1er grado, informe médico).', 'La resuelve el Mando o Jefatura de Personal en 1 mes: pídela con antelación. Es sin sueldo.'],
+        ['Licencia por estudios', 'la licencia por estudios', 'artículos 19 y 24 de la Orden DEF/253/2015', 'Justificante de matrícula y características de los estudios.', 'Indica en el detalle la modalidad: hasta 40 horas hábiles o hasta 3 meses.'],
+        ['Días de descanso adicional', 'el disfrute de los días de descanso adicional concedidos', 'artículo 11 de la Orden DEF/1363/2016', 'No es necesario aportar justificación.', 'Indica el periodo de baja actividad en que quieres disfrutarlos.']
+    ];
+    function iniciarModelos() {
+        document.getElementById('msTipo').innerHTML = MS_TIPOS.map((t, i) => '<option value="' + i + '">' + t[0] + '</option>').join('');
+        generarSolicitud();
+    }
+    function generarSolicitud() {
+        const t = MS_TIPOS[parseInt(document.getElementById('msTipo').value, 10) || 0];
+        const v = id => document.getElementById(id).value.trim();
+        const unidad = v('msUnidad') || '[unidad]';
+        const nombre = v('msNombre') || '[empleo, nombre y apellidos]';
+        const lugar = v('msLugar') || '[lugar]';
+        const detalle = v('msDetalle');
+        const desde = leerFecha('msDesde'), hasta = leerFecha('msHasta');
+        const f = d => d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        let periodo = 'en las fechas que se indiquen';
+        if (desde && hasta) periodo = 'desde el ' + f(desde) + ' hasta el ' + f(hasta) + ', ambos inclusive';
+        else if (desde) periodo = 'a partir del ' + f(desde);
+        const hoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+        document.getElementById('msTexto').value =
+            'SR./SRA. JEFE/A DE ' + unidad.toUpperCase() + '\n\n'
+            + nombre + ', con destino en ' + unidad + ',\n\n'
+            + 'EXPONE:\nQue desea acogerse a ' + t[1] + ', conforme a lo dispuesto en el ' + t[2] + '.' + (detalle ? ' ' + detalle.replace(/\.?$/, '.') : '') + '\n\n'
+            + 'SOLICITA:\nLe sea concedido lo indicado ' + periodo + '.\n\n'
+            + 'DOCUMENTACIÓN QUE SE ADJUNTA:\n' + t[3] + '\n\n'
+            + 'En ' + lugar + ', a ' + hoy + '.\n\nFirma:';
+        document.getElementById('msNota').textContent = t[4];
+    }
+
     window.addEventListener('resize', ajustarAlturaCabecera);
     document.addEventListener('DOMContentLoaded', cargarDatos);
 </script>
@@ -2165,7 +2802,7 @@
 <script>
 (function(){
   var st = document.createElement('style');
-  st.textContent = '#ia-btn{display:block;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#7c3aed,#f97316);color:#fff;border:0;border-radius:0;padding:11px 12px;text-align:center;font:700 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}'
+  st.textContent = '#ia-btn{display:block;width:100%;box-sizing:border-box;background:linear-gradient(90deg,#7e22ce,#c2410c);color:#fff;border:0;border-radius:0;padding:11px 12px;text-align:center;font:700 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}'
   + '#ia-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px}'
   + '#ia-ov.on{display:flex}'
   + '#ia-box{background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto;padding:18px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif}'
@@ -2217,16 +2854,11 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04d',items:[
-    'El botón para subir al principio pasa a la izquierda, para que no lo tape «💬 Pregúntanos».',
-    'Lactancia acumulada: ahora tiene en cuenta el número de hijos (parto o adopción múltiple).',
-    'Descansos por JIC: puedes indicar cuántos días dura y la fecha del descanso sale bien.',
-    'Arreglados la calculadora de fallecimiento al quitar el desplazamiento y las ventanas que salían a la vez al abrir la app.',
-    'Aclarados los textos de excedencias (qué cuenta como tiempo de servicio) y del resumen de guardias.',
-    'Nuevo apartado 8.1 (excedencia por servicios en el sector público), marco legal actualizado (jornada de 35 h para militares) y el buscador encuentra «paternidad» y «maternidad».',
-    'En iPhone ya no se amplía la pantalla al escribir, y la calculadora de adopción también enlaza con la de lactancia.',
-    'Violencia de género: aclarado que lo que se prorroga hasta 18 meses es la reserva del destino, no la excedencia.',
-    'Revisada toda la app con la guía de conciliación de noviembre de 2026: corregidos varios datos y añadidas dudas frecuentes (familia monoparental, lactancia, excedencias, guardias de parejas y más).']};
+  var NOV={id:'2026-12-05-v30',items:[
+    'Nuevo «¿Qué me corresponde?»: marca tu situación y te dice qué medidas tienes.',
+    'Nuevas calculadoras: plazo de respuesta del jefe, vacaciones y asuntos propios proporcionales y excedencia por cuidado.',
+    'Modelos de solicitud listos para copiar, glosario de siglas, botón Compartir y fechas al calendario.',
+    'Copia de seguridad del contador de descansos y más información de la guía de noviembre de 2026.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
