@@ -60,9 +60,10 @@
         .chip-busca.activo { background: #fff; color: #000; }
         #chipsBusca { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 2px; margin-top: 0.5rem; }
         .btn-herramienta { background: #1f2937; color: #fff; font-weight: 700; font-size: 0.85rem; border: 1px solid #4b5563; border-radius: 0.5rem; padding: 0.6rem 0.9rem; min-height: 44px; }
-        .btn-subir { position: fixed; right: 14px; bottom: 16px; z-index: 40; width: 48px; height: 48px; border-radius: 9999px; border: 0; background: #ff8c00; color: #000; font-size: 1.4rem; font-weight: 800; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        /* A la izquierda: la esquina derecha la ocupa el botón «Pregúntanos» */
+        .btn-subir { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; width: 48px; height: 48px; border-radius: 9999px; border: 0; background: #ff8c00; color: #000; font-size: 1.4rem; font-weight: 800; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
         .btn-subir.hidden { display: none; }
-        .aviso-version { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 60; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: #1a1a2e; border: 2px solid #ff8c00; color: #fff; font-size: 0.9rem; box-shadow: 0 4px 14px rgba(0,0,0,0.6); }
+        .aviso-version { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: #1a1a2e; border: 2px solid #ff8c00; color: #fff; font-size: 0.9rem; box-shadow: 0 4px 14px rgba(0,0,0,0.6); }
         .aviso-version.hidden { display: none; }
         .aviso-version span { flex: 1; }
         .aviso-version button { background: #6b21a8; color: #fff; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 0.375rem; }
@@ -1067,9 +1068,11 @@
         <input type="date" id="clNac" class="calc-input" onchange="calcLactancia()">
         <label class="calc-label" for="clFin">Último día de tu permiso por nacimiento/adopción</label>
         <input type="date" id="clFin" class="calc-input" onchange="calcLactancia()">
+        <label class="calc-label" for="clHijos">Número de hijos (parto, adopción o acogimiento múltiple)</label>
+        <input type="number" id="clHijos" class="calc-input" min="1" max="8" value="1" inputmode="numeric" oninput="calcLactancia()">
         <label class="calc-label" for="clFestivos">Festivos entre semana en ese periodo (calendario de tu localidad)</label>
         <input type="number" id="clFestivos" class="calc-input" min="0" value="0" inputmode="numeric" oninput="calcLactancia()">
-        <label class="calc-label" for="clVac">Días de vacaciones de un año (22 o más según antigüedad)</label>
+        <label class="calc-label" for="clVac">Días de vacaciones que restar (por defecto, las de un año: 22 o más según antigüedad)</label>
         <input type="number" id="clVac" class="calc-input" min="0" value="22" inputmode="numeric" oninput="calcLactancia()">
         <label class="calc-label" for="clOtros">Días laborables de asuntos particulares u otros permisos ya disfrutados desde el nacimiento</label>
         <input type="number" id="clOtros" class="calc-input" min="0" value="0" inputmode="numeric" oninput="calcLactancia()">
@@ -1148,6 +1151,10 @@
         <div id="cdDuracionWrap">
             <label class="calc-label" for="cdDias">Duración de la actividad (días)</label>
             <input type="number" id="cdDias" class="calc-input" min="1" value="7" inputmode="numeric" oninput="calcDescansos()">
+        </div>
+        <div id="cdJicWrap" class="hidden">
+            <label class="calc-label" for="cdJicDias">Duración de la JIC (días de 24 h)</label>
+            <input type="number" id="cdJicDias" class="calc-input" min="1" value="1" inputmode="numeric" oninput="calcDescansos()">
         </div>
         <div id="cdFechaWrap">
             <label class="calc-label" for="cdFecha" id="cdFechaLabel">Día en que termina la guardia</label>
@@ -1551,7 +1558,15 @@
         const grado = document.getElementById('cfGrado').value;
         const selLocalidad = document.getElementById('cfLocalidad');
         const desplaz = document.getElementById('cfDesplaz').checked;
-        if (desplaz) selLocalidad.value = 'distinta'; // el desplazamiento implica otra localidad
+        // El desplazamiento implica otra localidad; al quitarlo se recupera lo que había elegido el usuario
+        if (desplaz) {
+            if (!selLocalidad.disabled) selLocalidad.dataset.antes = selLocalidad.value;
+            selLocalidad.value = 'distinta';
+            selLocalidad.disabled = true;
+        } else if (selLocalidad.disabled) {
+            selLocalidad.disabled = false;
+            selLocalidad.value = selLocalidad.dataset.antes || 'misma';
+        }
         const distinta = selLocalidad.value === 'distinta';
         const res = document.getElementById('cfResultado');
 
@@ -1640,6 +1655,7 @@
         const dias = (6 + (mono ? 22 : 11) + (disc ? 2 : 0) + (hijos - 1)) * 7 + hosp;
         document.getElementById('clNac').value = aISO(inicio);
         document.getElementById('clFin').value = aISO(sumarDias(inicio, dias - 1));
+        document.getElementById('clHijos').value = hijos;
         calcLactancia();
         const btnLact = [...document.querySelectorAll('#pantalla_calc .acordeon-btn')][2];
         cambiarAcordeon(btnLact, true);
@@ -1670,18 +1686,30 @@
         const otros = Math.round(numero('clOtros', 0));
         const horasDia = parseFloat(document.getElementById('clHoras').value);
 
-        const horas = Math.max(0, laborables - festivos - vac - otros); // 1 hora por día laborable
+        const hijos = Math.max(1, Math.round(numero('clHijos', 1)));
+        const dias = Math.max(0, laborables - festivos - vac - otros);
+        const horas = dias * hijos; // 1 hora por día laborable, que aumenta en proporción si son varios hijos (norma 8ª)
         const diasAcum = horas / horasDia;
+        // Parte de las vacaciones anuales que corresponde al periodo (solo como referencia)
+        const diasPeriodo = Math.round((ultimoDia - fin) / 86400000);
+        const vacProp = Math.round(vac * diasPeriodo / 365);
 
         let html = '<p class="calc-total">' + Math.floor(diasAcum) + ' <span>jornadas completas</span></p>';
         html += filaResultado('Días laborables (L-V) tras el permiso', laborables);
         html += filaResultado('− Festivos', festivos);
         html += filaResultado('− Vacaciones', vac);
         html += filaResultado('− Otros permisos', otros);
-        html += filaResultado('= Horas de lactancia', horas + ' h');
+        if (hijos > 1) {
+            html += filaResultado('= Días con hora de lactancia', dias);
+            html += filaResultado('× ' + hijos + ' hijos', horas + ' h');
+        } else {
+            html += filaResultado('= Horas de lactancia', horas + ' h');
+        }
         html += filaResultado('÷ ' + String(horasDia).replace('.', ',') + ' h/día', diasAcum.toFixed(2).replace('.', ',') + ' días');
         html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">'
             + '<li>Se disfruta a continuación del permiso por nacimiento, sin fraccionar, y decae el ' + fmt(ultimoDia) + ' (víspera de que cumpla 12 meses).</li>'
+            + (vacProp < vac ? '<li>Se restan las vacaciones de un año entero. Si tu unidad solo resta la parte del periodo (unos ' + vacProp + ' días), pon esa cifra en «Días de vacaciones que restar».</li>' : '')
+            + (hijos > 1 ? '<li>Con varios hijos, la hora diaria aumenta en proporción (norma 8ª). Confirma con tu unidad cómo lo aplica en la acumulada.</li>' : '')
             + '<li>Cálculo orientativo: tu unidad lo hará con el calendario laboral de tu localidad de destino. Pregunta cómo redondea la fracción de día.</li>'
             + '<li>Exonera de guardias hasta que se agota el periodo acumulado.</li></ul>';
         res.innerHTML = html;
@@ -1692,7 +1720,7 @@
     const TOPE_ANUAL = 10;
     const TIPOS_DESCANSO = {
         g24: { nombre: 'Guardia 24h+', fecha: 'Día en que entras de guardia', dobl: true },
-        jic: { nombre: 'JIC 24h+', fecha: 'Día en que empieza la JIC', dobl: true },
+        jic: { nombre: 'JIC 24h+', fecha: 'Día en que empieza la JIC', dobl: true, duracion: true },
         extra: { nombre: 'Act. extraordinaria', fecha: 'Día en que termina la actividad', bloque: 7, campo: 'da' },
         prep: { nombre: 'Preparación / misión', fecha: 'Día en que termina la actividad', bloque: 5, campo: 'dpp' },
         g_menos24: { nombre: 'Guardia <24h', jeuco: 'Puede generar un descanso adicional inferior a 1 día, según la duración. Lo fija el JEUCO.' },
@@ -1725,6 +1753,7 @@
         const t = TIPOS_DESCANSO[tipo];
         const res = document.getElementById('cdResultado');
         document.getElementById('cdDuracionWrap').classList.toggle('hidden', !t.bloque);
+        document.getElementById('cdJicWrap').classList.toggle('hidden', !t.duracion);
         document.getElementById('cdFechaWrap').classList.toggle('hidden', !t.fecha);
         document.getElementById('cdFestivoWrap').classList.toggle('hidden', !t.dobl);
         if (t.fecha) document.getElementById('cdFechaLabel').textContent = t.fecha + (t.bloque ? ' (para el contador)' : '');
@@ -1745,7 +1774,9 @@
         if (t.dobl) {
             html += '<p class="calc-total">1 DO <span>+</span> 1 DA</p>';
             if (fecha) {
-                let dia = siguienteLaborable(fecha);
+                // En la JIC de varios días, el descanso se cuenta desde su último día
+                const jicDias = t.duracion ? Math.max(1, Math.round(numero('cdJicDias', 1))) : 1;
+                let dia = siguienteLaborable(sumarDias(fecha, jicDias - 1));
                 if (document.getElementById('cdFestivo').checked) dia = siguienteLaborable(dia);
                 html += filaResultado('Descanso Obligatorio (no postergable)', fmt(dia));
             } else {
@@ -1753,7 +1784,7 @@
             }
             html += filaResultado('Descanso Adicional', 'preferentemente en baja actividad');
             notas.push('El DO es el día siguiente o, si cae en sábado, domingo o festivo, el primer día laborable. Marca la casilla si ese día es festivo en tu localidad (si hay varios festivos seguidos, cuenta tú el primer laborable).');
-            if (tipo === 'jic') notas.push('Si la JIC dura más de 24h, el DO es el primer día laborable tras su final.', 'Si la JIC forma parte de un ejercicio más largo, no genera DO: se aplica el DPP del ejercicio (Orient. ET 8.c).');
+            if (tipo === 'jic') notas.push('Si la JIC dura varios días, el DO es el primer día laborable tras su final.', 'Si la JIC forma parte de un ejercicio más largo, no genera DO: se aplica el DPP del ejercicio (Orient. ET 8.c).');
             descansoActual = { tipo: tipo, anio: anio, fecha: fecha ? aISO(fecha) : null, da: 1, dpp: 0 };
         } else {
             const dias = Math.max(0, Math.round(numero('cdDias', 0)));
@@ -2101,12 +2132,19 @@
   + '<h3>🤖 Android (Chrome)</h3><ol><li>Abre la app en <b>Chrome</b>.</li><li>Pulsa el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li><li>Confirma con <b>Instalar</b>.</li></ol>'
   + '<h3>🍎 iPhone y iPad (Safari)</h3><ol><li>Abre la app en <b>Safari</b> (no desde WhatsApp ni Telegram).</li><li>Pulsa <b>Compartir</b> (cuadrado con flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b>.</li><li>Pulsa <b>Añadir</b>.</li></ol>'
   + '<button id="ia-x" type="button">Cerrar</button></div>';
-  document.body.insertBefore(b, document.body.firstChild); document.body.appendChild(o);
+  // Ya instalada (abierta como app): no se muestra la barra ni la ventana
+  var instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!instalada) document.body.insertBefore(b, document.body.firstChild);
+  document.body.appendChild(o);
+  window.addEventListener('appinstalled', function(){ if (b.parentNode) b.remove(); o.classList.remove('on'); });
   var dp = null, go = o.querySelector('#ia-go');
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp = e; go.style.display = 'block'; });
   go.onclick = function(){ if (dp) { dp.prompt(); dp = null; go.style.display = 'none'; o.classList.remove('on'); } };
   b.onclick = function(){ o.classList.add('on'); };
-  if (!(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone)) setTimeout(function(){ o.classList.add('on'); }, 600);
+  // La ventana se abre sola una única vez, en la primera visita; después, con la barra de arriba
+  // Quien ya usaba la app (tiene guardada la ayuda) no la ve de golpe junto a «Novedades»
+  var visto = null; try { visto = localStorage.getItem('instalarVistoAJ') || localStorage.getItem('ayudaVistaAJ'); } catch (e) {}
+  if (!instalada && !visto) setTimeout(function(){ o.classList.add('on'); try { localStorage.setItem('instalarVistoAJ', '1'); } catch (e) {} }, 600);
   o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
   o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
 })();
@@ -2127,10 +2165,16 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-04c',items:['Nuevo botón «💬 Pregúntanos»: si no encuentras lo que buscas, envíanos tu duda y te responderemos.']};
-  var key='novedades-'+location.host, last=null;
-  try{last=localStorage.getItem(key)}catch(e){}
+  var NOV={id:'2026-12-04d',items:[
+    'El botón para subir al principio pasa a la izquierda, para que no lo tape «💬 Pregúntanos».',
+    'Lactancia acumulada: ahora tiene en cuenta el número de hijos (parto o adopción múltiple).',
+    'Descansos por JIC: puedes indicar cuántos días dura y la fecha del descanso sale bien.',
+    'Arreglados la calculadora de fallecimiento al quitar el desplazamiento y las ventanas que salían a la vez al abrir la app.']};
+  var key='novedades-'+location.host, last=null, usuario=null;
+  try{last=localStorage.getItem(key); usuario=localStorage.getItem('ayudaVistaAJ')}catch(e){}
   if(last===NOV.id) return;
+  // Primera visita: no hay nada «nuevo» que contar; se marca como visto
+  if(last===null&&usuario===null){try{localStorage.setItem(key,NOV.id)}catch(e){} return;}
   setTimeout(function(){
     var o=document.createElement('div');
     o.setAttribute('role','dialog');
