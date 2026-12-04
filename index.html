@@ -396,7 +396,7 @@
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
-        <span>3.7 Ausencias por enfermedad sin baja</span><span class="chevron text-tactical-orange text-lg">▼</span>
+        <span>3.7 Ausencias por enfermedad sin baja (Días AZ)</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <p class="mb-2">Si te pones malo (enfermedad o accidente propio) y no necesitas parte de baja, puedes faltar sin pedir la baja.</p>
@@ -2124,7 +2124,7 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-03b',items:['Al abrir la web sale un aviso de cómo instalar la app, hasta que la instales.']};
+  var NOV={id:'2026-12-04',items:['El apartado 3.7 Ausencias por enfermedad sin baja ahora también se llama «Días AZ», para encontrarlo más fácil.']};
   var key='novedades-'+location.host, last=null;
   try{last=localStorage.getItem(key)}catch(e){}
   if(last===NOV.id) return;
