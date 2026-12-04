@@ -56,8 +56,8 @@ PASO 3 - PWABUILDER (app para Google Play)
   1. Entra en https://www.pwabuilder.com y pega la dirección de la app.
   2. Revisa la puntuación (manifest, service worker y seguridad ya están preparados).
   3. Pulsa "Package for stores" > Android > Generate package.
-     Package ID recomendado: com.guiaconciliacion.app (no se puede cambiar
-     después de publicar).
+     Package ID ELEGIDO (05/12/2026): com.guiaconciliacion.app
+     (no se puede cambiar después de publicar; no usar otro).
   4. Descarga el zip. GUARDA EN LUGAR SEGURO el archivo signing.keystore y las
      contraseñas: sin ellos no podrás publicar actualizaciones nunca más.
   5. Dentro del zip viene assetlinks.json. Súbelo a Hostinger en:
