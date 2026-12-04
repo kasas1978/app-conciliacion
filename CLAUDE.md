@@ -24,3 +24,11 @@ Sirve la carpeta con `python3 -m http.server` y abre `index.html` con Playwright
 (Chromium ya instalado). Comprueba que no hay errores en la consola ni avisos de
 la Content-Security-Policy, y que las calculadoras y el contador de descansos
 siguen funcionando.
+
+## Buzón «Pregúntanos» (04/12/2026, conciliacion-v28)
+Bloque al final de index.html (clases `bzaj-`): botón flotante «💬 Pregúntanos» abajo a la derecha y ventana con el formulario.
+Envía por fetch no-cors al formulario de Google común a las apps (cuenta de Gmail aparte del propietario):
+`https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
+con `entry.372053091` = «Guía Conciliación», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
+La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`: no la quites o el buzón deja de enviar.
+`window.abrirBuzon(texto)` abre la ventana con la pregunta ya escrita.
