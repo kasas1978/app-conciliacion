@@ -45,3 +45,4 @@ La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`
 - `irACalc(idBoton)` abre una calculadora concreta; `recordatorioEnero()` descarga el .ics del 31 de enero (botón `btnRecordatorio` de la calculadora de antigüedad).
 - `MS_TIPOS`: el 6º elemento, si existe, sustituye al destinatario (excedencia → Subsecretario de Defensa).
 - Numeración de las pantallas 8 y 10 igualada a la de la guía. Los 6 días se llaman siempre «asuntos particulares»; «asuntos propios» es solo la licencia sin sueldo.
+- v34: apartado «Si te dan la baja» en la pantalla 3 y modelo de parte de baja, según la Instrucción 1/2013 de la **Subsecretaría** de Defensa (no SEDEF). Las orientaciones del ET de descansos no están en BOE ni BOD; la tabla de su Anexo I remite por error al 8.c para las guardias «on call» activadas: lo correcto (texto del cuerpo) es 7.c y, si hay activación, 8.b.

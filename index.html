@@ -165,7 +165,7 @@
         <button data-keywords="modelos solicitud instancia escrito pedir permiso plantilla redactar borrador" onclick="abrirPantalla('pantalla_modelos')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>📝 Modelos de Solicitud<small class="menu-sub">Borrador de la instancia para pedir cada permiso o reducción</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="consideraciones generales necesidades servicio silencio administrativo vacaciones permisos reducciones licencias recursos computo plazos respuesta contestar resolver jefe acreditacion justificante documentacion" onclick="abrirPantalla('pantalla1')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>1. Consideraciones Generales<small class="menu-sub">Cómo y dónde se piden vacaciones, permisos y reducciones</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="vacaciones dias anuales antiguedad trienios aplazamiento interrupcion verano estival incapacidad baja extranjero compensacion" onclick="abrirPantalla('pantalla2')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>2. Vacaciones<small class="menu-sub">Cuántos días tienes y cuándo se pueden aplazar o interrumpir</small></span><span class="text-tactical-orange">❯</span></button>
-        <button data-keywords="permisos asuntos particulares propios moscosos accidente enfermedad grave cirugia fallecimiento traslado mudanza deber inexcusable ausencia indispuesto indisposicion sin baja malo enfermedad propia 4 dias az dias az" onclick="abrirPantalla('pantalla3')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>3. Permisos Generales<small class="menu-sub">Asuntos particulares, enfermedad, fallecimiento y otros permisos</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="permisos asuntos particulares propios moscosos accidente enfermedad grave cirugia fallecimiento traslado mudanza deber inexcusable baja medica it incapacidad temporal parte sobre cerrado alta recaida ausencia indispuesto indisposicion sin baja malo enfermedad propia 4 dias az dias az" onclick="abrirPantalla('pantalla3')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>3. Permisos Generales<small class="menu-sub">Asuntos particulares, enfermedad, fallecimiento y otros permisos</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="conciliacion nacimiento paternidad maternidad permiso de paternidad permiso de maternidad bebe hijo parto adopcion acogimiento guarda tutela internacional lactancia permiso parental matrimonio boda pareja hecho fecundacion prenatales medicos prematuros gestacion embarazo organos donacion monoparental" onclick="abrirPantalla('pantalla4')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>4. Conciliación y Nacimiento<small class="menu-sub">Boda, nacimiento, adopción, gestación, lactancia y parental</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="reduccion jornada enfermedad muy grave cuidado menores guarda legal discapacidad cancer prematuros hospitalizados exoneracion guardias custodia compartida monoparental mayores terrorismo" onclick="abrirPantalla('pantalla5')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>5. Reducción de Jornada<small class="menu-sub">Reducir la jornada por hijos o familiares y qué libra de guardias</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="licencias asuntos propios estudios meses sin retribucion sueldo formativas mtm" onclick="abrirPantalla('pantalla6')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>6. Licencias<small class="menu-sub">Asuntos propios sin sueldo y licencia por estudios</small></span><span class="text-tactical-orange">❯</span></button>
@@ -432,13 +432,34 @@
             <li><strong>Hasta 4 días</strong> por año natural.</li>
             <li><strong>Máximo 3 seguidos.</strong></li>
             <li><strong class="text-green-400">Sin descuento de sueldo.</strong></li>
-            <li>Al volver, justifica la causa <strong>de inmediato</strong> ante el Jefe de tu UCO (justificante médico).</li>
+            <li>Al volver, justifica la causa <strong>de inmediato</strong> ante el Jefe de tu UCO, con el justificante que te pidan.</li>
+            <li>Tu unidad la anota en SIPERDEF el mismo día.</li>
         </ul>
         <div class="faq-box">
             <p class="faq-question">¿Y si necesito más días?</p>
             <p class="faq-answer">Si pasas de 3 días seguidos o ya has gastado los 4 del año, hay que tramitar la baja temporal para el servicio.</p>
         </div>
-        <p class="fuente">Instrucción 1/2013 SEDEF, de 14 de enero, sobre bajas temporales para el servicio, apartado 9.2</p>
+        <p class="fuente">Instrucción 1/2013, de 14 de enero, de la Subsecretaría de Defensa, sobre bajas temporales para el servicio, apartado noveno</p>
+    </div>
+
+    <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
+        <span>Si te dan la baja (Incapacidad Temporal)</span><span class="chevron text-tactical-orange text-lg">▼</span>
+    </button>
+    <div class="accordion-content">
+        <ul class="list-disc pl-5 space-y-2 text-sm">
+            <li><strong>Avisa</strong> a tu unidad al empezar la jornada y, como muy tarde, en 24 horas (tú o alguien por ti).</li>
+            <li><strong>Parte de solicitud de baja:</strong> lo entregas a tu jefe de unidad en <strong>sobre cerrado</strong>, como máximo 3 días después del informe médico, con la duración prevista y dónde vas a estar (dirección y teléfono). Solo pueden verlo tu jefe, quien gestiona la baja y el servicio médico.</li>
+            <li><strong>Resolución:</strong> tu jefe tiene 3 días para acordarla; si no lo hace, se entiende concedida. La baja cuenta desde el primer día que no te presentas. Contra la resolución de baja o de alta puedes recurrir en alzada en 1 mes.</li>
+            <li><strong>Mientras dure:</strong> cada 15 días hay que enviar el parte de confirmación (si no te atiende la Sanidad Militar, lo envías tú o alguien por ti). Si no lo envías después de pedírtelo, te pueden dar el alta.</li>
+            <li><strong>Dónde estar:</strong> en tu domicilio habitual autorizado; para estar en otro sitio necesitas permiso expreso de tu jefe. No puedes hacer actividad profesional.</li>
+            <li><strong>Alta:</strong> entrega el parte de alta en sobre cerrado, como máximo al día siguiente de que te lo den.</li>
+            <li><strong>Sueldo:</strong> se calcula sobre tus retribuciones fijas del mes anterior (Real Decreto-ley 20/2012). Cobras el <strong class="text-green-400">100 %</strong> si la baja es por el servicio (contingencia profesional), si hay hospitalización u operación, por radioterapia o quimioterapia, si empieza durante el embarazo y en la baja por riesgo durante el embarazo o la lactancia natural.</li>
+            <li><strong>Recaídas:</strong> si vuelves a estar de baja por lo mismo antes de 180 días desde el alta anterior, es la misma baja, no una nueva.</li>
+            <li><strong>Por el servicio:</strong> indícalo en el parte; se abre un expediente y tu jefe resuelve en 10 días como máximo.</li>
+            <li><strong>En el extranjero:</strong> los informes pueden ser de un médico del lugar de destino o comisión.</li>
+            <li>Si la baja coincide con tus vacaciones, las disfrutas en otra fecha. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla2')">Ver en 2. Vacaciones ❯</button></li>
+        </ul>
+        <p class="fuente">Instrucción 1/2013 de la Subsecretaría de Defensa, apartados segundo a décimo y disposiciones adicionales 1ª y 2ª</p>
     </div>
 </section>
 
@@ -1429,7 +1450,6 @@
         <tr><td><strong>OMI</strong></td><td>Observatorio Militar para la Igualdad entre mujeres y hombres en las FAS</td></tr>
         <tr><td><strong>OR. ET.</strong></td><td>Orientaciones del Ejército de Tierra para aplicar la Orden DEF/1363/2016</td></tr>
         <tr><td><strong>RD</strong></td><td>Real decreto</td></tr>
-        <tr><td><strong>SEDEF</strong></td><td>Secretaría de Estado de Defensa</td></tr>
         <tr><td><strong>SEFP</strong></td><td>Secretaría de Estado de Función Pública</td></tr>
         <tr><td><strong>SIPERDEF</strong></td><td>Sistema de información de personal del Ministerio de Defensa</td></tr>
         <tr><td><strong>SUBDEF</strong></td><td>Subsecretaría (o Subsecretario) de Defensa</td></tr>
@@ -1460,7 +1480,7 @@
             <li>Orden DEF/111/2019 (Observatorio Militar para la Igualdad).</li>
             <li>Resolución de 14 de abril de 2026, SEFP (jornada y horarios del personal civil de la AGE; no se aplica directamente a los militares).</li>
             <li>Real Decreto-ley 9/2025 (ampliación del permiso de nacimiento y cuidado).</li>
-            <li>Instrucción 1/2013 SEDEF (bajas temporales para el servicio).</li>
+            <li>Instrucción 1/2013 de la Subsecretaría de Defensa (bajas temporales para el servicio).</li>
             <li>Criterios vigentes SUBDEF, DIGENPER y DGFP.</li>
         </ul>
         <h3 class="text-tactical-orange font-bold mb-2 uppercase border-t border-gray-600 pt-3">Consultas oficiales</h3>
@@ -2713,12 +2733,14 @@
             m('Permiso de gestación: desde la semana 37 de embarazo (35 si es múltiple)', 'pantalla4');
             m('Tiempo para exámenes prenatales y preparación al parto (también tu pareja)', 'pantalla4');
             m('Puesto adaptado al embarazo, por prescripción médica, sin perder el destino', 'pantalla11');
+            m('Baja por riesgo durante el embarazo, cobrando el 100 %, si tu trabajo puede afectar a tu salud o a la del bebé', 'pantalla3');
             m(si('mono') ? 'Permiso por nacimiento de 32 semanas (familia monoparental)' : 'Permiso por nacimiento de 19 semanas para cada progenitor', 'pantalla4');
         }
         if (h === 'b12') {
             m(si('mono') ? 'Permiso por nacimiento de 32 semanas (familia monoparental)' : 'Permiso por nacimiento: 19 semanas (6 obligatorias y 11 antes de que cumpla 12 meses)', 'pantalla4');
             m('Lactancia: 1 hora al día o jornadas completas acumuladas; te libra de guardias', 'pantalla4');
             m('Puesto adaptado durante la lactancia si tus ausencias no encajan con el servicio', 'pantalla11');
+            m('Baja por riesgo durante la lactancia natural, cobrando el 100 %', 'pantalla3');
         }
         if (peque) m('Reducción de jornada por guarda legal: con un hijo menor de 4 años te libra directamente de guardias', 'pantalla5');
         if (h === 'm12') m('Reducción de jornada por guarda legal (de 4 a 12 años, librarte de guardias depende del servicio)', 'pantalla5');
@@ -2808,6 +2830,7 @@
             m('Descansos al terminar la misión (nunca menos que los festivos y no hábiles pasados en zona)', 'pantalla10');
             m('Si por la misión no puedes coger vacaciones o asuntos particulares en el año, los disfrutas en el primer semestre siguiente', 'pantalla2');
         }
+        if (si('baja')) m('Cómo se pide la baja, qué hay que entregar y cuándo cobras el 100 %', 'pantalla3');
         if (si('baja')) m('Si la baja coincide con tus vacaciones, las disfrutas en otra fecha (hasta 18 meses después del final del año)', 'pantalla2');
         if (si('boda')) m('Permiso por matrimonio o pareja de hecho: 15 días naturales', 'pantalla4');
         if (si('mudanza')) m('Permiso de 1 día por traslado de domicilio', 'pantalla3');
@@ -2861,6 +2884,7 @@
         ['Medidas por violencia de género o sexual', 'la reducción de jornada o la reordenación del tiempo de trabajo por razón de violencia de género o violencia sexual', 'artículo 8 de la Orden DEF/253/2015', 'Documento que acredite la situación (orden de protección, sentencia, informe del Ministerio Fiscal o certificado de un organismo público de atención especializada).', 'Indica en el detalle la reducción o el horario que necesitas. La normativa protege tu intimidad y tus datos.'],
         ['Que no coincidan las guardias (pareja de militares con hijo menor de 12 años)', 'la medida para que no coincidan las guardias y servicios de ambos progenitores', 'Criterio de DIGENPER de 22 de noviembre de 2018', 'Documento que acredite la convivencia y el hijo menor de 12 años, y copia de la solicitud de mi pareja.', 'Con 1 mes de antelación. Si estáis en unidades distintas, indica en el detalle a cuál de los dos se le cambia primero la guardia.'],
         ['Aplazamiento de comisión en el exterior', 'el aplazamiento de la comisión de servicio para participar en operaciones fuera del territorio nacional', 'artículo 19 de la Orden Ministerial 76/2011', 'Documento que acredite el motivo (citación judicial, fecha probable del parto, certificado de defunción o resolución de lanzamiento).', 'Hasta 6 meses (9 si vas a ser padre y la comisión coincide con la fecha probable del parto). Indica en el detalle el motivo.'],
+        ['Parte de solicitud de baja temporal', 'la baja temporal para el servicio', 'apartado cuarto de la Instrucción 1/2013, de la Subsecretaría de Defensa', 'Informe o parte médico de baja (todo en sobre cerrado).', 'Entrégalo en sobre cerrado como máximo 3 días después del informe médico. Indica en el detalle si es por enfermedad común o por el servicio, la duración prevista y dónde estarás (dirección y teléfono). No hace falta poner el diagnóstico en la solicitud.'],
         ['Excedencia por cuidado de familiares', 'la situación de excedencia por cuidado de familiares', 'artículo 29 del Real Decreto 1111/2015', 'Documentos que acreditan el parentesco y la situación (Resolución 430/03314/25 de DIGENPER) y declaración responsable de que no realizo ninguna actividad que impida el cuidado.', 'Va dirigida al Subsecretario de Defensa y se entrega por conducto reglamentario en tu unidad. Indica en el detalle a quién cuidas y la duración prevista.', 'EXCMO./EXCMA. SR./SRA. SUBSECRETARIO/A DE DEFENSA']
     ];
     function iniciarModelos() {
@@ -2949,9 +2973,9 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v33',items:[
-    'Necesidades del servicio: las tres condiciones que deben cumplir para limitarte un permiso (útil para recurrir).',
-    'Pequeños arreglos en la calculadora de excedencia y más detalles de la guía.']};
+  var NOV={id:'2026-12-05-v34',items:[
+    'Nuevo apartado «Si te dan la baja»: cómo se pide, qué entregar, plazos y cuándo cobras el 100 % (pantalla 3).',
+    'Modelo de parte de solicitud de baja y baja por riesgo durante el embarazo o la lactancia en «¿Qué me corresponde?».']};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
