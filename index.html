@@ -1431,6 +1431,7 @@
         <tr><th>Sigla</th><th>Significado</th></tr>
         <tr><td><strong>AGE</strong></td><td>Administración General del Estado</td></tr>
         <tr><td><strong>AP</strong></td><td>Días de asuntos particulares («moscosos»)</td></tr>
+        <tr><td><strong>AZ</strong></td><td>Días de ausencia por enfermedad sin baja (hasta 4 al año)</td></tr>
         <tr><td><strong>BAE</strong></td><td>Base, acuartelamiento o establecimiento</td></tr>
         <tr><td><strong>BOD</strong></td><td>Boletín Oficial del Ministerio de Defensa</td></tr>
         <tr><td><strong>DA</strong></td><td>Descanso adicional</td></tr>
@@ -1441,6 +1442,7 @@
         <tr><td><strong>EMAD</strong></td><td>Estado Mayor de la Defensa</td></tr>
         <tr><td><strong>ET</strong></td><td>Ejército de Tierra</td></tr>
         <tr><td><strong>FAS</strong></td><td>Fuerzas Armadas</td></tr>
+        <tr><td><strong>FP</strong></td><td>Formación profesional</td></tr>
         <tr><td><strong>IP</strong></td><td>Interés particular (excedencia o jornada reducida)</td></tr>
         <tr><td><strong>IRE</strong></td><td>Indemnización por residencia eventual</td></tr>
         <tr><td><strong>IT</strong></td><td>Incapacidad temporal (baja médica)</td></tr>
@@ -1454,6 +1456,7 @@
         <tr><td><strong>OMI</strong></td><td>Observatorio Militar para la Igualdad entre mujeres y hombres en las FAS</td></tr>
         <tr><td><strong>OR. ET.</strong></td><td>Orientaciones del Ejército de Tierra para aplicar la Orden DEF/1363/2016</td></tr>
         <tr><td><strong>RD</strong></td><td>Real decreto</td></tr>
+        <tr><td><strong>RDL</strong></td><td>Real decreto-ley</td></tr>
         <tr><td><strong>SEFP</strong></td><td>Secretaría de Estado de Función Pública</td></tr>
         <tr><td><strong>SIPERDEF</strong></td><td>Sistema de información de personal del Ministerio de Defensa</td></tr>
         <tr><td><strong>SUBDEF</strong></td><td>Subsecretaría (o Subsecretario) de Defensa</td></tr>
@@ -2977,8 +2980,8 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v36',items:[
-    'Descansos revisados con las orientaciones del Ejército de Tierra completas: los DPP deben constar por escrito, tu unidad debe llevar un fichero de tus descansos que puedes consultar, y otros detalles.']};
+  var NOV={id:'2026-12-05-v37',items:[
+    'Glosario ampliado con AZ, FP y RDL.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
