@@ -140,7 +140,7 @@
 <!-- CALCULADORA RÁPIDA -->
 <div id="calculadoraGlobal" class="bg-gray-800 p-4 m-4 rounded-lg shadow-lg border-l-4 border-orange-500 fade-in">
     <h3 class="text-tactical-orange font-bold text-center mb-1 uppercase text-sm">Calculadora de Antigüedad</h3>
-    <p class="text-xs text-gray-400 text-center mb-3">Tus datos se guardan automáticamente en tu dispositivo.</p>
+    <p class="text-xs text-gray-400 text-center mb-3">Cuenta los años desde tu ingreso en las Fuerzas Armadas. Tus datos se guardan automáticamente en tu dispositivo.</p>
     <input type="number" id="aniosServicioGlobal" oninput="calcularYGuardarDias()" inputmode="numeric" step="1" max="60" placeholder="Introduce tus años de servicio..." class="w-full p-3 text-black font-bold rounded text-center shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-500 transition" min="0">
     <div id="resultadoCalculadoraGlobal" class="hidden mt-4 bg-tactical-purple p-3 rounded flex justify-around items-center shadow-inner">
         <div class="text-center w-1/2">
@@ -321,7 +321,7 @@
             <li><strong>Disfrute:</strong> Hasta el 31 de enero del año siguiente. Si las necesidades operativas y del servicio, debidamente justificadas, no permitieron disfrutarlas en el año natural: primer semestre del año siguiente.</li>
             <li><strong>Periodos:</strong> Mínimos de 5 días hábiles consecutivos. Se permite hasta 5 días hábiles sueltos/independientes, que <strong>se pueden juntar con los días de asuntos particulares</strong>.</li>
             <li><strong>Estival:</strong> Al menos 10 días entre el 15 de junio y 15 de septiembre, salvo que las misiones de tu unidad o las necesidades del servicio obliguen a otras fechas.</li>
-            <li><strong>Antigüedad:</strong> 15 años: 23 días · 20 años: 24 · 25 años: 25 · 30 o más: 26 (desde el día siguiente al cumplimiento).</li>
+            <li><strong>Antigüedad:</strong> 15 años: 23 días · 20 años: 24 · 25 años: 25 · 30 o más: 26 (desde el día siguiente al cumplimiento). Los años de servicio se cuentan desde la fecha de ingreso en las Fuerzas Armadas (art. 3 bis).</li>
             <li><strong>Extranjero:</strong> destinado o en comisión en el extranjero (sin estar desplegado en misión): <strong>+7 días naturales</strong> o la parte proporcional.</li>
             <li><strong>Parejas de militares</strong> con hijo &lt;12 años: al menos 5 días hábiles en las mismas fechas en vacaciones escolares de verano (según servicio).</li>
             <li><strong>Proporcionalidad:</strong> si el tiempo de servicio del año fue menor, los días son proporcionales. El reparto de la jornada a lo largo del año nunca puede cambiar el número de días de vacaciones ni de fiestas.</li>
@@ -800,10 +800,11 @@
         <ul class="list-disc pl-5 space-y-2">
             <li><strong>General:</strong> 16 de junio al 15 de septiembre (6,5 horas continuadas entre 08:00 y 15:00).</li>
             <li><strong>Especial dedicación:</strong> en verano, si el servicio lo requiere, 5 horas más a la semana.</li>
+            <li><strong>Otros periodos:</strong> el Subsecretario de Defensa puede fijar más periodos de jornada intensiva que coincidan con vacaciones escolares.</li>
             <li><strong>Ampliada (Conciliación):</strong> 1 de junio al 30 de septiembre, con hijos o tutelados de hasta 12 años (incluido el año en que los cumplen) o sin límite de edad si tienen discapacidad ≥33%, que convivan y estén a cargo. Derecho individual de ambos padres.</li>
             <li><em>Ojo: La reducción de jornada laboral no opera sobre la de verano, sino sobre la general de invierno.</em></li>
         </ul>
-        <p class="fuente">ODEF 1363/2016 art. 9 · Guía pág. 67-68</p>
+        <p class="fuente">ODEF 1363/2016 art. 9 y disp. final 5ª · Guía pág. 67-68</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>9.3 y 9.4 Flexibilidad / Reducción</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -826,6 +827,7 @@
     <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">10. DESCANSOS OBLIG/ADIC.</h2>
     <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange mt-4">
         <p class="text-xs text-gray-300">Estos descansos se aplican cuando por la actividad no cobras otra compensación económica que la de manutención y alojamiento (art. 10). Por eso, cobrar dietas, plus o IRE (que pagan esos gastos) NO te quita el derecho a descansar. Y en reducción de jornada sin exoneración, NO se descuenta sueldo los días de descanso de la ODEF 1363/2016.</p>
+        <p class="text-xs text-gray-300 mt-2">Las necesidades del servicio pueden cambiar las fechas o la duración de tus descansos, pero solo de forma oportuna, proporcionada y excepcional, motivada, individualizada y teniendo en cuenta tu derecho a conciliar. La decisión te la tienen que comunicar por escrito (art. 4).</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>10.3 Descanso Obligatorio (Guardias 24h)</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -1329,7 +1331,7 @@
         <p class="text-xs text-gray-300 mb-2">Para quien se incorpora o cesa a mitad de año, o ha estado un tiempo que no genera vacaciones (licencia sin sueldo, alumno de formación, suspensión de funciones o de empleo, excedencia…).</p>
         <label class="calc-label" for="cvAnio">Año</label>
         <input type="number" id="cvAnio" class="calc-input" min="2000" max="2100" inputmode="numeric" oninput="calcProporcional()">
-        <label class="calc-label" for="cvAnios">Años de servicio</label>
+        <label class="calc-label" for="cvAnios">Años de servicio (desde tu ingreso en las Fuerzas Armadas)</label>
         <input type="number" id="cvAnios" class="calc-input" min="0" max="60" inputmode="numeric" oninput="calcProporcional()">
         <label class="calc-label" for="cvAlta">Fecha de incorporación (solo si fue en ese año)</label>
         <input type="date" id="cvAlta" class="calc-input" onchange="calcProporcional()">
@@ -2973,9 +2975,8 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v34',items:[
-    'Nuevo apartado «Si te dan la baja»: cómo se pide, qué entregar, plazos y cuándo cobras el 100 % (pantalla 3).',
-    'Modelo de parte de solicitud de baja y baja por riesgo durante el embarazo o la lactancia en «¿Qué me corresponde?».']};
+  var NOV={id:'2026-12-05-v35',items:[
+    'Revisado con la Orden DEF/1363/2016 consolidada: los años de servicio se cuentan desde tu ingreso en las Fuerzas Armadas, periodos extra de jornada intensiva y cómo te pueden limitar un descanso.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
