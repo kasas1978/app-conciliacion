@@ -206,6 +206,7 @@
             <li>La jornada será, con carácter general, la del personal de la AGE adaptada a la operatividad militar.</li>
             <li>Las necesidades del servicio prevalecerán sobre las fechas y duración de los permisos, vacaciones, reducciones y licencias.</li>
             <li>La limitación por necesidades del servicio se hará de forma justificada, motivada, individualizada y notificada por escrito.</li>
+            <li>Además, debe cumplir tres condiciones: ser <strong>oportuna, proporcionada y excepcional</strong>, y tener en cuenta tu derecho a conciliar. Si te deniegan algo sin cumplirlas, puedes recurrir.</li>
         </ul>
     </div>
 
@@ -577,7 +578,7 @@
             <li><strong>Renuncias repetidas:</strong> si renuncias y vuelves a pedirla una y otra vez para que coincida con vacaciones, festivos, jornadas especiales o comisiones ya asignadas, el jefe puede denegarla.</li>
             <li><strong>Cambios familiares:</strong> cualquier cambio que afecte a la reducción debes comunicarlo y justificarlo a tu jefe. Si no lo haces tras pedírtelo, te la pueden quitar.</li>
             <li><strong>Por escrito:</strong> el jefe fija el horario, las horas de reducción, el porcentaje de descuento de sueldo y si te libra o no de guardias. Esas condiciones pueden cambiar si cambian las necesidades del servicio, avisándote por escrito.</li>
-            <li><strong>Sueldo:</strong> el descuento se calcula con las fórmulas del Anexo II y también se aplica en vacaciones y asuntos particulares. <button type="button" class="text-tactical-orange underline font-bold" onclick="irACalcSueldo()">Calcula tu sueldo con reducción ❯</button></li>
+            <li><strong>Sueldo:</strong> el descuento se calcula con las fórmulas del Anexo II y también se aplica en vacaciones y asuntos particulares. La reducción es compatible con cobrar el complemento de dedicación especial, cuando corresponda. <button type="button" class="text-tactical-orange underline font-bold" onclick="irACalcSueldo()">Calcula tu sueldo con reducción ❯</button></li>
         </ul>
         <p class="fuente">ODEF 253/2015 art. 9 y 22</p>
     </div>
@@ -949,7 +950,7 @@
         <ul class="list-disc pl-5 space-y-2 text-sm">
             <li><strong>Condicionada:</strong> Si son militares, piden a condición de que AMBOS saquen destino en la provincia. Si no, desisten.</li>
             <li><strong>Condicionada (requisitos):</strong> Vacantes de la misma autoridad, en la misma provincia (o isla) y con plazos solapados. Debe constar en ambas solicitudes. No vale para jefaturas de unidad ni vacantes de acceso a escala o cursos.</li>
-            <li><strong>Escudo Forzosos:</strong> Parejas con hijos &lt;12 años en misma provincia (o isla), <strong class="text-tactical-orange">NO pueden ser destinados forzosos a otra distinta</strong> (aplica también a custodia compartida sin ser pareja). No aplica a jefaturas de unidad, vacantes de acceso a escala o cursos, ni a activo pendiente de destino. Hay que acreditarlo ante el Mando/Jefatura de Personal.</li>
+            <li><strong>Escudo Forzosos:</strong> Parejas con hijos &lt;12 años en misma provincia (o isla), <strong class="text-tactical-orange">NO pueden ser destinados forzosos a otra distinta</strong> (aplica también a custodia compartida sin ser pareja). No aplica a jefaturas de unidad, vacantes de acceso a escala o cursos, ni a activo pendiente de destino. Hay que acreditarlo ante el Mando/Jefatura de Personal (o DIGENPER, en cuerpos comunes), y los dos debéis mantener al día esa documentación.</li>
             <li><strong>Plazos Exentos:</strong> Si la pareja fue destinada forzosa, el otro no tiene plazo mínimo para pedir vacante en esa provincia, hasta que obtenga destino voluntario o deje de pedir alguna vacante allí. Si fue voluntaria, igual pero con un límite de 1 año. No vale si ocupas un destino de jefe de unidad, y hay que indicarlo en la solicitud de vacante.</li>
             <li>No se puede ser subordinado orgánico directo del cónyuge, pareja o pariente hasta 2º grado.</li>
             <li><strong>Concurso de méritos:</strong> puntúan el destino previo del cónyuge o pareja (militar o funcionario) en el municipio de la vacante, el cuidado de hijos menores de 12 años y el cuidado de un familiar hasta 2º grado que no pueda valerse por sí mismo (este último no se suma al de hijos).</li>
@@ -1468,6 +1469,7 @@
             <li>Correo: <a class="text-tactical-orange underline" href="mailto:omigualdad@oc.mde.es">omigualdad@oc.mde.es</a></li>
             <li>Teléfono (consultas urgentes): <a class="text-tactical-orange underline" href="tel:+34913246431">91 324 64 31</a></li>
         </ul>
+        <p class="text-xs text-gray-400 mb-4">Sus respuestas son solo informativas: no dan derechos ni obligan a quien resuelve tu caso.</p>
         <p class="text-xs text-gray-400 mb-4">Contenido revisado con la guía de noviembre de 2026 y con el texto consolidado de la Orden DEF/253/2015. Última revisión: diciembre de 2026.</p>
         <h3 class="text-tactical-orange font-bold mb-2 uppercase border-t border-gray-600 pt-3">Exención de Responsabilidad</h3>
         <p class="text-justify leading-relaxed text-xs">
@@ -2632,17 +2634,22 @@
         } else {
             limite = sumarDias(sumarAnios(inicio, 3), -1 - usado); // 3 años por persona, restando lo ya disfrutado
         }
+        if (!hijo && usado >= 1095) {
+            res.innerHTML = '<p class="text-sm text-red-400">Ya has gastado los 3 años de excedencia por esta persona.</p>';
+            return;
+        }
         if (inicio > limite) {
             res.innerHTML = '<p class="text-sm text-red-400">Ya no puedes empezarla: el plazo de 3 años terminó el ' + fmt(limite) + '.</p>';
             return;
         }
         const minimo = (a, b) => (a < b ? a : b);
         const extra = hijo ? parseInt(document.getElementById('ceNumerosa').value, 10) : 0;
-        const reserva = minimo(sumarDias(sumarMeses(inicio, 12 + extra), -1), limite);
+        const reservaCompleta = sumarDias(sumarMeses(inicio, 12 + extra), -1);
+        const reserva = minimo(reservaCompleta, limite);
         const servicio = minimo(sumarDias(sumarAnios(inicio, 1), -1), limite);
         const ascenso = minimo(sumarDias(sumarAnios(inicio, 2), -1), limite);
         let html = '<p class="calc-total" style="font-size:1.2rem">Hasta el ' + fmt(limite) + ' <span>como máximo</span></p>';
-        html += filaResultado('Te reservan el destino hasta', fmt(reserva) + ' (' + (12 + extra) + ' meses)');
+        html += filaResultado('Te reservan el destino hasta', fmt(reserva) + (reserva < reservaCompleta ? ' (hasta el final de la excedencia)' : ' (' + (12 + extra) + ' meses)'));
         html += filaResultado('Cuenta como tiempo de servicio hasta', fmt(servicio));
         html += filaResultado('Puedes ascender (si cumples las condiciones) hasta', fmt(ascenso));
         const notas = [
@@ -2942,8 +2949,9 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v32',items:[
-    'Últimos detalles de la guía de noviembre de 2026: excedencia de tropa para emprender como autónomo, licencia por estudios, exámenes, vacantes de parejas, aplazamiento de comisiones, descansos de fin de misión y flexibilidad por violencia doméstica.']};
+  var NOV={id:'2026-12-05-v33',items:[
+    'Necesidades del servicio: las tres condiciones que deben cumplir para limitarte un permiso (útil para recurrir).',
+    'Pequeños arreglos en la calculadora de excedencia y más detalles de la guía.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
