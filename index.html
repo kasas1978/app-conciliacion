@@ -118,7 +118,7 @@
     <div id="contenedorBuscador" class="mt-3">
         <div class="relative">
         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">🔍</span>
-        <input type="text" id="buscador" oninput="filtrarContenido()" placeholder="Buscar (ej: moscosos, guardias, adopción...)" autocomplete="off" class="w-full pl-9 pr-3 py-2 rounded text-black font-bold text-sm shadow focus:outline-none focus:ring-2 focus:ring-orange-600 transition">
+        <input type="text" id="buscador" oninput="filtrarContenido()" placeholder="Ej: moscosos, guardias" autocomplete="off" class="w-full pl-9 pr-3 py-2 rounded text-black font-bold text-sm shadow focus:outline-none focus:ring-2 focus:ring-orange-600 transition">
         <button type="button" id="btnLimpiarBusca" class="btn-limpiar hidden" aria-label="Quitar la búsqueda">✕</button>
         </div>
         <div id="chipsBusca" aria-label="Búsquedas rápidas"></div>
@@ -1049,7 +1049,7 @@
             <li><strong>Reducción Jornada:</strong> Si se reduce 1/3 o menos, <strong class="text-tactical-orange">NO pierde sueldo</strong>.</li>
             <li><strong>Excedencia:</strong> Sin tiempo mínimo previo ni permanencia mínima. 2 primeros meses cobrando 100%. Los 6 primeros meses computan para tiempo de servicios, ascenso, reserva de destino, trienios y derechos pasivos (para la Seguridad Social solo cotizan los 2 meses retribuidos). Si las actuaciones judiciales lo exigen, la reserva del destino y su cómputo se prorrogan de 3 en 3 meses, hasta un máximo de 18 (RD 1111/2015 art. 30.6). Puedes volver al servicio activo cuando lo pidas (si no, vuelves de oficio al terminar el periodo autorizado) y puedes ascender si cumples las condiciones.</li>
             <li><strong>Faltas de asistencia:</strong> justificadas en el tiempo y las condiciones que determinen los servicios sociales o de salud.</li>
-            <li><strong>Flexibilidad:</strong> también tienes derecho a flexibilizar 1 hora diaria la parte fija de tu horario. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla9')">Ver en 9. Jornada ❯</button></li>
+            <li><strong>Reordenación del horario:</strong> además de reducir la jornada, tienes derecho a adaptar tu horario, aplicar el horario flexible u otras formas de ordenar el tiempo de trabajo (art. 8 ODEF 253/2015). Las víctimas de violencia doméstica tienen además 1 hora diaria de flexibilidad (ODEF 1363/2016, art. 8.3): pregunta en tu unidad si te encaja. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla9')">Ver en 9. Jornada ❯</button></li>
         </ul>
         <p class="fuente">ODEF 253/2015 art. 8 · RD 1111/2015 art. 30 · Guía pág. 86-87</p>
     </div>
@@ -2818,7 +2818,7 @@
             m('Cambio de destino inmediato, sin plazo de permanencia y con reserva del destino de origen', 'pantalla12');
             m('Reducción o reordenación de la jornada (sin perder sueldo si reduces un tercio o menos)', 'pantalla12');
             m('Excedencia sin tiempo mínimo, con los 2 primeros meses cobrando', 'pantalla12');
-            m('Flexibilidad horaria de 1 hora diaria', 'pantalla9');
+            m('Adaptar o flexibilizar tu horario para hacer efectiva tu protección', 'pantalla12');
         }
         if (si('terror')) m('Reducción de jornada para víctimas del terrorismo', 'pantalla5');
         if (si('adop')) {
@@ -2848,13 +2848,13 @@
         if (si('salud')) {
             m('Flexibilidad de 1 hora si eres apto con limitaciones', 'pantalla9');
             m('Adaptación de hasta el 25 % de la jornada al volver tras quimioterapia o radioterapia', 'pantalla9');
-            m('Hasta 4 días al año de ausencia por enfermedad sin baja (máximo 3 seguidos)', 'pantalla3');
         }
         if (si('lejos')) m('Horario distinto el lunes y/o el viernes para viajar (Ejército de Tierra)', 'pantalla9');
         if (si('mtm')) {
             m('Exoneración de guardias de 24 horas que te impidan ir a tus cursos de formación', 'pantalla7');
             m('Licencia por estudios para prepararte para la vida civil', 'pantalla6');
         }
+        m('Si te pones malo y no necesitas baja: hasta 4 días al año de ausencia sin descuento (máximo 3 seguidos)', 'pantalla3');
         m('Para todos: vacaciones (22 días hábiles o más) y asuntos particulares (6 días o más)', 'pantalla2');
         const res = document.getElementById('qmResultado');
         res.innerHTML = '<p class="font-bold text-tactical-orange text-sm uppercase mb-1">Puedes pedir (' + lista.length + ')</p>'
@@ -2980,8 +2980,9 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v37',items:[
-    'Glosario ampliado con AZ, FP y RDL.']};
+  var NOV={id:'2026-12-05-v39',items:[
+    'El buscador se lee entero en el móvil y el botón «Pregúntanos» ya no tapa lo que escribes.',
+    '«¿Qué me corresponde?» muestra los días de ausencia sin baja a todo el mundo y ajusta la información de horario en violencia de género.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
@@ -3001,7 +3002,7 @@
 </script>
 <!-- buzón «Pregúntanos» (común a las apps de appsfas.com): envía la duda al formulario de Google «Buzón de preguntas · Apps FAS» -->
 <style>
-.bzaj-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:#ff7a00;color:#1b1330;font:800 15px system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer}
+body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:#ff7a00;color:#1b1330;font:800 15px system-ui,-apple-system,Roboto,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45);cursor:pointer}
 .bzaj-ov{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .bzaj-ov[hidden]{display:none}
 .bzaj-box{background:#1f2937;color:#fff;border:2px solid #f97316;border-radius:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:16px;font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;gap:10px;text-align:left}
@@ -3043,7 +3044,10 @@
   window.abrirBuzon=function(t){ov.hidden=false;document.body.style.overflow='hidden';var a=q('#bzaj-q');if(t&&!a.value.trim()){a.value=t;}q('.bzaj-msg').textContent='';q('.bzaj-msg').className='bzaj-msg';setTimeout(function(){a.focus();},50);};
   function init(){
     document.body.appendChild(ov);
-    if(BZAJ_FAB){var b=document.createElement('button');b.type='button';b.className='bzaj-fab';b.textContent='💬 Pregúntanos';b.setAttribute('aria-label','Pregúntanos: envía tu duda');b.onclick=function(){window.abrirBuzon();};document.body.appendChild(b);}
+    if(BZAJ_FAB){var b=document.createElement('button');b.type='button';b.className='bzaj-fab';b.textContent='💬 Pregúntanos';b.setAttribute('aria-label','Pregúntanos: envía tu duda');b.onclick=function(){window.abrirBuzon();};document.body.appendChild(b);
+      document.addEventListener('focusin',function(e){if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!ov.contains(e.target)){b.classList.add('bzaj-oculto');}});
+      document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){b.classList.remove('bzaj-oculto');}},100);});
+    }
     q('.bzaj-x').onclick=cerrar;
     ov.addEventListener('click',function(e){if(e.target===ov){cerrar();}});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden){cerrar();}});
