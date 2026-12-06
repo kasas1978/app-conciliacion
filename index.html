@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Conciliación">
     <!-- Seguridad: solo se cargan recursos de este mismo sitio (GitHub Pages no permite cabeceras) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://docs.google.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2993,7 +2993,8 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-05-v40',items:[
+  var NOV={id:'2026-12-06-v41',items:[
+    'Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app.',
     'El buscador tiene ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad.',
     'El buscador se lee entero en el móvil y el botón «Pregúntanos» ya no tapa lo que escribes.',
     '«¿Qué me corresponde?» muestra los días de ausencia sin baja a todo el mundo y ajusta la información de horario en violencia de género.']};
@@ -3084,5 +3085,24 @@ body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:f
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
+<!-- Cloudflare Web Analytics (no cuenta los dispositivos del propietario) -->
+<script>
+(function(){
+  var K='noContar',ls=window.localStorage,off=function(){try{return ls.getItem(K)==='1'}catch(e){return false}};
+  function poner(v){try{v?ls.setItem(K,'1'):ls.removeItem(K)}catch(e){}}
+  var q=location.search;
+  if(/[?&]yo=no\b/.test(q)){poner(false);alert('Este dispositivo vuelve a contar en las estadísticas.')}
+  else if(/[?&]yo\b/.test(q)){poner(true);alert('Este dispositivo ya no cuenta en las estadísticas.')}
+  var v=document.getElementById('versionApp'),n=0,t;
+  if(v)v.addEventListener('click',function(){
+    clearTimeout(t);t=setTimeout(function(){n=0},1500);
+    if(++n>=5){n=0;var x=!off();poner(x);alert(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
+  });
+  if(off())return;
+  var e=document.createElement('script');e.type='module';e.src='https://static.cloudflareinsights.com/beacon.min.js';
+  e.setAttribute('data-cf-beacon','{"token": "5a5b4137af0046e8824f19d95ac734f0"}');document.body.appendChild(e);
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
