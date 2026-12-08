@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Conciliación">
     <!-- Seguridad: solo se cargan recursos de este mismo sitio (GitHub Pages no permite cabeceras) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://docs.google.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://kasas1978.goatcounter.com data:; connect-src 'self' https://docs.google.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2993,7 +2993,8 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-08-v46',items:[
+  var NOV={id:'2026-12-09-v47',items:[
+    'Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.',
     'Pequeños ajustes: el título «¿Cómo se usa esta guía?» se anuncia mejor en los lectores de pantalla y la web lleva una descripción para los buscadores.',
     'Por dentro, los cálculos de plazos y fechas (meses, años, días hábiles, días de un periodo) ahora los hace una librería muy probada (date-fns). Los resultados son los mismos de siempre; lo hemos comprobado con miles de fechas.',
     'Los avisos cortos («Copiado», «Copia descargada», «Calendario descargado») salen ahora arriba como un cartelito que se quita solo, en vez de un texto escondido bajo el botón.',
@@ -3156,6 +3157,13 @@ body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:f
     if(++n>=5){n=0;var x=!off();poner(x);avisoApp(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
   });
   if(off())return;
+  // GoatCounter: visita en cada apertura
+  new Image().src='https://kasas1978.goatcounter.com/count?p=%2Fconciliacion&t=Conciliacion&rnd='+Date.now();
+  // GoatCounter: instalación, una sola vez por dispositivo (si falla, se reintenta en la siguiente apertura)
+  try{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!ls.getItem('gcInstalada')){
+    var g=new Image();g.onload=function(){try{ls.setItem('gcInstalada','1')}catch(x){}};
+    g.src='https://kasas1978.goatcounter.com/count?p=instalacion-conciliacion&t=Conciliacion&e=true&rnd='+Date.now();
+  }}catch(x){}
   var e=document.createElement('script');e.type='module';e.src='https://static.cloudflareinsights.com/beacon.min.js';
   e.setAttribute('data-cf-beacon','{"token": "5a5b4137af0046e8824f19d95ac734f0"}');document.body.appendChild(e);
 })();

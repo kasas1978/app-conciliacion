@@ -47,3 +47,6 @@ La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`
 - `MS_TIPOS`: el 6º elemento, si existe, sustituye al destinatario (excedencia → Subsecretario de Defensa).
 - Numeración de las pantallas 8 y 10 igualada a la de la guía. Los 6 días se llaman siempre «asuntos particulares»; «asuntos propios» es solo la licencia sin sueldo.
 - v34: apartado «Si te dan la baja» en la pantalla 3 y modelo de parte de baja, según la Instrucción 1/2013 de la **Subsecretaría** de Defensa (no SEDEF). Las orientaciones del ET de descansos no están en BOE ni BOD; la tabla de su Anexo I (orientaciones de marzo de 2017, cotejadas enteras en v36) remite por error al 8.c para las guardias «on call» activadas: lo correcto (texto del cuerpo) es 7.c y, si hay activación, 8.b.
+
+## Contador GoatCounter (v47)
+`kasas1978.goatcounter.com`: visitas `/conciliacion` y evento `instalacion-conciliacion` (una vez, `localStorage` `gcInstalada`). No cuenta los dispositivos con `noContar`.
