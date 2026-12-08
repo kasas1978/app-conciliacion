@@ -2994,7 +2994,8 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-09-v48',items:[
+  var NOV={id:'2026-12-09-v49',items:[
+    'El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.',
     'Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.',
     'Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.',
     'Pequeños ajustes: el título «¿Cómo se usa esta guía?» se anuncia mejor en los lectores de pantalla y la web lleva una descripción para los buscadores.',
@@ -3178,7 +3179,7 @@ body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:f
   var D={v:'',i:''},B='https://kasas1978.goatcounter.com/counter/';
   try{D.v=localStorage.getItem('gcVisitas')||'';D.i=localStorage.getItem('gcInst')||''}catch(e){}
   function pinta(){var t=[];if(D.v)t.push('👁 '+D.v+' visitas');if(D.i)t.push('📲 '+D.i+' instalaciones');p.textContent=t.join(' · ');p.hidden=!t.length}
-  function pide(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  function pide(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){return r.json()}).then(function(j){
     if(!j||!j.count)return;D[k]=j.count;try{localStorage.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})}
   pinta();pide('%2Fconciliacion','v','gcVisitas');pide('instalacion-conciliacion','i','gcInst');
 })();
