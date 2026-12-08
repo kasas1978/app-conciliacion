@@ -2991,9 +2991,14 @@
 })();
 </script>
 <script>
+/* pide al navegador que no borre los datos guardados (Mi compromiso, descansos…) si falta espacio */
+(function(){try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(function(p){if(!p){navigator.storage.persist();}}).catch(function(){});}}catch(e){}})();
+</script>
+<script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-08-v42',items:[
+  var NOV={id:'2026-12-08-v43',items:[
+    'La app pide al móvil que no borre tus datos guardados (por ejemplo, el contador de descansos) si se queda sin espacio.',
     '«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.',
     'Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app.',
     'El buscador tiene ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad.',
