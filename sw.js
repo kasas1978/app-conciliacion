@@ -1,7 +1,7 @@
 // Service worker: guarda la app en el móvil para que funcione sin cobertura.
 // Cuando cambies el contenido, sube el número de versión para que los móviles se actualicen.
-const VERSION = 'conciliacion-v43';
-const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const VERSION = 'conciliacion-v44';
+const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './lib/notyf/notyf.min.js', './lib/notyf/notyf.min.css'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

@@ -2473,11 +2473,15 @@
 
     // --- Copiar, compartir y descargar ---
     function avisar(idMsg, texto) {
-        const el = document.getElementById(idMsg);
-        if (!el) return;
-        el.textContent = texto;
-        clearTimeout(el._t);
-        el._t = setTimeout(() => { el.textContent = ''; }, 4000);
+        // Aviso breve arriba (Notyf); si no cargan los avisos, se escribe en el hueco de texto de siempre
+        const tipo = /^(Aún no|Esa copia no tenía)/.test(texto) ? 'info' : (/^(No |Ese archivo no)/.test(texto) ? 'error' : 'success');
+        toast(texto, tipo, 0, t => {
+            const el = document.getElementById(idMsg);
+            if (!el) return;
+            el.textContent = t;
+            clearTimeout(el._t);
+            el._t = setTimeout(() => { el.textContent = ''; }, 4000);
+        });
     }
     function copiarTexto(texto, idMsg) {
         const ok = () => avisar(idMsg, 'Copiado. Ya puedes pegarlo donde quieras.');
@@ -2507,7 +2511,7 @@
         const url = location.origin + location.pathname + '#' + p.id;
         const titulo = 'Guía Conciliación · ' + p.querySelector('h2').textContent.trim();
         const btn = document.getElementById('btnCompartir');
-        const hecho = () => { btn.textContent = '¡Copiado!'; setTimeout(() => { btn.textContent = 'Compartir'; }, 2000); };
+        const hecho = () => { btn.textContent = '¡Copiado!'; setTimeout(() => { btn.textContent = 'Compartir'; }, 2000); toast('Enlace copiado. Ya puedes pegarlo donde quieras.', 'success'); };
         if (navigator.share) {
             navigator.share({ title: titulo, url: url }).catch(() => {});
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2539,6 +2543,7 @@
         });
         t += 'END:VCALENDAR\r\n';
         descargarArchivo(t, 'text/calendar;charset=utf-8', nombre);
+        toast('Calendario descargado. Ábrelo para añadir los avisos a tu calendario.', 'success', 4500);
     }
     function botonCalendario(clave, nombre, texto) {
         return '<button type="button" class="calc-enlace" onclick="descargarICS(\'' + clave + '\', \'' + nombre + '\')">📅 ' + (texto || 'Añadir al calendario') + '</button>';
@@ -2997,7 +3002,8 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-08-v43',items:[
+  var NOV={id:'2026-12-08-v44',items:[
+    'Los avisos cortos («Copiado», «Copia descargada», «Calendario descargado») salen ahora arriba como un cartelito que se quita solo, en vez de un texto escondido bajo el botón.',
     'La app pide al móvil que no borre tus datos guardados (por ejemplo, el contador de descansos) si se queda sin espacio.',
     '«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.',
     'Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app.',
@@ -3116,18 +3122,45 @@ body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:f
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
+<!-- avisos breves (Notyf, MIT): se cargan la primera vez que hacen falta -->
+<script>
+(function(){
+  var P=null;
+  function carga(){
+    if(P)return P;
+    P=new Promise(function(ok,ko){
+      var st=document.createElement('style');
+      st.textContent='.notyf{padding-top:max(16px,env(safe-area-inset-top));font-family:inherit}.notyf__message{font-size:15px;font-weight:600;line-height:1.35}@media (prefers-reduced-motion:reduce){.notyf__toast,.notyf__ripple,.notyf__wrapper{animation:none!important;transition:none!important}}';
+      var l=document.createElement('link');l.rel='stylesheet';l.href='lib/notyf/notyf.min.css';
+      var s=document.createElement('script');s.src='lib/notyf/notyf.min.js';
+      s.onload=function(){try{ok(new Notyf({duration:3500,ripple:false,dismissible:true,position:{x:'center',y:'top'},types:[
+        {type:'success',background:'#166534',icon:false},
+        {type:'error',background:'#991b1b',icon:false,duration:6000},
+        {type:'info',background:'#1f2937',icon:false}]}))}catch(e){ko(e)}};
+      s.onerror=ko;document.head.appendChild(st);document.head.appendChild(l);document.head.appendChild(s);
+    });
+    P.catch(function(){P=null});
+    return P;
+  }
+  /* toast(texto, 'success'|'error'|'info', milisegundos, qué hacer si no cargan los avisos) */
+  window.toast=function(texto,tipo,ms,alt){
+    carga().then(function(n){var o={type:tipo||'success',message:texto};if(ms)o.duration=ms;n.open(o)},function(){if(alt)alt(texto)});
+  };
+  window.avisoApp=function(t){window.toast(t,'info',4000,function(x){alert(x)})};
+})();
+</script>
 <!-- Cloudflare Web Analytics (no cuenta los dispositivos del propietario) -->
 <script>
 (function(){
   var K='noContar',ls=window.localStorage,off=function(){try{return ls.getItem(K)==='1'}catch(e){return false}};
   function poner(v){try{v?ls.setItem(K,'1'):ls.removeItem(K)}catch(e){}}
   var q=location.search;
-  if(/[?&]yo=no\b/.test(q)){poner(false);alert('Este dispositivo vuelve a contar en las estadísticas.')}
-  else if(/[?&]yo\b/.test(q)){poner(true);alert('Este dispositivo ya no cuenta en las estadísticas.')}
+  if(/[?&]yo=no\b/.test(q)){poner(false);avisoApp('Este dispositivo vuelve a contar en las estadísticas.')}
+  else if(/[?&]yo\b/.test(q)){poner(true);avisoApp('Este dispositivo ya no cuenta en las estadísticas.')}
   var v=document.getElementById('versionApp'),n=0,t;
   if(v)v.addEventListener('click',function(){
     clearTimeout(t);t=setTimeout(function(){n=0},1500);
-    if(++n>=5){n=0;var x=!off();poner(x);alert(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
+    if(++n>=5){n=0;var x=!off();poner(x);avisoApp(x?'Este dispositivo ya no cuenta en las estadísticas.':'Este dispositivo vuelve a contar en las estadísticas.')}
   });
   if(off())return;
   var e=document.createElement('script');e.type='module';e.src='https://static.cloudflareinsights.com/beacon.min.js';
