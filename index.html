@@ -2993,7 +2993,8 @@
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-06-v41',items:[
+  var NOV={id:'2026-12-08-v42',items:[
+    '«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.',
     'Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app.',
     'El buscador tiene ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad.',
     'El buscador se lee entero en el móvil y el botón «Pregúntanos» ya no tapa lo que escribes.',
@@ -3052,9 +3053,27 @@ body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:f
     '<label class="bzaj-l">Tu pregunta<textarea id="bzaj-q" maxlength="1500" required placeholder="Escribe tu duda con tus palabras"></textarea></label>'+
     '<label class="bzaj-l">Correo para contestarte (opcional)<input id="bzaj-m" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"></label>'+
     '<label class="bzaj-ck"><input type="checkbox" id="bzaj-ok"><span>He leído el aviso de abajo.</span></label>'+
-    '<p class="bzaj-note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Tu pregunta se envía a un formulario de Google de los responsables de la app. Es una app informativa y no oficial.</p>'+
+    '<p class="bzaj-note">No pongas datos personales en la pregunta (DNI, salud, unidad…). Si dejas tu correo, solo se usará para contestarte y se borrará después. Tu pregunta se envía a un formulario de Google de los responsables de la app; si no hay cobertura, se guarda en tu móvil hasta poder enviarla. Es una app informativa y no oficial.</p>'+
     '<button type="submit" class="bzaj-send">Enviar pregunta</button><p class="bzaj-msg" role="status" aria-live="polite"></p></form>';
   function q(s){return ov.querySelector(s);}
+  /* cola de reenvío: las preguntas que no salen (sin conexión) se guardan en el móvil y se envían solas al volver la cobertura */
+  var KCOLA='bzajCola',enVuelo=false;
+  function leerCola(){try{var x=JSON.parse(localStorage.getItem(KCOLA)||'[]');return Array.isArray(x)?x:[];}catch(e){return [];}}
+  function escribirCola(x){try{if(x.length){localStorage.setItem(KCOLA,JSON.stringify(x));}else{localStorage.removeItem(KCOLA);}return true;}catch(e){return false;}}
+  function encolar(it){var c=leerCola();if(c.length>=20){c.shift();}c.push({t:it.t,m:it.m,f:Date.now()});return escribirCola(c);}
+  function enviar(it){
+    var body=new URLSearchParams();body.append('entry.372053091',BZAJ_APP);body.append('entry.2126165734',it.t);body.append('entry.192458388',it.m||'');
+    return fetch(URL_F,{method:'POST',mode:'no-cors',body:body});
+  }
+  function vaciar(){
+    if(enVuelo||!navigator.onLine){return;}
+    var c=leerCola();if(!c.length){return;}
+    enVuelo=true;
+    (function sig(){
+      var c=leerCola();if(!c.length){enVuelo=false;return;}
+      enviar(c[0]).then(function(){var r=leerCola();r.shift();escribirCola(r);sig();},function(){enVuelo=false;});
+    })();
+  }
   function cerrar(){ov.hidden=true;document.body.style.overflow='';}
   window.abrirBuzon=function(t){ov.hidden=false;document.body.style.overflow='hidden';var a=q('#bzaj-q');if(t&&!a.value.trim()){a.value=t;}q('.bzaj-msg').textContent='';q('.bzaj-msg').className='bzaj-msg';setTimeout(function(){a.focus();},50);};
   function init(){
@@ -3073,14 +3092,21 @@ body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:f
       if(t.length<5){err('Escribe tu pregunta.');return;}
       if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err('Revisa el correo o déjalo vacío.');return;}
       if(!q('#bzaj-ok').checked){err('Marca la casilla del aviso para enviar.');return;}
-      if(!navigator.onLine){err('No tienes conexión. Tu pregunta sigue escrita: envíala cuando tengas cobertura.');return;}
-      var body=new URLSearchParams();body.append('entry.372053091',BZAJ_APP);body.append('entry.2126165734',t);body.append('entry.192458388',m);
+      function limpiar(){q('#bzaj-q').value='';q('#bzaj-m').value='';q('#bzaj-ok').checked=false;}
+      function guardar(){
+        if(!encolar({t:t,m:m})){err('No se ha podido guardar en el móvil. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.');return;}
+        msg.className='bzaj-msg ok';msg.textContent='Sin conexión: tu pregunta queda guardada en este móvil y se enviará sola cuando vuelva la cobertura.';limpiar();
+      }
+      if(!navigator.onLine){guardar();return;}
       btn.disabled=true;msg.className='bzaj-msg';msg.textContent='Enviando…';
-      fetch(URL_F,{method:'POST',mode:'no-cors',body:body}).then(function(){
+      enviar({t:t,m:m}).then(function(){
         msg.className='bzaj-msg ok';msg.textContent='Recibido, gracias. '+(m?'Te contestaremos a tu correo.':'Si se repite, añadiremos la respuesta a la app.');
-        q('#bzaj-q').value='';q('#bzaj-m').value='';q('#bzaj-ok').checked=false;
-      },function(){err('No se ha podido enviar. Tu pregunta sigue escrita: inténtalo de nuevo en un rato.');}).then(function(){btn.disabled=false;});
+        limpiar();vaciar();
+      },guardar).then(function(){btn.disabled=false;});
     });
+    vaciar();
+    window.addEventListener('online',vaciar);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden){vaciar();}});
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();

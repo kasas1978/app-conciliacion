@@ -30,6 +30,7 @@ Bloque al final de index.html (clases `bzaj-`): botón flotante «💬 Pregúnta
 Envía por fetch no-cors al formulario de Google común a las apps (cuenta de Gmail aparte del propietario):
 `https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
 con `entry.372053091` = «Guía Conciliación», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
+Cola de reenvío (conciliacion-v42): si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión.
 La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`: no la quites o el buzón deja de enviar.
 `window.abrirBuzon(texto)` abre la ventana con la pregunta ya escrita.
 
