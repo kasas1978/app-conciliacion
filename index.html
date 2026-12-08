@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Conciliación">
     <!-- Seguridad: solo se cargan recursos de este mismo sitio (GitHub Pages no permite cabeceras) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://kasas1978.goatcounter.com data:; connect-src 'self' https://docs.google.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://kasas1978.goatcounter.com data:; connect-src 'self' https://docs.google.com https://cloudflareinsights.com https://kasas1978.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -190,6 +190,7 @@
         <button type="button" id="btnAyudaAbrir" class="btn-herramienta">¿Cómo se usa?</button>
     </div>
     <p id="versionApp" class="hidden text-center text-xs text-gray-400 mt-6"></p>
+    <p id="vis" class="text-center text-xs text-gray-400" hidden style="margin-top:6px;opacity:.85"></p>
 </main>
 
 <button type="button" id="btnSubir" class="btn-subir hidden" aria-label="Subir al principio">↑</button>
@@ -2993,7 +2994,8 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-09-v47',items:[
+  var NOV={id:'2026-12-09-v48',items:[
+    'Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.',
     'Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.',
     'Pequeños ajustes: el título «¿Cómo se usa esta guía?» se anuncia mejor en los lectores de pantalla y la web lleva una descripción para los buscadores.',
     'Por dentro, los cálculos de plazos y fechas (meses, años, días hábiles, días de un periodo) ahora los hace una librería muy probada (date-fns). Los resultados son los mismos de siempre; lo hemos comprobado con miles de fechas.',
@@ -3169,5 +3171,17 @@ body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:f
 })();
 </script>
 <!-- End Cloudflare Web Analytics -->
+<script>
+// Contadores de visitas e instalaciones (GoatCounter); sin conexión muestra los últimos números guardados
+(function(){
+  var p=document.getElementById('vis');if(!p)return;
+  var D={v:'',i:''},B='https://kasas1978.goatcounter.com/counter/';
+  try{D.v=localStorage.getItem('gcVisitas')||'';D.i=localStorage.getItem('gcInst')||''}catch(e){}
+  function pinta(){var t=[];if(D.v)t.push('👁 '+D.v+' visitas');if(D.i)t.push('📲 '+D.i+' instalaciones');p.textContent=t.join(' · ');p.hidden=!t.length}
+  function pide(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(!j||!j.count)return;D[k]=j.count;try{localStorage.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})}
+  pinta();pide('%2Fconciliacion','v','gcVisitas');pide('instalacion-conciliacion','i','gcInst');
+})();
+</script>
 </body>
 </html>

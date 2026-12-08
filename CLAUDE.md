@@ -50,3 +50,6 @@ La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`
 
 ## Contador GoatCounter (v47)
 `kasas1978.goatcounter.com`: visitas `/conciliacion` y evento `instalacion-conciliacion` (una vez, `localStorage` `gcInstalada`). No cuenta los dispositivos con `noContar`.
+
+## Contadores visibles (conciliacion-v48)
+Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia. La Content-Security-Policy necesita `connect-src` con `https://kasas1978.goatcounter.com`: no la quites.
