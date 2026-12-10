@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="lib/minisearch.min.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Guía no oficial de conciliación para militares de las Fuerzas Armadas: permisos, vacaciones, reducciones de jornada, descansos y calculadoras.">
@@ -1779,6 +1780,13 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
     function filtrarContenido() {
         const terminos = terminosBusqueda();
         let hayResultados = false;
+        // Si ninguna pantalla coincide tal cual, se toleran faltas de ortografía (MiniSearch)
+        let fuzzyIds = null;
+        if (terminos.length && window.MiniSearch && !indice.some(i => terminos.every(t => (i.claves + ' ' + i.texto).includes(t)))) {
+            const ix = new MiniSearch({ fields: ['t'], processTerm: s => normalizar(s) || null });
+            ix.addAll(indice.map((i, n) => ({ id: n, t: i.claves + ' ' + i.texto })));
+            fuzzyIds = new Set(ix.search(terminos.join(' '), { prefix: true, fuzzy: s => s.length >= 5 ? 0.2 : false, combineWith: 'AND' }).map(h => h.id));
+        }
 
         indice.forEach(item => {
             const viejo = item.btn.querySelector('.menu-coincidencia');
@@ -1790,7 +1798,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
                 return;
             }
             const todo = item.claves + ' ' + item.texto;
-            const coincide = terminos.every(t => todo.includes(t));
+            const coincide = fuzzyIds ? fuzzyIds.has(indice.indexOf(item)) : terminos.every(t => todo.includes(t));
             item.btn.classList.toggle('hidden-by-search', !coincide);
             if (coincide) {
                 hayResultados = true;
