@@ -53,3 +53,8 @@ La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`
 
 ## Contadores visibles (conciliacion-v48)
 Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia. La Content-Security-Policy necesita `connect-src` con `https://kasas1978.goatcounter.com`: no la quites.
+
+## Preparación para Google Play (conciliacion-v57, 16/12/2026)
+- `privacidad.html`: política de privacidad (la pide Play), enlazada desde «Marco Legal y Aviso». Si cambias qué datos recoge la app, actualízala.
+- `.well-known/assetlinks.json`: lleva el paquete `com.guiaconciliacion.app` pero **`sha256_cert_fingerprints` está vacío**: hay que pegar las huellas SHA-256 (la de PWABuilder/Bubblewrap y la de «Integridad de la app» de Play Console). No inventarlas.
+- `play/`: icono 512, gráfico de función 1024×500 y 3 capturas 780×1560 (Play exige proporción máxima 2:1; las de `screenshots/` miden 780×1688).
