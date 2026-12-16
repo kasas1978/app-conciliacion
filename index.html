@@ -111,6 +111,7 @@
         .tabla-dias th { text-align: left; color: #ff8c00; font-size: 0.7rem; text-transform: uppercase; padding: 0.3rem 0.25rem; border-bottom: 1px solid #ff8c00; }
         .tabla-dias td { padding: 0.4rem 0.25rem; border-bottom: 1px solid #3f3d6b; vertical-align: top; }
         .tabla-dias td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+        .tabla-destino td:last-child { text-align: left; white-space: normal; }
         #tablaGlosario td:last-child, .tabla-grados td:last-child { white-space: normal; text-align: left; font-weight: 400; }
         .tabla-dias .norma { color: #cbd5e0; font-size: 0.7rem; display: block; }
         .fila-enlace { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; text-align: left; padding: 0.55rem 0.25rem; border-bottom: 1px solid #3f3d6b; font-size: 0.85rem; background: transparent; color: #fff; }
@@ -755,6 +756,19 @@
     <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">8. EXCEDENCIAS</h2>
     <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange mt-4">
         <p class="text-xs text-gray-300">En todas, salvo la de violencia de género o sexual, queda en suspenso la condición militar. Por regla general no se cobra sueldo, y solo se reserva el destino en la de cuidado de familiares, en la de violencia de género y en la de interés particular de tropa con oferta laboral o para emprender como autónomo. Lo que cuenta como tiempo de servicio depende de cada tipo: mira cada apartado.</p>
+    </div>
+    <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange">
+        <p class="text-sm font-bold text-tactical-orange mb-2">¿Cuánto tiempo conservas el destino?</p>
+        <table class="tabla-dias tabla-destino">
+            <tr><th>Excedencia</th><th>Destino reservado</th></tr>
+            <tr><td>Cuidado de familiares</td><td>12 meses (15 con familia numerosa general y 18 con especial, solo en cuidado de hijos)</td></tr>
+            <tr><td>Violencia de género o sexual</td><td>6 meses (hasta 18 si las actuaciones judiciales lo exigen)</td></tr>
+            <tr><td>Interés particular de tropa con oferta laboral o de autónomo</td><td>4 meses</td></tr>
+            <tr><td>Interés particular normal</td><td>No se reserva: lo pierdes desde el primer día</td></tr>
+            <tr><td>Agrupación familiar</td><td>No se reserva: lo pierdes desde el primer día</td></tr>
+            <tr><td>Sector público</td><td>No se reserva: lo pierdes desde el primer día</td></tr>
+        </table>
+        <p class="fuente">RD 1111/2015 art. 26 a 30</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>8.1 Tiempo de Servicio y Servicios Efectivos</span><span class="chevron text-tactical-orange text-lg">▼</span>
