@@ -59,3 +59,8 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - `.well-known/assetlinks.json`: lleva el paquete `com.guiaconciliacion.app` y **`sha256_cert_fingerprints` vacío a propósito**: a 20/12/2026 Conciliación no está en Google Play (solo Residencias). Mientras no se publique en Play, no molesta a nadie. No inventar huellas ni copiar las de Residencias (cada app tiene su clave).
 - Cuando se suba a Play (hecho así en Residencias, 20/12/2026): Play Console › la app › *Firma de apps* (Integridad de la app) › «Clave de firma de la app». Copiar la **SHA-256 de la «Clave clásica»** (imprescindible: es la que comprueban hoy los móviles) y, si se quiere, la SHA-256 de la «Clave de criptografía poscuántica» (beta, no estorba). Las SHA-1 no hacen falta. Si la huella de la clave de subida (PWABuilder) es distinta, añadirla también. Validar el JSON, publicar y comprobar que `https://conciliacion.appsfas.com/.well-known/assetlinks.json` las sirve. Si un tester ve la barra del navegador, que desinstale y reinstale (Android guarda la comprobación en caché).
 - `play/`: icono 512, gráfico de función 1024×500 y 3 capturas 780×1560 (Play exige proporción máxima 2:1; las de `screenshots/` miden 780×1688).
+
+## Aviso del RDL 42/2026 (conciliacion-v67, 20/12/2026)
+- En el menú, `<details id="avisoRdl">`: cerrado solo se ve el titular y «Ver qué cambia».
+- Calculadoras: `notaRdl(texto)` añade la nota del personal civil en fallecimiento (`cfGrado` índices 0-1 = 10 días; el resto, 3 o 5) y en nacimiento/adopción con fecha desde el 26/11/2026. Cuando Defensa adapte la Orden DEF/253/2015, cambia los cálculos y quita estas notas.
+- Ventana de novedades: `NOV.items` lleva solo lo nuevo de cada versión (antes acumulaba 14 puntos).
