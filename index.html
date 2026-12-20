@@ -3235,7 +3235,7 @@ body{padding-bottom:84px}.bzaj-fab.bzaj-oculto{display:none}.bzaj-fab{position:f
   var D={v:'',i:''},B='https://kasas1978.goatcounter.com/counter/';
   try{D.v=localStorage.getItem('gcVisitas')||'';D.i=localStorage.getItem('gcInst')||''}catch(e){}
   function pinta(){var t=[];if(D.v)t.push('👁 '+D.v+' visitas');if(D.i)t.push('📲 '+D.i+' instalaciones');p.textContent=t.join(' · ');p.hidden=!t.length}
-  function pide(ruta,k,clave){fetch(B+ruta+'.json').then(function(r){return r.json()}).then(function(j){
+  function pide(ruta,k,clave){fetch(B+ruta+'.json?start=2020-01-01&end='+new Date(Date.now()+864e5).toISOString().slice(0,10)).then(function(r){return r.json()}).then(function(j){
     if(!j||!j.count)return;D[k]=j.count;try{localStorage.setItem(clave,j.count)}catch(e){}pinta()}).catch(function(){})}
   pinta();pide('%2Fconciliacion','v','gcVisitas');pide('instalacion-conciliacion','i','gcInst');
 })();
