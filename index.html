@@ -75,8 +75,8 @@
         .menu-coincidencia { font-size: 0.7rem; color: #cbd5e0; font-weight: normal; text-transform: none; display: block; margin-top: 2px; }
         .menu-sub { display: block; font-weight: 400; text-transform: none; font-size: 0.8rem; color: #cbd5e0; margin-top: 2px; line-height: 1.25; }
         html.letra-grande { font-size: 118%; }
-        .chip-busca { flex-shrink: 0; background: #000; color: #fff; font-weight: 700; font-size: 0.75rem; border-radius: 9999px; padding: 0.2rem 0.7rem; min-height: 30px; }
-        .chip-busca.activo { background: #fff; color: #000; }
+        .chip-busca { flex-shrink: 0; background: #000; color: #fff; font-weight: 700; font-size: 0.75rem; border-radius: 9999px; padding: 0.2rem 0.7rem; min-height: 44px; border: 6px solid transparent; background-clip: padding-box; }
+        .chip-busca.activo { background-color: #fff; color: #000; }
         #chipsBusca { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 2px; margin-top: 0.5rem; }
         .mr-2 { margin-right: .5rem; } .gap-2 { gap: .5rem; }
         .flex-wrap { flex-wrap: wrap; } .justify-center { justify-content: center; } .gap-3 { gap: .75rem; }
@@ -93,13 +93,15 @@
         #cabecera { background: linear-gradient(90deg, #7e22ce, #f97316); color: #fff; }
         #tituloHeader h1 { font-weight: 900; letter-spacing: .08em; }
         #subtituloHeader { font-size: .75rem; opacity: .95; margin-top: 2px; }
-        .btn-cab { font-weight: 700; background: #000; color: #fff; padding: .5rem .75rem; border-radius: .25rem; font-size: .75rem; min-height: 40px; }
+        .btn-cab { font-weight: 700; background: #000; color: #fff; padding: .5rem .75rem; border-radius: .25rem; font-size: .75rem; min-height: 44px; }
         #cabecera { padding-top: max(0.6rem, calc(env(safe-area-inset-top, 0px) + 0.2rem)); padding-bottom: 0.5rem; }
         #cabecera > .flex { margin-bottom: 0; }
         #tituloHeader h1 { font-size: 1.05rem; }
         #contenedorBuscador { margin-top: 0.4rem; }
         /* 16 px como mínimo: con menos, el iPhone amplía la pantalla al tocar el campo */
-        #buscador { padding-right: 2.4rem; font-size: 1rem; }
+        #buscador { padding-right: 2.4rem; font-size: 1rem; min-height: 44px; }
+        #btnVolver, #btnExpandirTodo { min-height: 44px; }
+        select, input[type=date], input[type=number], input[type=text], input[type=email] { min-height: 44px; }
         #chipsBusca { margin-top: 0.4rem; }
         .btn-limpiar { position: absolute; top: 0; bottom: 0; right: 0; width: 2.4rem; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; color: #374151; background: transparent; border: 0; }
         .btn-limpiar.hidden { display: none; }
@@ -3138,7 +3140,9 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-20-v68',items:[
+  var NOV={id:'2026-12-20-v69',items:[
+    'Botones más fáciles de tocar: «Volver», «Compartir», «Expandir», el buscador, las palabras rápidas y los desplegables de las calculadoras.',
+    'La política de privacidad nombra también el contador de Cloudflare, que mide visitas sin cookies y sin identificarte.',
     'El buscador entiende frases normales como «muerte de mi padre», «me caso» u «operan a mi madre», y pone primero los apartados que mejor encajan.',
     'Si no encuentra nada, te ofrece mandarnos la duda con el botón «Pregúntanos», con lo que habías escrito ya puesto.',
     'El aviso del Real Decreto-ley 42/2026 ocupa menos en el menú, y las calculadoras de nacimiento y fallecimiento explican qué cambia para el personal civil.']};
