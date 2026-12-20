@@ -64,3 +64,9 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - En el menú, `<details id="avisoRdl">`: cerrado solo se ve el titular y «Ver qué cambia».
 - Calculadoras: `notaRdl(texto)` añade la nota del personal civil en fallecimiento (`cfGrado` índices 0-1 = 10 días; el resto, 3 o 5) y en nacimiento/adopción con fecha desde el 26/11/2026. Cuando Defensa adapte la Orden DEF/253/2015, cambia los cálculos y quita estas notas.
 - Ventana de novedades: `NOV.items` lleva solo lo nuevo de cada versión (antes acumulaba 14 puntos).
+
+## Buscador del menú (conciliacion-v68, 20/12/2026)
+- `terminosBusqueda()` devuelve grupos: cada palabra útil (sin `PALABRAS_VACIAS`) se busca por su raíz (`raiz()`) o por sus alternativas de `SINONIMOS` (muerte → fallec/duelo, caso → matrimonio/boda, familiares, hospital, sueldo, mudanza, examen…). `cumple(texto, grupos)`: todas las palabras, cualquier alternativa.
+- Los resultados se ordenan por puntos (palabras clave del botón 3, título de apartado 2, texto 1; frase exacta +5; con faltas, la puntuación de MiniSearch) moviendo los botones de `#listaMenu`; sin búsqueda vuelve el orden original.
+- Si ningún apartado coincide pero sí el aviso del RDL (eutanasia, paliativos…), se despliega `#avisoRdl`. Si no hay nada, `#msgSinResultados` ofrece «Pregúntanos» con el texto buscado.
+- Batería de 42 frases en la prueba: el apartado esperado sale entre los 3 primeros en 42 (antes 16). Para afinar, mejor añadir sinónimos o palabras clave (`data-keywords`) que tocar los puntos.

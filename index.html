@@ -118,6 +118,7 @@
         .fila-enlace .norma { color: #ff8c00; font-size: 0.7rem; font-weight: 700; display: block; text-transform: uppercase; }
         .fila-enlace .dias { font-weight: 700; text-align: right; flex-shrink: 0; max-width: 45%; }
         .nota-rdl { background: #3b2f1a; border-left: 3px solid #ff8c00; padding: 0.6rem; border-radius: 4px; font-size: 0.85rem; margin-top: 0.75rem; color: #f3f4f6; }
+        .btn-preguntanos-busca { margin-top: 0.75rem; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; background: #f97316; color: #1b1330; font-weight: 800; }
         .aviso-rdl > summary { list-style: none; cursor: pointer; min-height: 44px; }
         .aviso-rdl > summary::-webkit-details-marker { display: none; }
         .aviso-rdl .ver-mas { display: inline-block; margin-top: 0.4rem; padding: 0.35rem 0.7rem; border: 1px solid #ff8c00; border-radius: 999px; color: #ffb366; font-weight: 700; white-space: nowrap; }
@@ -221,11 +222,15 @@
         <button data-keywords="descansos obligatorios adicionales 24h guardias continuadas dietas plus operaciones prolongacion ocasional anexo ejercito de tierra jeuco dpp descanso por preparacion actividades extraordinarias seminarios inspecciones competiciones actos institucionales cursos jic instruccion continuada bae on call" onclick="abrirPantalla('pantalla10')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>10. Descansos Oblig./Adic.<small class="menu-sub">Descansos tras guardias y actividades, y descansos adicionales</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="parejas agrupacion familiar destinos forzosos vacantes comisiones servicio aplazamiento turnos guardias simultaneas embarazo lactancia puesto asignacion temporal excepcional" onclick="abrirPantalla('pantalla11')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>11. Parejas y Agrupación Familiar<small class="menu-sub">Destinos, comisiones, guardias y puesto en embarazo o lactancia</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="violencia genero sexual mujer proteccion destino urgente jornada reduccion" onclick="abrirPantalla('pantalla12')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>12. Violencia de Género / Sexual<small class="menu-sub">Cambio de destino inmediato, jornada y excedencia</small></span><span class="text-tactical-orange">❯</span></button>
-        <button data-keywords="misiones operaciones exterior aplazamiento reduccion descansos" onclick="abrirPantalla('pantalla13')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>13. Misiones y Operaciones<small class="menu-sub">Resumen de medidas en misiones y operaciones</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="misiones operaciones exterior extranjero despliegue aplazamiento reduccion descansos" onclick="abrirPantalla('pantalla13')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>13. Misiones y Operaciones<small class="menu-sub">Resumen de medidas en misiones y operaciones</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="glosario siglas abreviaturas que significa do da dpp jeuco uco it mtm omi siperdef digenper subdef jemad emad" onclick="abrirPantalla('pantalla_glosario')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-6 active:scale-[0.98] transition-transform"><span>📖 Glosario de Siglas<small class="menu-sub">Qué significan DO, DA, JEUCO, UCO, IT, MTM y demás</small></span><span class="text-white">❯</span></button>
         <button data-keywords="marco legal aviso leyes reales decretos ordenes de defensa exencion contacto omi telefono correo consultas" onclick="abrirPantalla('pantalla_legal')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-3 active:scale-[0.98] transition-transform"><span>Marco Legal y Aviso<small class="menu-sub">Leyes en las que se basa, aviso y contacto de la OMI</small></span><span class="text-white">❯</span></button>
     </div>
-    <p id="msgSinResultados" class="hidden text-center text-tactical-orange font-bold mt-6 bg-gray-800 p-4 rounded">Ningún apartado coincide con la búsqueda.</p>
+    <div id="msgSinResultados" class="hidden text-center mt-6 bg-gray-800 p-4 rounded" role="status">
+        <p class="text-tactical-orange font-bold">No hemos encontrado «<span id="sinResultadosTexto"></span>» en la guía.</p>
+        <p class="text-sm text-gray-300 mt-2">Prueba con otra palabra (por ejemplo «permiso», «hijo» o «guardias») o mándanos tu duda y te contestamos.</p>
+        <button type="button" class="btn-preguntanos-busca" onclick="window.abrirBuzon && window.abrirBuzon(document.getElementById('buscador').value.trim())">💬 Pregúntanos</button>
+    </div>
     <div class="flex flex-wrap justify-center gap-3 mt-6">
         <button type="button" id="btnLetra" class="btn-herramienta" aria-pressed="false">A+ Letra grande</button>
         <button type="button" id="btnAyudaAbrir" class="btn-herramienta">¿Cómo se usa?</button>
@@ -1718,9 +1723,9 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
             target.querySelectorAll('.acordeon-btn').forEach(b => {
                 const contenido = b.nextElementSibling;
                 const texto = normalizar(b.textContent + ' ' + contenido.textContent);
-                if (terminos.every(t => texto.includes(t))) {
+                if (cumple(texto, terminos)) {
                     cambiarAcordeon(b, true);
-                    resaltar(contenido, terminos);
+                    resaltar(contenido, aplanar(terminos));
                     if (!primero) primero = b;
                 }
             });
@@ -1808,25 +1813,58 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         });
     }
 
+    // Palabras que no ayudan a buscar («muerte DE MI padre», «días POR antigüedad»)
+    const PALABRAS_VACIAS = new Set(('a al ante con de del desde el en entre es esta estoy hay la las le les lo los me mi mis mio muy no nos o para pero '
+        + 'por puedo que quiero se si sin sobre soy su sus te tengo tiene tu tus un una unas uno unos y ya como cual cuando donde cuanto cuantos cuanta cuantas saber pedir mes viene proximo proxima').split(' '));
+    // Sinónimos: cada palabra escrita se busca como cualquiera de sus alternativas (raíces, sin tildes)
+    const FAMILIA = ['padre', 'madre', 'hijo', 'hija', 'suegr', 'abuel', 'niet', 'herman', 'cunad', 'conyuge', 'pareja', 'familiar', 'grado'];
+    const SINONIMOS = [
+        [['muerte', 'muere', 'murio', 'muerto', 'muerta', 'fallece', 'fallecido', 'fallecida', 'fallecimiento', 'defuncion', 'duelo', 'entierro', 'funeral'], ['fallec', 'duelo', 'defuncion']],
+        [['caso', 'casarme', 'casarse', 'casamos', 'caso', 'casamiento', 'boda', 'bodas', 'matrimonio', 'casado', 'casada'], ['matrimonio', 'boda', 'pareja de hecho']],
+        [['examen', 'examenes', 'oposicion', 'oposiciones', 'oposito', 'opositar'], ['examen', 'oposic', 'prueba selectiv', 'proceso selectiv', 'pruebas selectiv', 'procesos selectiv']],
+        [['embarazada', 'embarazo', 'embarazos', 'gestante', 'gestacion', 'encinta'], ['embaraz', 'gestacion', 'gestante']],
+        [['hospital', 'hospitalizado', 'hospitalizada', 'hospitalizacion', 'ingresado', 'ingresada', 'ingreso', 'operado', 'operada', 'operan', 'opera', 'operar', 'operaran', 'cirugia', 'quirurgica', 'intervencion'], ['hospitaliz', 'ingres', 'cirugia', 'intervencion quirurgica', 'operad']],
+        [['cobro', 'cobrar', 'cobra', 'sueldo', 'nomina', 'dinero', 'pagan', 'retribucion', 'retribuciones'], ['sueldo', 'retribu', 'nomina', 'cobr']],
+        [['mudanza', 'mudo', 'mudarme', 'mudarse', 'domicilio'], ['mudanza', 'traslado de domicilio', 'domicilio']],
+        [['suegro', 'suegra', 'suegros', 'abuelo', 'abuela', 'abuelos', 'nieto', 'nieta', 'nietos', 'hermano', 'hermana', 'hermanos', 'cunado', 'cunada', 'cunados',
+          'tio', 'tia', 'tios', 'primo', 'prima', 'primos', 'sobrino', 'sobrina', 'marido', 'esposa', 'esposo', 'mujer', 'conyuge', 'familiar', 'familiares'], FAMILIA]
+    ];
+    const SINONIMO_DE = {};
+    SINONIMOS.forEach(([palabras, alternativas]) => palabras.forEach(p => { SINONIMO_DE[p] = alternativas; }));
+    // Quita terminaciones habituales para que «hospitalizado» encuentre «hospitalización» (deja al menos 5 letras)
+    function raiz(t) {
+        if (t.length < 6) return t;
+        for (const fin of ['aciones', 'iciones', 'ciones', 'cion', 'amientos', 'amiento', 'ados', 'adas', 'idos', 'idas', 'ado', 'ada', 'ido', 'ida', 'es', 'os', 'as', 'o', 'a', 'e']) {
+            if (t.endsWith(fin) && t.length - fin.length >= 5) return t.slice(0, -fin.length);
+        }
+        return t;
+    }
+    // Devuelve una lista de grupos: cada grupo son las formas que valen para una palabra (basta con una)
     function terminosBusqueda() {
         const input = document.getElementById('buscador');
         const texto = normalizar(input ? input.value : '').trim().replace(/\s+/g, ' ');
-        // Si la frase entera aparece tal cual (p. ej. "dias az"), se busca la frase exacta
-        if (texto.includes(' ') && indice.some(i => (i.claves + ' ' + i.texto).includes(texto))) return [texto];
-        return texto.split(' ').filter(t => t.length > 1);
+        const palabras = texto.split(' ').filter(t => t.length > 1);
+        const utiles = palabras.filter(t => !PALABRAS_VACIAS.has(t));
+        const grupos = (utiles.length ? utiles : palabras).map(t => Object.assign(SINONIMO_DE[t] ? SINONIMO_DE[t].slice() : [raiz(t)], { o: t }));
+        grupos.frase = texto.includes(' ') ? texto : ''; // la frase entera tal cual (p. ej. «dias az») sube al principio
+        return grupos;
     }
+    function cumple(texto, grupos) { return grupos.every(g => g.some(a => texto.includes(a))); }
+    function aplanar(grupos) { return [].concat(...grupos); }
 
     function filtrarContenido() {
         const terminos = terminosBusqueda();
         let hayResultados = false;
         // Si ninguna pantalla coincide tal cual, se toleran faltas de ortografía (MiniSearch)
         let fuzzyIds = null;
-        if (terminos.length && window.MiniSearch && !indice.some(i => terminos.every(t => (i.claves + ' ' + i.texto).includes(t)))) {
+        if (terminos.length && window.MiniSearch && !indice.some(i => cumple(i.claves + ' ' + i.texto, terminos))) {
             const ix = new MiniSearch({ fields: ['t'], processTerm: s => normalizar(s) || null });
             ix.addAll(indice.map((i, n) => ({ id: n, t: i.claves + ' ' + i.texto })));
-            fuzzyIds = new Set(ix.search(terminos.join(' '), { prefix: true, fuzzy: s => s.length >= 5 ? 0.2 : false, combineWith: 'AND' }).map(h => h.id));
+            const hallados = ix.search(terminos.map(g => g.o).join(' '), { prefix: true, fuzzy: s => s.length >= 5 ? 0.2 : false, combineWith: 'AND' });
+            fuzzyIds = new Map(hallados.map(h => [h.id, h.score]));
         }
 
+        const puntos = new Map();
         indice.forEach(item => {
             const viejo = item.btn.querySelector('.menu-coincidencia');
             if (viejo) viejo.remove();
@@ -1837,11 +1875,20 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
                 return;
             }
             const todo = item.claves + ' ' + item.texto;
-            const coincide = fuzzyIds ? fuzzyIds.has(indice.indexOf(item)) : terminos.every(t => todo.includes(t));
+            const coincide = fuzzyIds ? fuzzyIds.has(indice.indexOf(item)) : cumple(todo, terminos);
             item.btn.classList.toggle('hidden-by-search', !coincide);
             if (coincide) {
                 hayResultados = true;
-                const apartados = item.apartados.filter(a => terminos.every(t => a.texto.includes(t))).map(a => a.titulo);
+                // Puntuación para ordenar: palabras clave y título del botón > títulos de apartados > texto
+                const titulos = normalizar(item.apartados.map(a => a.titulo).join(' '));
+                let p = terminos.reduce((suma, g) => suma
+                    + (g.some(a => item.claves.includes(a)) ? 3 : 0)
+                    + (g.some(a => titulos.includes(a)) ? 2 : 0)
+                    + (g.some(a => item.texto.includes(a)) ? 1 : 0), 0);
+                if (terminos.frase && todo.includes(terminos.frase)) p += 5;
+                if (fuzzyIds) p = fuzzyIds.get(indice.indexOf(item)); // con faltas, manda la puntuación de MiniSearch
+                puntos.set(item, p);
+                const apartados = item.apartados.filter(a => cumple(a.texto, terminos)).map(a => a.titulo);
                 if (apartados.length) {
                     const nota = document.createElement('span');
                     nota.className = 'menu-coincidencia';
@@ -1851,7 +1898,23 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
             }
         });
 
-        document.getElementById('msgSinResultados').classList.toggle('hidden', hayResultados);
+        // Los apartados que más encajan van primero; sin búsqueda, se recupera el orden de siempre
+        const lista = document.getElementById('listaMenu');
+        indice.map((item, n) => [item, n])
+            .sort((a, b) => (puntos.get(b[0]) || 0) - (puntos.get(a[0]) || 0) || a[1] - b[1])
+            .forEach(([item]) => lista.appendChild(item.btn));
+
+        // Si ningún apartado coincide, se mira el aviso del Real Decreto-ley 42/2026 (eutanasia, paliativos…) y se despliega
+        const aviso = document.getElementById('avisoRdl');
+        if (aviso) {
+            const enAviso = !hayResultados && terminos.length > 0 && cumple(normalizar(aviso.textContent), terminos);
+            if (enAviso && !aviso.open) { aviso.open = true; aviso.dataset.porBusqueda = '1'; }
+            else if (!enAviso && aviso.dataset.porBusqueda) { aviso.open = false; delete aviso.dataset.porBusqueda; }
+            if (enAviso) hayResultados = true;
+        }
+        const msg = document.getElementById('msgSinResultados');
+        if (!hayResultados) document.getElementById('sinResultadosTexto').textContent = document.getElementById('buscador').value.trim();
+        msg.classList.toggle('hidden', hayResultados);
     }
 
     // Resaltado de coincidencias (solo nodos de texto, sin tocar el HTML)
@@ -3075,9 +3138,10 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-20-v67',items:[
-    'El aviso del Real Decreto-ley 42/2026 ocupa menos en el menú: toca «Ver qué cambia» para leerlo entero.',
-    'Las calculadoras de nacimiento y de fallecimiento te dicen qué cambia para el personal civil con ese decreto-ley y te recuerdan que a los militares no se aplica de forma automática.']};
+  var NOV={id:'2026-12-20-v68',items:[
+    'El buscador entiende frases normales como «muerte de mi padre», «me caso» u «operan a mi madre», y pone primero los apartados que mejor encajan.',
+    'Si no encuentra nada, te ofrece mandarnos la duda con el botón «Pregúntanos», con lo que habías escrito ya puesto.',
+    'El aviso del Real Decreto-ley 42/2026 ocupa menos en el menú, y las calculadoras de nacimiento y fallecimiento explican qué cambia para el personal civil.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
