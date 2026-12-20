@@ -3020,10 +3020,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); dp = e; go.style.display = 'block'; });
   go.onclick = function(){ if (dp) { dp.prompt(); dp = null; go.style.display = 'none'; o.classList.remove('on'); } };
   b.onclick = function(){ o.classList.add('on'); };
-  // La ventana se abre sola una única vez, en la primera visita; después, con la barra de arriba
-  // Quien ya usaba la app (tiene guardada la ayuda) no la ve de golpe junto a «Novedades»
-  var visto = null; try { visto = ['instalarVistoAJ','ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){ return localStorage.getItem(k) !== null; }); } catch (e) {}
-  if (!instalada && !visto) setTimeout(function(){ o.classList.add('on'); try { localStorage.setItem('instalarVistoAJ', '1'); } catch (e) {} }, 600);
+  /* La ventana ya no se abre sola: la franja de arriba abre «Cómo instalar» al tocarla. */
   o.querySelector('#ia-x').onclick = function(){ o.classList.remove('on'); };
   o.onclick = function(e){ if (e.target === o) o.classList.remove('on'); };
 })();
