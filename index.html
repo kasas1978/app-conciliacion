@@ -117,6 +117,14 @@
         .fila-enlace { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; text-align: left; padding: 0.55rem 0.25rem; border-bottom: 1px solid #3f3d6b; font-size: 0.85rem; background: transparent; color: #fff; }
         .fila-enlace .norma { color: #ff8c00; font-size: 0.7rem; font-weight: 700; display: block; text-transform: uppercase; }
         .fila-enlace .dias { font-weight: 700; text-align: right; flex-shrink: 0; max-width: 45%; }
+        .nota-rdl { background: #3b2f1a; border-left: 3px solid #ff8c00; padding: 0.6rem; border-radius: 4px; font-size: 0.85rem; margin-top: 0.75rem; color: #f3f4f6; }
+        .aviso-rdl > summary { list-style: none; cursor: pointer; min-height: 44px; }
+        .aviso-rdl > summary::-webkit-details-marker { display: none; }
+        .aviso-rdl .ver-mas { display: inline-block; margin-top: 0.4rem; padding: 0.35rem 0.7rem; border: 1px solid #ff8c00; border-radius: 999px; color: #ffb366; font-weight: 700; white-space: nowrap; }
+        .aviso-rdl .ver-mas::after { content: ' ▼'; }
+        .aviso-rdl[open] .ver-mas::after { content: ' ▲'; }
+        .aviso-rdl[open] .ver-mas { font-size: 0; padding: 0; border: 0; }
+        .aviso-rdl[open] .ver-mas::after { content: 'Ocultar ▲'; font-size: 0.85rem; display: inline-block; padding: 0.35rem 0.7rem; border: 1px solid #ff8c00; border-radius: 999px; }
         .aviso-jefe { background: #3b2f1a; border-left: 3px solid #ff8c00; padding: 0.6rem; border-radius: 4px; font-size: 0.8rem; margin-top: 0.75rem; }
         .ayuda-ok { margin-top: 0.9rem; background: #ff8c00; color: #000; font-weight: 700; border-radius: 0.375rem; padding: 0.6rem 1.5rem; min-height: 44px; }
     </style>
@@ -185,8 +193,9 @@
 
 <!-- MENÚ PRINCIPAL -->
 <main id="menuPrincipal" class="p-4 fade-in">
-    <div class="aviso-jefe" role="note" style="margin-top:0;margin-bottom:1rem;font-size:0.85rem"><strong class="text-tactical-orange">📢 NOVEDAD (nota informativa, revisada el 20/12/2026):</strong> el <strong>Real Decreto-ley 42/2026</strong> (BOE 25/11/2026, en vigor desde el 26/11/2026, <strong>pendiente de convalidación por el Congreso</strong>) amplía varios permisos de los trabajadores y de los funcionarios civiles.
-        <p class="mt-2"><strong>A los militares no se os aplica de forma automática.</strong> Vuestros permisos están en la Orden DEF/253/2015, y el decreto-ley no la cambia. La propia orden dice que el Subsecretario de Defensa adaptará sus anexos cuando cambien los permisos de la Administración General del Estado. A 20/12/2026 esa adaptación no se ha publicado en el BOE. <strong>Mientras tanto, valen los días que ves en esta guía.</strong></p>
+    <details id="avisoRdl" class="aviso-jefe aviso-rdl" style="margin-top:0;margin-bottom:1rem;font-size:0.85rem"><summary><strong class="text-tactical-orange">📢 NOVEDAD:</strong> el <strong>Real Decreto-ley 42/2026</strong> amplía varios permisos de los funcionarios civiles. <strong>A los militares no se os aplica de forma automática: mientras tanto, valen los días de esta guía.</strong> <span class="ver-mas">Ver qué cambia</span></summary>
+        <p class="mt-2">Nota informativa, revisada el 20/12/2026. El decreto-ley se publicó en el BOE el 25/11/2026, está en vigor desde el 26/11/2026 y está <strong>pendiente de convalidación por el Congreso</strong>. Amplía varios permisos de los trabajadores y de los funcionarios civiles.</p>
+        <p class="mt-2">Vuestros permisos están en la Orden DEF/253/2015, y el decreto-ley no la cambia. La propia orden dice que el Subsecretario de Defensa adaptará sus anexos cuando cambien los permisos de la Administración General del Estado. A 20/12/2026 esa adaptación no se ha publicado en el BOE. <strong>Mientras tanto, valen los días que ves en esta guía.</strong></p>
         <p class="mt-2">Lo que cambia para los funcionarios civiles, y es previsible que Defensa adapte:</p>
         <ul class="list-disc pl-5 mt-2 space-y-1">
             <li><strong>Duelo por fallecimiento:</strong> 10 días hábiles por cónyuge, pareja de hecho, padres o hijos. 3 días hábiles, o 5 si es en otra localidad, por suegros, yernos, nueras, hermanos, abuelos, nietos y cuñados. Se puede empezar en las 4 semanas siguientes al fallecimiento y, si el servicio lo permite, tomar en días sueltos.</li>
@@ -194,7 +203,7 @@
             <li><strong>Cuidados paliativos:</strong> nuevo motivo de reducción de jornada, con la reducción de sueldo que corresponda, para cuidar a tu cónyuge, pareja de hecho o un familiar hasta 2.º grado.</li>
             <li><strong>Nacimiento y cuidado del menor:</strong> de 19 a 20 semanas por progenitor (de 32 a 34 en familias monoparentales), para nacimientos desde el 26/11/2026. La semana nueva se puede pedir desde el 01/03/2027.</li>
         </ul>
-        <p class="mt-2"><a class="text-tactical-orange underline" href="https://www.boe.es/eli/es/rdl/2026/11/24/42" target="_blank" rel="noopener noreferrer">Texto oficial del Real Decreto-ley 42/2026 en el BOE</a></p></div>
+        <p class="mt-2"><a class="text-tactical-orange underline" href="https://www.boe.es/eli/es/rdl/2026/11/24/42" target="_blank" rel="noopener noreferrer">Texto oficial del Real Decreto-ley 42/2026 en el BOE</a></p></details>
     <div class="space-y-3" id="listaMenu">
         <button data-keywords="calculadoras calcular dias permiso fallecimiento enfermedad grave hospitalizacion nacimiento adopcion fechas semanas lactancia acumulada paternidad maternidad jornadas descansos guardias jic do da dpp tope 10 dias contador actividades preparacion sueldo nomina retribuciones cobro descuento paga extra anexo ii reduccion jornada" onclick="abrirPantalla('pantalla_calc')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>🧮 Calculadoras de Permisos<small class="menu-sub">Calcula tus días y fechas de permiso, tu sueldo con reducción y lleva la cuenta de descansos</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="que me corresponde mi situacion asistente medidas derechos tengo hijos pareja militar familiar enfermo embarazada que puedo pedir" onclick="abrirPantalla('pantalla_quien')" class="menu-btn w-full text-left bg-gray-800 p-4 rounded font-bold uppercase shadow-md border-2 border-orange-500 flex justify-between items-center active:scale-[0.98] transition-transform"><span>🧭 ¿Qué me corresponde?<small class="menu-sub">Marca tu situación y te digo qué medidas tienes</small></span><span class="text-tactical-orange">❯</span></button>
@@ -1910,6 +1919,12 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
     }
 
     // 7.1 Fallecimiento / enfermedad grave
+    // Nota del Real Decreto-ley 42/2026 (personal civil; a los militares no se aplica de forma automática)
+    const MILITARES_RDL = ' <strong>A los militares no se os aplica de forma automática:</strong> el cálculo de arriba sigue la Orden DEF/253/2015 hasta que Defensa la adapte.';
+    function notaRdl(texto) {
+        return '<p class="nota-rdl">📢 <strong>Novedad para el personal civil (Real Decreto-ley 42/2026):</strong> ' + texto + MILITARES_RDL + '</p>';
+    }
+
     function calcFamiliar() {
         const tipo = document.getElementById('cfTipo').value;
         const grado = document.getElementById('cfGrado').value;
@@ -1957,6 +1972,14 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         if (desplaz) notas.push('Incluye +2 días hábiles por desplazamiento.');
         notas.push('Sábados, domingos y festivos solo cuentan si forman parte de tu jornada.');
         html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">' + notas.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+        if (tipo === 'fallecimiento') {
+            // Opciones 0 y 1: cónyuge, pareja de hecho, padres e hijos (1er grado de consanguinidad)
+            const consanguineo1 = document.getElementById('cfGrado').selectedIndex <= 1;
+            html += notaRdl((consanguineo1
+                ? 'por cónyuge, pareja de hecho, padres o hijos son <strong>10 días hábiles</strong>'
+                : 'por este familiar son <strong>3 días hábiles, o 5 si es en otra localidad</strong>')
+                + ', que se pueden empezar en las 4 semanas siguientes al fallecimiento y, si el servicio lo permite, tomar en días sueltos.');
+        }
         res.innerHTML = html;
     }
 
@@ -2002,6 +2025,11 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         if (adopcion) notas.push('Adopción internacional con desplazamiento: hasta 2 meses más (solo retribuciones básicas) y puede empezar hasta 4 semanas antes de la resolución.');
         notas.push('Las ' + finales + ' semanas finales se aplican a hechos causantes desde el 2/8/2024.');
         html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">' + notas.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+        if (inicio >= new Date(2026, 10, 26)) {
+            html += notaRdl('desde el 26/11/2026 el permiso tiene <strong>' + (mono ? '2 semanas más' : '1 semana más') + '</strong> (sin contar ampliaciones, '
+                + (mono ? '34 en lugar de 32' : '20 en lugar de 19') + '). ' + (mono ? 'Las 2 semanas nuevas se suman' : 'La semana nueva se suma') + ' a las del final, hasta que el menor cumpla 8 años ('
+                + (mono ? '6 en lugar de 4' : '3 en lugar de 2') + '), y se ' + (mono ? 'pueden' : 'puede') + ' pedir desde el 01/03/2027.');
+        }
         html += '<button type="button" class="calc-enlace" onclick="pasarALactancia()">' + (adopcion
             ? 'Usar la fecha de fin en la calculadora de lactancia (si el menor tiene menos de 12 meses) ❯'
             : 'Usar estas fechas en la calculadora de lactancia ❯') + '</button>';
@@ -3047,21 +3075,9 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-08-v51',items:[
-    'Enlaces a las calculadoras de pruebas físicas (TGCF, baremo y permanencia) en «Más apps para militares».',
-    'Nuevo botón «Compartir app» y enlaces a las otras apps para militares, al final del menú principal.',
-    'El contador de visitas e instalaciones se ve desde el principio, aunque todavía marque 0.',
-    'Al final de la página se ve ahora, de forma discreta, cuántas veces se ha abierto la app y cuántos dispositivos la tienen instalada.',
-    'Ahora se cuentan de forma anónima las visitas y cuántos dispositivos tienen la app instalada, sin datos personales.',
-    'Pequeños ajustes: el título «¿Cómo se usa esta guía?» se anuncia mejor en los lectores de pantalla y la web lleva una descripción para los buscadores.',
-    'Por dentro, los cálculos de plazos y fechas (meses, años, días hábiles, días de un periodo) ahora los hace una librería muy probada (date-fns). Los resultados son los mismos de siempre; lo hemos comprobado con miles de fechas.',
-    'Los avisos cortos («Copiado», «Copia descargada», «Calendario descargado») salen ahora arriba como un cartelito que se quita solo, en vez de un texto escondido bajo el botón.',
-    'La app pide al móvil que no borre tus datos guardados (por ejemplo, el contador de descansos) si se queda sin espacio.',
-    '«Pregúntanos» ya no pierde tu pregunta si no tienes cobertura: se guarda en el móvil y se envía sola cuando vuelve la conexión.',
-    'Contador de visitas anónimo (sin cookies ni datos personales) para saber cuánta gente usa la app.',
-    'El buscador tiene ahora un botón «Buscar»: al pulsarlo se quita el teclado y ves los resultados con claridad.',
-    'El buscador se lee entero en el móvil y el botón «Pregúntanos» ya no tapa lo que escribes.',
-    '«¿Qué me corresponde?» muestra los días de ausencia sin baja a todo el mundo y ajusta la información de horario en violencia de género.']};
+  var NOV={id:'2026-12-20-v67',items:[
+    'El aviso del Real Decreto-ley 42/2026 ocupa menos en el menú: toca «Ver qué cambia» para leerlo entero.',
+    'Las calculadoras de nacimiento y de fallecimiento te dicen qué cambia para el personal civil con ese decreto-ley y te recuerdan que a los militares no se aplica de forma automática.']};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}
