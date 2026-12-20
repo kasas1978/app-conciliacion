@@ -1919,6 +1919,8 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         }
         // Mientras se busca, la calculadora de antigüedad se aparta para que los resultados queden arriba
         document.getElementById('calculadoraGlobal').classList.toggle('oculto-busqueda', terminos.length > 0);
+        const tg = document.querySelector('.tgx'); // botón del grupo de Telegram
+        if (tg) tg.classList.toggle('oculto-busqueda', terminos.length > 0);
         const msg = document.getElementById('msgSinResultados');
         if (!hayResultados) document.getElementById('sinResultadosTexto').textContent = document.getElementById('buscador').value.trim();
         msg.classList.toggle('hidden', hayResultados);
@@ -3145,7 +3147,8 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-20-v71',items:[
+  var NOV={id:'2026-12-20-v72',items:[
+    'Mientras buscas, el botón del grupo de Telegram también se aparta para que veas antes los resultados.',
     'Mientras buscas, la calculadora de antigüedad y el aviso del decreto-ley se apartan para que los resultados salgan arriba. Al borrar la búsqueda vuelven.',
     '«Marco legal y aviso» cita el Real Decreto-ley 42/2026 y explica la exención de responsabilidad en palabras sencillas.',
     'Botones más fáciles de tocar: «Volver», «Compartir», «Expandir», el buscador, las palabras rápidas y los desplegables de las calculadoras.',
