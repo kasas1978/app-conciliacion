@@ -74,3 +74,4 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 
 ## Sueldo de baja (conciliacion-v74, 22/12/2026)
 - La Instrucción 1/2013 (bajas) está modificada por la **Instrucción 77/2018** (BOD 241, 12/12/2018): 100 % del sueldo en todas las bajas, recaída en menos de 6 meses y residencia fuera del domicilio solo en España, con permiso del jefe e informe de la Sanidad Militar. No vuelvas al texto de 2013.
+- También la modificó la **Instrucción 35/2016** (BOD 108, 03/06/2016), añadida en v75: disposición adicional 3ª (en activo pendiente de destino: decide el Delegado o Subdelegado de Defensa o el jefe de la unidad de dependencia; la baja cuenta desde la fecha del informe médico) y casilla de recaída en el informe.
