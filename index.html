@@ -507,15 +507,15 @@
             <li><strong>Parte de solicitud de baja:</strong> lo entregas a tu jefe de unidad en <strong>sobre cerrado</strong>, como máximo 3 días después del informe médico, con la duración prevista y dónde vas a estar (dirección y teléfono). Solo pueden verlo tu jefe, quien gestiona la baja y el servicio médico.</li>
             <li><strong>Resolución:</strong> tu jefe tiene 3 días para acordarla; si no lo hace, se entiende concedida. La baja cuenta desde el primer día que no te presentas. Contra la resolución de baja o de alta puedes recurrir en alzada en 1 mes.</li>
             <li><strong>Mientras dure:</strong> cada 15 días hay que enviar el parte de confirmación (si no te atiende la Sanidad Militar, lo envías tú o alguien por ti). Si no lo envías después de pedírtelo, te pueden dar el alta.</li>
-            <li><strong>Dónde estar:</strong> en tu domicilio habitual autorizado; para estar en otro sitio necesitas permiso expreso de tu jefe. No puedes hacer actividad profesional.</li>
+            <li><strong>Dónde estar:</strong> en tu domicilio habitual autorizado; para estar en otro sitio, siempre dentro de España, necesitas permiso expreso de tu jefe y un informe médico previo de la Sanidad Militar. No puedes hacer actividad profesional.</li>
             <li><strong>Alta:</strong> entrega el parte de alta en sobre cerrado, como máximo al día siguiente de que te lo den.</li>
-            <li><strong>Sueldo:</strong> se calcula sobre tus retribuciones fijas del mes anterior (Real Decreto-ley 20/2012). Cobras el <strong class="text-green-400">100 %</strong> si la baja es por el servicio (contingencia profesional), si hay hospitalización u operación, por radioterapia o quimioterapia, si empieza durante el embarazo y en la baja por riesgo durante el embarazo o la lactancia natural.</li>
-            <li><strong>Recaídas:</strong> si vuelves a estar de baja por lo mismo antes de 180 días desde el alta anterior, es la misma baja, no una nueva.</li>
+            <li><strong>Sueldo:</strong> cobras el <strong class="text-green-400">100 %</strong> de tus retribuciones básicas y complementarias ordinarias del mes en que empieza la baja, sea por enfermedad común o por el servicio. La productividad, la dedicación especial y los incentivos siguen sus propias normas. Si tienes reducción de jornada con menos sueldo, se calcula sobre lo que cobras con ella.</li>
+            <li><strong>Recaídas:</strong> si vuelves a estar de baja por lo mismo antes de 6 meses desde el alta anterior, es la misma baja, no una nueva.</li>
             <li><strong>Por el servicio:</strong> indícalo en el parte; se abre un expediente y tu jefe resuelve en 10 días como máximo.</li>
             <li><strong>En el extranjero:</strong> los informes pueden ser de un médico del lugar de destino o comisión.</li>
             <li>Si la baja coincide con tus vacaciones, las disfrutas en otra fecha. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla2')">Ver en 2. Vacaciones ❯</button></li>
         </ul>
-        <p class="fuente">Instrucción 1/2013 de la Subsecretaría de Defensa, apartados segundo a décimo y disposiciones adicionales 1ª y 2ª</p>
+        <p class="fuente">Instrucción 1/2013 de la Subsecretaría de Defensa, apartados segundo a décimo y disposiciones adicionales 1ª y 2ª, modificada por la Instrucción 77/2018 (BOD núm. 241, de 12/12/2018)</p>
     </div>
 </section>
 
@@ -3003,7 +3003,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
             m('Descansos al terminar la misión (nunca menos que los festivos y no hábiles pasados en zona)', 'pantalla10');
             m('Si por la misión no puedes coger vacaciones o asuntos particulares en el año, los disfrutas en el primer semestre siguiente', 'pantalla2');
         }
-        if (si('baja')) m('Cómo se pide la baja, qué hay que entregar y cuándo cobras el 100 %', 'pantalla3');
+        if (si('baja')) m('Cómo se pide la baja, qué hay que entregar y cuánto cobras (el 100 %)', 'pantalla3');
         if (si('baja')) m('Si la baja coincide con tus vacaciones, las disfrutas en otra fecha (hasta 18 meses después del final del año)', 'pantalla2');
         if (si('boda')) m('Permiso por matrimonio o pareja de hecho: 15 días naturales', 'pantalla4');
         if (si('mudanza')) m('Permiso de 1 día por traslado de domicilio', 'pantalla3');
@@ -3147,16 +3147,10 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-20-v73',items:[
-    'Enfermedad grave de un familiar: ahora se aclara que los 2 días extra por desplazamiento solo valen si el suceso ocurre en otra localidad.',
-    'Mientras buscas, el botón del grupo de Telegram también se aparta para que veas antes los resultados.',
-    'Mientras buscas, la calculadora de antigüedad y el aviso del decreto-ley se apartan para que los resultados salgan arriba. Al borrar la búsqueda vuelven.',
-    '«Marco legal y aviso» cita el Real Decreto-ley 42/2026 y explica la exención de responsabilidad en palabras sencillas.',
-    'Botones más fáciles de tocar: «Volver», «Compartir», «Expandir», el buscador, las palabras rápidas y los desplegables de las calculadoras.',
-    'La política de privacidad nombra también el contador de Cloudflare, que mide visitas sin cookies y sin identificarte.',
-    'El buscador entiende frases normales como «muerte de mi padre», «me caso» u «operan a mi madre», y pone primero los apartados que mejor encajan.',
-    'Si no encuentra nada, te ofrece mandarnos la duda con el botón «Pregúntanos», con lo que habías escrito ya puesto.',
-    'El aviso del Real Decreto-ley 42/2026 ocupa menos en el menú, y las calculadoras de nacimiento y fallecimiento explican qué cambia para el personal civil.']};
+  var NOV={id:'2026-12-22-v74',items:[
+    '<strong>Si te dan la baja:</strong> corregido el sueldo. Cobras el 100 % en todas las bajas, no solo en algunas (Instrucción 77/2018).',
+    'Para pasar la baja fuera de tu domicilio habitual necesitas permiso de tu jefe y un informe previo de la Sanidad Militar.'
+  ]};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
   try{last=localStorage.getItem(key); usuario=['ayudaVistaAJ','aniosServicioAJ','descansosAJ','letraGrandeAJ'].some(function(k){return localStorage.getItem(k)!==null})?'1':null}catch(e){}

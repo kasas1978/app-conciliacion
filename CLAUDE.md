@@ -71,3 +71,6 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - Si ningún apartado coincide pero sí el aviso del RDL (eutanasia, paliativos…), se despliega `#avisoRdl`. Si no hay nada, `#msgSinResultados` ofrece «Pregúntanos» con el texto buscado.
 - Batería de 42 frases en la prueba: el apartado esperado sale entre los 3 primeros en 42 (antes 16). Para afinar, mejor añadir sinónimos o palabras clave (`data-keywords`) que tocar los puntos.
 - Mientras hay búsqueda (v71-v72), `#calculadoraGlobal`, el botón de Telegram (`.tgx`) y `#avisoRdl` llevan la clase `oculto-busqueda` (el aviso se ve si coincide). En pruebas con Playwright, toca el buscador antes de escribir: sin un toque el navegador no activa el control del botón atrás y la ✕ abre «¿Salir de la aplicación?» (solo pasa en la prueba).
+
+## Sueldo de baja (conciliacion-v74, 22/12/2026)
+- La Instrucción 1/2013 (bajas) está modificada por la **Instrucción 77/2018** (BOD 241, 12/12/2018): 100 % del sueldo en todas las bajas, recaída en menos de 6 meses y residencia fuera del domicilio solo en España, con permiso del jefe e informe de la Sanidad Militar. No vuelvas al texto de 2013.
