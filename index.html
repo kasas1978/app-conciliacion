@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <script src="lib/minisearch.min.js" defer></script>
+<script src="normas.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Guía no oficial de conciliación para militares de las Fuerzas Armadas: permisos, vacaciones, reducciones de jornada, descansos y calculadoras.">
@@ -220,18 +221,20 @@
         <button data-keywords="reduccion jornada enfermedad muy grave cuidado menores guarda legal discapacidad cancer prematuros hospitalizados exoneracion guardias custodia compartida monoparental mayores terrorismo" onclick="abrirPantalla('pantalla5')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>5. Reducción de Jornada<small class="menu-sub">Reducir la jornada por hijos o familiares y qué libra de guardias</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="licencias asuntos propios estudios meses sin retribucion sueldo formativas mtm" onclick="abrirPantalla('pantalla6')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>6. Licencias<small class="menu-sub">Asuntos propios sin sueldo y licencia por estudios</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="apoyo formacion examenes cursos mtm temporales empleo academico" onclick="abrirPantalla('pantalla7')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>7. Apoyo a la Formación<small class="menu-sub">Permisos para exámenes y cursos</small></span><span class="text-tactical-orange">❯</span></button>
-        <button data-keywords="excedencias interes particular agrupacion familiar cuidado familiares violencia genero sexual suspension condicion militar sueldo" onclick="abrirPantalla('pantalla8')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>8. Excedencias<small class="menu-sub">Dejar de trabajar un tiempo: interés particular, familiares, violencia</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="excedencias sector publico funcionario oposicion reingreso interes particular agrupacion familiar cuidado familiares violencia genero sexual suspension condicion militar sueldo" onclick="abrirPantalla('pantalla8')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>8. Excedencias<small class="menu-sub">Dejar de trabajar un tiempo: interés particular, familiares, violencia</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="medidas jornada general verano intensiva flexibilidad horaria reducida interes particular especial dedicacion quimioterapia radioterapia aptos limitaciones" onclick="abrirPantalla('pantalla9')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>9. Medidas de Jornada<small class="menu-sub">Horario de verano, flexibilidad y reducción de jornada</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="descansos obligatorios adicionales 24h guardias continuadas dietas plus operaciones prolongacion ocasional anexo ejercito de tierra jeuco dpp descanso por preparacion actividades extraordinarias seminarios inspecciones competiciones actos institucionales cursos jic instruccion continuada bae on call" onclick="abrirPantalla('pantalla10')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>10. Descansos Oblig./Adic.<small class="menu-sub">Descansos tras guardias y actividades, y descansos adicionales</small></span><span class="text-tactical-orange">❯</span></button>
-        <button data-keywords="parejas agrupacion familiar destinos forzosos vacantes comisiones servicio aplazamiento turnos guardias simultaneas embarazo lactancia puesto asignacion temporal excepcional" onclick="abrirPantalla('pantalla11')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>11. Parejas y Agrupación Familiar<small class="menu-sub">Destinos, comisiones, guardias y puesto en embarazo o lactancia</small></span><span class="text-tactical-orange">❯</span></button>
+        <button data-keywords="victimas terrorismo amenazado destino parejas agrupacion familiar destinos forzosos vacantes comisiones servicio aplazamiento turnos guardias simultaneas embarazo lactancia puesto asignacion temporal excepcional" onclick="abrirPantalla('pantalla11')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>11. Parejas y Agrupación Familiar<small class="menu-sub">Destinos, comisiones, guardias y puesto en embarazo o lactancia</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="violencia genero sexual mujer proteccion destino urgente jornada reduccion" onclick="abrirPantalla('pantalla12')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>12. Violencia de Género / Sexual<small class="menu-sub">Cambio de destino inmediato, jornada y excedencia</small></span><span class="text-tactical-orange">❯</span></button>
         <button data-keywords="misiones operaciones exterior extranjero despliegue aplazamiento reduccion descansos" onclick="abrirPantalla('pantalla13')" class="menu-btn w-full text-left bg-tactical-purple p-4 rounded font-bold uppercase shadow-md border-l-4 border-tactical-orange flex justify-between items-center active:scale-[0.98] transition-transform"><span>13. Misiones y Operaciones<small class="menu-sub">Resumen de medidas en misiones y operaciones</small></span><span class="text-tactical-orange">❯</span></button>
-        <button data-keywords="glosario siglas abreviaturas que significa do da dpp jeuco uco it mtm omi siperdef digenper subdef jemad emad" onclick="abrirPantalla('pantalla_glosario')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-6 active:scale-[0.98] transition-transform"><span>📖 Glosario de Siglas<small class="menu-sub">Qué significan DO, DA, JEUCO, UCO, IT, MTM y demás</small></span><span class="text-white">❯</span></button>
+        <button data-keywords="normas normativa legislacion texto literal ley orden real decreto articulo boe reglamento" onclick="abrirPantalla('pantalla_normas')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-6 active:scale-[0.98] transition-transform"><span>📚 Texto de las Normas<small class="menu-sub">Las leyes y órdenes completas, artículo por artículo</small></span><span class="text-white">❯</span></button>
+        <button data-keywords="glosario siglas abreviaturas que significa do da dpp jeuco uco it mtm omi siperdef digenper subdef jemad emad" onclick="abrirPantalla('pantalla_glosario')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-3 active:scale-[0.98] transition-transform"><span>📖 Glosario de Siglas<small class="menu-sub">Qué significan DO, DA, JEUCO, UCO, IT, MTM y demás</small></span><span class="text-white">❯</span></button>
         <button data-keywords="marco legal aviso leyes reales decretos ordenes de defensa exencion contacto omi telefono correo consultas" onclick="abrirPantalla('pantalla_legal')" class="menu-btn w-full text-left bg-gray-700 p-4 rounded font-bold uppercase shadow-md border-l-4 border-white flex justify-between items-center mt-3 active:scale-[0.98] transition-transform"><span>Marco Legal y Aviso<small class="menu-sub">Leyes en las que se basa, aviso y contacto de la OMI</small></span><span class="text-white">❯</span></button>
     </div>
     <div id="msgSinResultados" class="hidden text-center mt-6 bg-gray-800 p-4 rounded" role="status">
         <p class="text-tactical-orange font-bold">No hemos encontrado «<span id="sinResultadosTexto"></span>» en la guía.</p>
         <p class="text-sm text-gray-300 mt-2">Prueba con otra palabra (por ejemplo «permiso», «hijo» o «guardias») o mándanos tu duda y te contestamos.</p>
+        <button type="button" onclick="verNorma('',document.getElementById('buscador').value)" class="mt-3 w-full bg-gray-700 p-3 rounded font-bold text-sm">📚 Buscarlo en el texto de las normas</button>
         <button type="button" class="btn-preguntanos-busca" onclick="window.abrirBuzon && window.abrirBuzon(document.getElementById('buscador').value.trim())">💬 Pregúntanos</button>
     </div>
     <div class="flex flex-wrap justify-center gap-3 mt-6">
@@ -283,7 +286,7 @@
             <p class="faq-question">¿Cómo se realiza el cómputo?</p>
             <p class="faq-answer">En los permisos fijados en días hábiles se atiende a la jornada del titular: sábados, domingos y festivos solo computan si forman parte de su jornada (Criterio DIGENPER 8/7/2026). Los permisos inician en el momento del hecho causante, salvo que ese día no sea laborable para el titular; entonces arrancan el primer día laborable.</p>
         </div>
-        <p class="fuente">ODEF 253/2015 art. 3 ter, 21 y 23 · Guía pág. 10</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a3-2">3 ter</a>, <a href="#" data-ley="o253/a21">21</a> y <a href="#" data-ley="o253/a23">23</a> · Guía pág. 10</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow border-l-4 border-orange-300 acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -330,7 +333,7 @@
             <p class="faq-question">¿Y las licencias?</p>
             <p class="faq-answer">La unidad informa tu petición en 5 días hábiles y la manda a la autoridad competente, que tiene 1 mes para contestar. Si no contesta, también se entiende concedida (art. 24.3).</p>
         </div>
-        <p class="fuente">ODEF 253/2015 art. 23.3, 23.4 y 24.3</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a23">23.3</a>, <a href="#" data-ley="o253/a23">23.4</a> y <a href="#" data-ley="o253/a24">24.3</a></p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -350,7 +353,7 @@
             <p class="faq-answer">En reducciones sin exoneración de guardias, NO se descontarán retribuciones los días que se presten dichas guardias, ni los días en los que se disfrute de los descansos generados por ellas.</p>
         </div>
         <p class="text-xs text-gray-300 mt-2">La reducción no se aplica sobre la jornada de verano: ver la pantalla 9.</p>
-        <p class="fuente">ODEF 253/2015 art. 22 · Guía pág. 10-12</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a22">22</a> · Guía pág. 10-12</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -359,8 +362,22 @@
     <div class="accordion-content">
         <p class="mb-2"><strong>Licencias:</strong> Competencia de los Jefes de Mandos/Jefatura de Personal o DIGENPER. Se piden por escrito en tu unidad, indicando fecha de inicio, lugar y duración (en la de estudios, con el justificante de matrícula). Plazos de respuesta: ver «¿Cuánto tarda el jefe en contestar?». Conviene pedirla con al menos 1 mes de antelación. Si el informe de tu jefe es desfavorable, te darán trámite de audiencia para alegar. Puedes renunciar a una licencia ya concedida.</p>
         <p class="mt-3 mb-2"><strong>Excedencias:</strong> Se solicitan por conducto reglamentario al <strong>Subsecretario de Defensa</strong>, con la documentación que acredite los requisitos. Solo exigen tiempos mínimos de servicio la de sector público y la de interés particular (si no se cumplen, hay que resarcir al Estado). Solo se reserva el destino en la de cuidado de familiares, en la de violencia de género o sexual y en la de interés particular de tropa para aceptar una oferta laboral o para emprender como autónomo.</p>
-        <p class="mt-3 mb-2"><strong>Recursos:</strong> En recursos administrativos contra denegaciones, se solicitará informe preceptivo a la Secretaría Permanente del Observatorio Militar para la Igualdad.</p>
-        <p class="fuente">ODEF 253/2015 art. 24-25 · RD 1111/2015 art. 25 · Guía pág. 13-15</p>
+        <p class="mt-3 mb-2"><strong>Recursos:</strong> En recursos administrativos contra denegaciones, se solicitará informe preceptivo a la Secretaría Permanente del Observatorio Militar para la Igualdad. Puedes recurrir en alzada (1 mes) o, si la resolución agota la vía administrativa, en reposición (1 mes) o ante los tribunales (2 meses). <a href="#" data-ley="l39p/a122">Ley 39/2015, art. 122</a>, <a href="#" data-ley="l39p/a124">124</a> y <a href="#" data-ley="l29/a46">Ley 29/1998, art. 46</a>.</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a24">24</a>-<a href="#" data-ley="o253/a25">25</a> · RD 1111/2015 art. <a href="#" data-ley="rd1111/a25">25</a> · Guía pág. 13-15</p>
+    </div>
+
+    <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
+        <span>¿A quién se aplica? ¿Me pueden hacer volver?</span><span class="chevron text-tactical-orange text-lg">▼</span>
+    </button>
+    <div class="accordion-content">
+        <ul class="list-disc pl-5 space-y-2 text-sm">
+            <li><strong>A quién se aplica:</strong> a los militares en servicio activo o en reserva, con destino o en comisión de servicio en Defensa. También a los reservistas mientras están incorporados.</li>
+            <li><strong>Si estás en el extranjero o fuera de Defensa:</strong> se aplica solo si allí no tienes un régimen propio.</li>
+            <li><strong>Pueden hacerte volver:</strong> quien te concedió las vacaciones o el permiso puede ordenar que te incorpores si surgen necesidades del servicio que lo exijan (art. 23.2). Con las licencias pasa lo mismo (art. 24.4). La decisión tiene que estar motivada y comunicarse por escrito (art. 3.3).</li>
+            <li><strong>Personal mínimo:</strong> el JEMAD, el Subsecretario, los Jefes de Estado Mayor, el jefe de la UME y el Secretario General de Política de Defensa pueden fijar criterios y decir qué personal debe estar presente en las unidades (art. 20).</li>
+            <li><strong>Registro:</strong> tu unidad anota en SIPERDEF tus vacaciones, permisos, reducciones y licencias (art. 4).</li>
+        </ul>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a2">2</a>, <a href="#" data-ley="o253/a3">3</a>, <a href="#" data-ley="o253/a4">4</a>, <a href="#" data-ley="o253/a20">20</a>, <a href="#" data-ley="o253/a23">23</a> y <a href="#" data-ley="o253/a24">24</a></p>
     </div>
 </section>
 
@@ -385,7 +402,7 @@
             <li><strong>Profesores y alumnos</strong> de centros docentes militares: las vacaciones dependen del calendario académico del centro.</li>
             <li><strong>No se cambian por dinero.</strong> Solo hay compensación económica si la relación de servicios termina por causa ajena a la voluntad del militar (por ejemplo, retiro por incapacidad o fallecimiento, hasta un máximo de 18 meses). Si renuncias voluntariamente, se te garantiza disfrutar las vacaciones ya generadas.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 5 y norma 1ª anexo I · Guía pág. 16-18</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a5">5</a> y norma <a href="#" data-ley="o253/ani~1">1ª</a> anexo I · Guía pág. 16-18</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -400,7 +417,7 @@
             <p class="faq-question">¿Puedo interrumpirlas por fallecimiento de familiar?</p>
             <p class="faq-answer">NO. Solo se interrumpen si sobreviene nacimiento, adopción/acogimiento, lactancia acumulada, riesgo embarazo/lactancia o baja IT. La norma no contempla interrumpirlas por fallecimiento de familiar. Si se interrumpen por uno de esos motivos y no te da tiempo a terminarlas en el año, disfrutas lo que te quede el año siguiente.</p>
         </div>
-        <p class="fuente">ODEF 253/2015 art. 5.5 a 5.8 · Guía pág. 16-18</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a5">5.5</a> a <a href="#" data-ley="o253/a5">5.8</a> · Guía pág. 16-18</p>
     </div>
 </section>
 
@@ -421,7 +438,7 @@
         <p class="mt-3 text-sm"><strong>24 y 31 de diciembre:</strong> se consideran festivos. Si coinciden en sábado, festivo o día no laborable, se pueden usar 2 días adicionales de asuntos particulares.</p>
         <p class="mt-3 text-sm"><strong>Festivos nacionales en sábado:</strong> como máximo +1 día de asuntos particulares, por resolución del Subsecretario de Defensa antes del 31 de diciembre (se aplica el año siguiente).</p>
         <p class="mt-3 text-sm">Estos días se pueden juntar con los días sueltos de vacaciones.</p>
-        <p class="fuente">ODEF 253/2015 art. 6.a y norma 2ª anexo I · Guía pág. 19-20</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a6">6.a</a> y norma <a href="#" data-ley="o253/ani~2">2ª</a> anexo I · Guía pág. 19-20</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -449,7 +466,7 @@
             <p class="faq-question">¿Qué es "distinta localidad"?</p>
             <p class="faq-answer">Una tercera localidad, distinta tanto de la de destino como de la de residencia autorizada del militar. La residencia autorizada es la del municipio de tu destino o, si te lo han autorizado, otro municipio distinto (Orden DEF/2096/2015).</p>
         </div>
-        <p class="fuente">ODEF 253/2015 normas 3ª y 3ª bis anexo I · Guía pág. 20-22</p>
+        <p class="fuente">ODEF 253/2015 normas <a href="#" data-ley="o253/ani~3">3ª</a> y <a href="#" data-ley="o253/ani~4">3ª bis</a> anexo I · Guía pág. 20-22</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow border-l-4 border-orange-300 acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -472,11 +489,17 @@
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Mudanza:</strong> 1 día por traslado de domicilio en la misma localidad. Si la mudanza es por un <strong>cambio de destino</strong>, los días son los del Reglamento de destinos (RD 456/2011, art. 24).</li>
+            <li><strong>Mudanza:</strong> 1 día por traslado de domicilio en la misma localidad. Si la mudanza es por un <strong>cambio de destino</strong>, tienes estos plazos como máximo para incorporarte (RD 456/2011, art. 24.3):
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                    <li>Mismo municipio: <strong>3 días hábiles</strong>.</li>
+                    <li>Otro municipio: <strong>10 días hábiles</strong>.</li>
+                    <li>Entre la península, las islas, Ceuta o Melilla, o entre países: <strong>1 mes</strong>.</li>
+                    <li>Si estás de permiso, licencia, comisión o curso, empiezan a contar al terminar. Pueden cambiarlos por una incorporación urgente, si lo dice la resolución del destino.</li>
+                </ul></li>
             <li><strong>Deber Inexcusable:</strong> Tiempo mínimo indispensable (juicios, votar, presentarte como candidato en campaña electoral, requerimientos de Hacienda u otras administraciones, consultas médicas con familiares a cargo). Otros casos, como un hijo menor que enferma de repente, se valoran uno a uno. Es residual: solo si no hay otro permiso que cubra el caso. Es retribuido y no hay que recuperar el tiempo; hay que acreditar la causa. <strong class="text-tactical-orange">NO pueden denegarlo</strong> alegando que te quedan días de vacaciones.</li>
             <li><strong>Competición Oficial:</strong> Días necesarios para competiciones oficiales internacionales y sus concentraciones preparatorias (deportistas de alto nivel acreditados).</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 6.c, 6.g y 6.h · norma 4ª anexo I</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a6">6.c</a>, <a href="#" data-ley="o253/a6">6.g</a> y <a href="#" data-ley="o253/a6">6.h</a> · norma <a href="#" data-ley="o253/ani~5">4ª</a> anexo I · RD 456/2011 art. <a href="#" data-ley="rd456/a24">24</a></p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -536,13 +559,13 @@
     </button>
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
-            <li><strong>Matrimonio/Pareja Hecho:</strong> 15 días naturales continuados. Si el servicio lo permite, pueden <strong>desplazarse</strong> (no fraccionarse): disfrutarse más tarde, justo antes del hecho causante o parte antes y parte después, pero siempre como 15 días naturales seguidos, que se cuentan desde tu primer día laborable a partir del hecho causante. <span class="text-gray-400">(La Orden solo fija «quince días»; lo de desplazarlos es un criterio de aplicación de la guía: confírmalo con tu unidad.)</span></li>
+            <li><strong>Matrimonio/Pareja Hecho:</strong> vale el matrimonio, inscribir la pareja de hecho en el registro o formalizarla en documento público. 15 días naturales continuados. Si el servicio lo permite, pueden <strong>desplazarse</strong> (no fraccionarse): disfrutarse más tarde, justo antes del hecho causante o parte antes y parte después, pero siempre como 15 días naturales seguidos, que se cuentan desde tu primer día laborable a partir del hecho causante. <span class="text-gray-400">(La Orden solo fija «quince días»; lo de desplazarlos es un criterio de aplicación de la guía: confírmalo con tu unidad.)</span></li>
             <li><strong>Fecundación Asistida:</strong> Tiempo necesario dentro de la jornada.</li>
             <li><strong>Exámenes Prenatales:</strong> Tiempo necesario, para la militar embarazada y también para el militar cuyo cónyuge o pareja de hecho está embarazada. En adopción/acogimiento: tiempo indispensable para sesiones informativas e informes psicológicos y sociales previos a la idoneidad.</li>
             <li><strong>Personas Dependientes:</strong> Tiempo indispensable para reuniones de coordinación en su centro educativo, acompañarlo a apoyo sanitario o social, o gestiones administrativas ligadas a la discapacidad.</li>
             <li><strong>Donación de órganos:</strong> Tiempo indispensable para actos preparatorios.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 7.a a 7.d y 7.k · norma 5ª anexo I</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a7">7.a</a> a <a href="#" data-ley="o253/a7">7.d</a> y <a href="#" data-ley="o253/a7">7.k</a> · norma <a href="#" data-ley="o253/ani~6">5ª</a> anexo I</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -564,7 +587,7 @@
         </div>
         <div class="faq-box">
             <p class="faq-question">¿Puedo cogerlo a tiempo parcial?</p>
-            <p class="faq-answer">Sí, las semanas voluntarias (no las 6 obligatorias), si el jefe de unidad lo autoriza tras comprobar que el servicio queda cubierto. El permiso se alarga en proporción, sin pasar nunca de su duración total. Se disfruta de forma seguida y <strong>no se puede tener a la vez reducción de jornada ni flexibilidad horaria</strong> (art. 7.h).</p>
+            <p class="faq-answer">Sí, las semanas voluntarias (no las 6 obligatorias), si el jefe de unidad lo autoriza tras comprobar que el servicio queda cubierto. El permiso se alarga en proporción, sin pasar nunca de su duración total. Se disfruta de forma seguida y <strong>no se puede tener a la vez reducción de jornada ni flexibilidad horaria</strong>. Una vez concedido, solo se cambia si lo pides tú por motivos de tu salud o la del menor (art. 7.h).</p>
         </div>
         <div class="faq-box">
             <p class="faq-question">¿Qué es familia monoparental?</p>
@@ -590,7 +613,7 @@
             <li><strong>Cursos:</strong> pasadas las 6 semanas obligatorias, puedes hacer cursos de formación durante el permiso.</li>
             <li><strong>Misión internacional:</strong> si por necesidades del servicio no pudiste disfrutarlo por estar comisionado en el exterior, lo disfrutas a la vuelta.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 7.e, 7.f y 7.h · normas 6ª, 7ª y 7ª ter anexo I</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a7">7.e</a>, <a href="#" data-ley="o253/a7">7.f</a> y <a href="#" data-ley="o253/a7">7.h</a> · normas <a href="#" data-ley="o253/ani~7">6ª</a>, <a href="#" data-ley="o253/ani~8">7ª</a> y <a href="#" data-ley="o253/ani~10">7ª ter</a> anexo I</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -604,7 +627,7 @@
             <li>El acogimiento temporal debe durar al menos 1 año. Un mismo menor no genera varios periodos.</li>
             <li>Sin edad máxima del adoptado; también aplicable a tutela judicial con convivencia.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015, norma séptima bis · Guía pág. 33-37</p>
+        <p class="fuente">ODEF 253/2015, <a href="#" data-ley="o253/ani~9">norma séptima bis</a> · Guía pág. 33-37</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow border-l-4 border-orange-300 acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -616,7 +639,7 @@
             <li>Gestación Múltiple: Desde el primer día de la <strong>semana 35</strong>.</li>
             <li>«Militar embarazada» y «madre biológica» incluyen también al personal militar trans gestante.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 7.i y norma 9ª anexo I</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a7">7.i</a> y norma <a href="#" data-ley="o253/ani~12">9ª</a> anexo I</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -640,7 +663,7 @@
             <li>Se pide por semanas completas, a tiempo completo o parcial. Es individual y no se puede pasar al otro progenitor.</li>
             <li>Si los dos progenitores están en la misma unidad, piden las mismas fechas y eso altera seriamente el servicio, el jefe puede aplazarlo un tiempo razonable, por escrito y tras ofrecer una alternativa más flexible.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 7.g y 7.j · norma 8ª anexo I</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a7">7.g</a> y <a href="#" data-ley="o253/a7">7.j</a> · norma <a href="#" data-ley="o253/ani~11">8ª</a> anexo I</p>
     </div>
 </section>
 
@@ -665,7 +688,7 @@
             <li><strong>Por escrito:</strong> el jefe fija el horario, las horas de reducción, el porcentaje de descuento de sueldo y si te libra o no de guardias. Esas condiciones pueden cambiar si cambian las necesidades del servicio, avisándote por escrito.</li>
             <li><strong>Sueldo:</strong> el descuento se calcula con las fórmulas del Anexo II y también se aplica en vacaciones y asuntos particulares. La reducción es compatible con cobrar el complemento de dedicación especial, cuando corresponda. <button type="button" class="text-tactical-orange underline font-bold" onclick="irACalcSueldo()">Calcula tu sueldo con reducción ❯</button></li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 9 y 22</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a9">9</a> y <a href="#" data-ley="o253/a22">22</a></p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -692,10 +715,10 @@
                 </ul>
             </li>
             <li><strong>Hijos Prematuros / Hospitalizados:</strong> Mientras dure la hospitalización: hasta <strong class="text-green-400">2 h diarias SIN merma</strong> + otras 2 h adicionales con reducción proporcional de sueldo. Exonera directo.</li>
-            <li><strong>Cáncer / Enfermedad Grave del hijo:</strong> Al menos 50% de jornada. Requiere que <strong>ambos progenitores trabajen</strong>. <strong class="text-green-400">Sueldo ÍNTEGRO</strong> solo para uno de ellos; el otro, si también reduce, cobra en proporción. Hasta los 23 años: pasados los 18, solo si la enfermedad se diagnosticó antes de la mayoría de edad. Hasta los 26 si antes de los 23 se acredita una discapacidad del 65 % o más. Exonera directo. Si los dos progenitores trabajan en el mismo organismo, pueden limitar que la disfruten a la vez. Si el hijo enfermo se casa o forma pareja de hecho, puede pedirla su cónyuge o pareja. Cuentan como enfermedades graves las de la lista del anexo del RD 1148/2011, acreditadas por el servicio público de salud.</li>
-            <li><strong>Víctimas del terrorismo:</strong> 1 h a 1/2 jornada (con merma). Exoneración supeditada al servicio.</li>
+            <li><strong>Cáncer / Enfermedad Grave del hijo:</strong> Al menos 50% de jornada. Requiere que <strong>ambos progenitores trabajen</strong>. <strong class="text-green-400">Sueldo ÍNTEGRO</strong> solo para uno de ellos; el otro, si también reduce, cobra en proporción. Hasta los 23 años: pasados los 18, solo si la enfermedad se diagnosticó antes de la mayoría de edad. Hasta los 26 si antes de los 23 se acredita una discapacidad del 65 % o más. Exonera directo. Si los dos progenitores trabajan en el mismo organismo, pueden limitar que la disfruten a la vez. Si el hijo enfermo se casa o forma pareja de hecho, puede pedirla su cónyuge o pareja. Cuentan como enfermedades graves las de la lista del <a href="#" data-ley="rd1148/an">anexo del RD 1148/2011</a>, acreditadas por el servicio público de salud. Además, la enfermedad tiene que suponer un ingreso hospitalario de larga duración y necesitar tu cuidado directo, continuo y permanente. También vale para menores en acogimiento permanente o en guarda con fines de adopción.</li>
+            <li><strong>Víctimas del terrorismo:</strong> 1 h a 1/2 jornada (con merma). Exoneración supeditada al servicio. Pueden pedirla los militares heridos en atentado, el cónyuge o pareja y los hijos de heridos y fallecidos, si son militares y víctimas reconocidas, y los militares amenazados. Hace falta el reconocimiento del Ministerio del Interior o una sentencia firme. Dura mientras sea necesaria para tu protección (art. 16 bis).</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 10-16 · Guía pág. 44-51</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a10">10</a>-<a href="#" data-ley="o253/a16">16</a> · Guía pág. 44-51</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mt-4 mb-1 shadow border-l-4 border-orange-300 acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -747,7 +770,7 @@
             <li>Se pueden pedir periodos de menos de 7 días si el servicio lo permite, pero pedirlos muy seguido puede considerarse abuso de derecho.</li>
             <li>No computa como tiempo para generar vacaciones.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 17, 18 y 24</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a17">17</a>, <a href="#" data-ley="o253/a18">18</a> y <a href="#" data-ley="o253/a24">24</a></p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>6.2 Por Estudios</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -759,7 +782,7 @@
             <li><strong>Límite:</strong> SOLO UNA al año natural.</li>
             <li><strong>Cómo:</strong> por escrito en tu unidad, con fecha de inicio, lugar, duración, características de los estudios y justificante de matrícula. Tu unidad la informa y la envía en 5 días hábiles, y la autoridad resuelve en 1 mes.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 19 y 24</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a19">19</a> y <a href="#" data-ley="o253/a24">24</a></p>
     </div>
 </section>
 
@@ -775,7 +798,7 @@
             <li><strong>Cursos de la Administración civil:</strong> los que te ayudan a desempeñar las tareas de tu destino.</li>
             <li><strong>Cursos de reorientación profesional:</strong> los programados por Defensa para cambiar de trayectoria o para salir a la vida civil.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 6.d, 6.e y 6.f · Guía pág. 56</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a6">6.d</a>, <a href="#" data-ley="o253/a6">6.e</a> y <a href="#" data-ley="o253/a6">6.f</a> · Guía pág. 56</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>7.2 Formación Empleo (MTM)</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -785,7 +808,7 @@
             <li><strong>Quién:</strong> MTM temporales a los que falten < 2 años para finalizar compromiso L.D. por edad.</li>
             <li><strong>Beneficio:</strong> Exonerados de guardias de 24h que impidan asistir al curso (FP, grado o formación para el empleo) cuando las faltas por servicio excedan la mitad del porcentaje de baja del curso y se acredite el aprovechamiento. Ampliable hasta completar 2 cursos académicos. Supeditado a las necesidades del servicio (art. 16 ter).</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 16 ter · Guía pág. 56-57</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a1-3">16 ter</a> · Guía pág. 56-57</p>
     </div>
 </section>
 
@@ -793,7 +816,7 @@
 <section id="pantalla8" class="pantalla-detalle hidden p-4 fade-in">
     <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">8. EXCEDENCIAS</h2>
     <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange mt-4">
-        <p class="text-xs text-gray-300">En todas, salvo la de violencia de género o sexual, queda en suspenso la condición militar. Por regla general no se cobra sueldo, y solo se reserva el destino en la de cuidado de familiares, en la de violencia de género y en la de interés particular de tropa con oferta laboral o para emprender como autónomo. Lo que cuenta como tiempo de servicio depende de cada tipo: mira cada apartado.</p>
+        <p class="text-xs text-gray-300">En todas, salvo la de violencia de género o sexual, queda en suspenso la condición militar. Por regla general no se cobra sueldo, y solo se reserva el destino en la de cuidado de familiares, en la de violencia de género y en la de interés particular de tropa con oferta laboral o para emprender como autónomo. Lo que cuenta como tiempo de servicio depende de cada tipo: mira cada apartado. Mientras la condición militar está en suspenso no se te aplican las leyes penales y disciplinarias militares (RD 1111/2015, art. 24.2).</p>
     </div>
     <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange">
         <p class="text-sm font-bold text-tactical-orange mb-2">¿Cuánto tiempo conservas el destino?</p>
@@ -806,7 +829,7 @@
             <tr><td>Agrupación familiar</td><td>No se reserva: lo pierdes desde el primer día</td></tr>
             <tr><td>Sector público</td><td>No se reserva: lo pierdes desde el primer día</td></tr>
         </table>
-        <p class="fuente">RD 1111/2015 art. 26 a 30</p>
+        <p class="fuente">RD 1111/2015 art. <a href="#" data-ley="rd1111/a26">26</a> a <a href="#" data-ley="rd1111/a30">30</a></p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>8.1 Tiempo de Servicio y Servicios Efectivos</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -818,7 +841,7 @@
             <li><strong>Lo que NO cuenta como servicios efectivos</strong> cuando te piden un mínimo (para la excedencia por sector público o por interés particular, renunciar a la condición de militar de carrera o pasar a servicio en la Administración civil): la licencia por asuntos propios, los servicios especiales, la suspensión de funciones o de empleo (salvo excepciones), todas las excedencias menos la de violencia de género o sexual, y el servicio en la Administración civil.</li>
             <li><strong>¿Quieres ser RED?</strong> Para los 18 años de servicio que se piden, el tiempo de excedencia casi nunca cuenta. Míralo en <a href="https://desvinculacion.appsfas.com/#prima" target="_blank" rel="noopener noreferrer" class="underline text-tactical-orange">«Cómputo de años» de la app de desvinculación</a>.</li>
         </ul>
-        <p class="fuente">RD 1111/2015 art. 3 · Guía pág. 58-59</p>
+        <p class="fuente">RD 1111/2015 art. <a href="#" data-ley="rd1111/a3">3</a> · Guía pág. 58-59</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>8.2 Sector Público</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -826,9 +849,14 @@
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2 text-sm">
             <li><strong>Cuándo:</strong> el militar de carrera pasa a esta excedencia si entra en servicio activo en otro cuerpo o escala de cualquier Administración Pública, o pasa a trabajar en ellas o en organismos o entidades del sector público, y no le corresponde quedar en servicio activo, servicios especiales o servicio en la Administración civil.</li>
-            <li><strong>Tiempos mínimos:</strong> como en la de interés particular, se exigen tiempos mínimos de servicio; si no se cumplen, hay que resarcir al Estado.</li>
+            <li><strong>Qué puesto:</strong> tiene que ser como funcionario de carrera o como personal laboral fijo.</li>
+            <li><strong>Tiempos mínimos desde que eres militar de carrera:</strong> oficiales, <strong>5 años</strong>; suboficiales, <strong>3 años</strong>; tropa y marinería de carrera, <strong>1 año</strong>. Son <strong>8 años</strong> si accediste a tu escala con la aptitud de vuelo de la enseñanza de formación, o si eres oficial de Sanidad e ingresaste sin título previo.</li>
+            <li><strong>Después de un curso</strong> de perfeccionamiento o de Altos Estudios incluido en las categorías A a E: de 1 a 5 años. Si te dio por primera vez la aptitud para el vuelo, 8 años.</li>
+            <li>Si no los cumples, tienes que <strong>resarcir económicamente al Estado</strong>.</li>
+            <li><strong>Efectos:</strong> sin sueldo, y no cuenta para tiempo de servicio, trienios ni Seguridad Social militar. Puedes ascender los 2 primeros años si cumples las condiciones.</li>
+            <li><strong>Al dejar ese puesto:</strong> tienes <strong>1 mes</strong> para pedir el reingreso. Si no lo pides, te pasan de oficio a la situación que te corresponda.</li>
         </ul>
-        <p class="fuente">Ley 39/2007 art. 110.2 · RD 1111/2015 art. 26</p>
+        <p class="fuente">Ley 39/2007 art. <a href="#" data-ley="l39/a110">110.2</a> · RD 1111/2015 art. <a href="#" data-ley="rd1111/a26">26</a></p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>8.3 Interés Particular</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -837,11 +865,12 @@
         <p class="text-sm text-gray-300">Tiempos mínimos de servicio: Oficiales Cuerpos Generales (8 años); Oficiales de Intendencia, Ingenieros y Cuerpos Comunes, y Suboficiales (5 años); Tropa de carrera y MTM L.D. (2 años). Pilotos y Medicina con grado en centro militar (12 años). Además, tras cursos de perfeccionamiento o de Altos Estudios: de 1 a 5 años según su categoría (A a E), y 12 años si dan por primera vez la capacitación de piloto. Si no se cumplen, hay que resarcir al Estado.</p>
         <p class="text-sm mt-2 text-gray-300">Preaviso: 3 meses (6 meses si no se cumplen los tiempos mínimos).</p>
         <p class="text-sm mt-2 text-gray-300">Permanencia mínima: Carrera (2 años), MTM L.D. (6 meses). Sin sueldo ni cómputo de tiempo de servicio, trienios ni Seguridad Social.</p>
-        <p class="text-sm mt-2 text-gray-300">No se concede si estás designado para operaciones fuera del territorio nacional o tienes un procedimiento disciplinario abierto. A los 2 años en esta situación quedas inmovilizado en el escalafón y no te evalúan para el ascenso (antes sí puedes ascender).</p>
+        <p class="text-sm mt-2 text-gray-300">No se concede si estás designado para operaciones fuera del territorio nacional o tienes un procedimiento disciplinario abierto. A los 2 años en esta situación quedas inmovilizado en el escalafón y no te evalúan para el ascenso (antes sí puedes ascender). Los puestos que pierdes en el escalafón no se recuperan. Si tienes un destino con servidumbre, primero hay que devolver la compensación fijada.</p>
         <div class="faq-box">
             <p class="faq-question">¿Y si el MTM tiene una oferta laboral o de autónomo?</p>
             <p class="faq-answer">Hay que indicarlo en la solicitud y aportar el contrato de trabajo, una oferta firmada por la empresa y dirigida a ti, o la solicitud de alta como autónomo (o en el régimen del mar). El preaviso baja a 15 días, la permanencia mínima a 3 meses, y se le reserva destino los primeros 4 meses. En general, la tropa de larga duración que vuelve al servicio activo no puede pedir otra hasta 2 años después de la última concesión; si fue para una oferta laboral o como autónomo y estuvo menos de 1 año, puede volver a pedirla pasado 1 año desde su reincorporación.</p>
         </div>
+        <p class="fuente">RD 1111/2015 art. <a href="#" data-ley="rd1111/a25">25</a> y <a href="#" data-ley="rd1111/a27">27</a> · Ley 39/2007 art. <a href="#" data-ley="l39/a110">110</a> y <a href="#" data-ley="l39/a117">117</a></p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>8.4 y 8.5 Agrupación Familiar y Cuidado de Familiares</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -849,18 +878,18 @@
     <div class="accordion-content">
         <ul class="list-disc pl-5 space-y-2">
             <li><strong>Agrupación:</strong> Cónyuge con puesto definitivo como funcionario de carrera o laboral fijo en otra localidad. Sin tiempo mínimo de servicio previo. Permanencia mínima 2 años. Sin sueldo ni cómputo de tiempo de servicio, trienios ni Seguridad Social. Puedes ascender los 2 primeros años; después quedas inmovilizado en el escalafón (si te la conceden por segunda vez, desde el principio). Si estás designado para una misión en el exterior, pueden esperar a que termine.</li>
-            <li><strong>Cuidado:</strong> De un hijo, hasta 3 años <strong>contados desde su nacimiento</strong> (o desde la resolución de adopción, guarda o acogimiento); o de un familiar hasta 2º grado a cargo que no pueda valerse por sí mismo, hasta 3 años. Un periodo por cada sujeto causante, que se puede repartir en varias veces hasta los 3 años. Hay que firmar una declaración responsable de que no tienes otra actividad que impida el cuidado (documentación: Resolución 430/03314/25 de DIGENPER). SÍ computa para trienios y Seguridad Social. Reserva destino 12 meses (+3 meses familia numerosa general, +6 especial, en cuidado de hijos). El 1er año computa como tiempo de servicio (salvo para resarcimiento y cambio de situación administrativa). Puedes ascender durante los 2 primeros años de cada excedencia. Si varios militares la piden por la misma persona, pueden limitar que la disfrutéis a la vez.</li>
+            <li><strong>Cuidado:</strong> De un hijo, hasta 3 años <strong>contados desde su nacimiento</strong> (o desde la resolución de adopción, guarda o acogimiento); o de un familiar hasta 2º grado a cargo que no pueda valerse por sí mismo, hasta 3 años. Un periodo por cada sujeto causante, que se puede repartir en varias veces hasta los 3 años. Hay que firmar una declaración responsable de que no tienes otra actividad que impida el cuidado (documentación: Resolución 430/03314/25 de DIGENPER). Si es por un familiar, no puede tener un trabajo pagado. Si empieza otra excedencia por otro hijo o familiar, termina la que tenías. SÍ computa para trienios y Seguridad Social. Reserva destino 12 meses (+3 meses familia numerosa general, +6 especial, en cuidado de hijos). El 1er año computa como tiempo de servicio (salvo para resarcimiento y cambio de situación administrativa). Puedes ascender durante los 2 primeros años de cada excedencia; después no te evalúan y pierdes puestos en el escalafón. Al terminar el periodo concedido vuelves de oficio a la situación que te corresponda. Si varios militares la piden por la misma persona, pueden limitar que la disfrutéis a la vez.</li>
             <li class="text-tactical-orange"><strong>Ojo, tropa y complemento con menos de 6 años de servicio:</strong> en estas dos excedencias, si no vuelves al servicio activo antes de que pasen 2 años desde la fecha en que terminaba tu compromiso, causas baja en las Fuerzas Armadas.</li>
         </ul>
         <button type="button" class="calc-enlace" onclick="irACalc('btnCalcExcedencia')">🧮 Calcular las fechas de la excedencia por cuidado ❯</button>
-        <p class="fuente">RD 1111/2015 art. 27-29 · Guía pág. 60-65</p>
+        <p class="fuente">RD 1111/2015 art. <a href="#" data-ley="rd1111/a28">28</a> y <a href="#" data-ley="rd1111/a29">29</a> · Guía pág. 60-65</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>8.6 Violencia Género / Sexual</span><span class="chevron text-tactical-orange text-lg">▼</span>
     </button>
     <div class="accordion-content">
         <p class="text-sm">Sin tiempo mínimo de servicio ni de permanencia, con los 2 primeros meses cobrando y reserva del destino. Todo el detalle está en la pantalla 12. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla12')">Ver en 12. Violencia ❯</button></p>
-        <p class="fuente">RD 1111/2015 art. 30 · Guía pág. 65 y 86-87</p>
+        <p class="fuente">RD 1111/2015 art. <a href="#" data-ley="rd1111/a30">30</a> · Guía pág. 65 y 86-87</p>
     </div>
 </section>
 
@@ -869,7 +898,7 @@
     <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">9. MEDIDAS DE JORNADA</h2>
     <div class="bg-gray-800 p-3 rounded mb-4 border-l-4 border-tactical-orange mt-4">
         <p class="text-sm font-bold">Jornada Habitual:</p>
-        <p class="text-xs text-gray-300 mt-1">General = 35 h/sem (promedio anual de 1.533 horas), desde el 10/10/2026 (Orden DEF/1064/2026). Especial Dedicación = 37,5 h/sem. Jornada de mañana: horario fijo de 9:00 a 14:00 (L-V) y el resto en horario flexible, entre 7:00 y 9:00 (L-V), 14:00 y 18:00 (L-J) y 14:00 y 15:30 (V). Pausa de 30 min (en general entre 10:00 y 12:30), que cuenta como trabajo efectivo; en el Ejército de Tierra no se puede juntar con la hora de entrada ni con la de salida. En jornada de mañana y tarde (fijo de 9:00 a 16:30 L-J y de 9:00 a 14:00 V), la interrupción para comer (mínimo media hora) <strong>no</strong> cuenta. Por necesidades del servicio, el jefe de unidad puede cambiar temporalmente estos horarios, de forma motivada.</p>
+        <p class="text-xs text-gray-300 mt-1">General = 35 h/sem (promedio anual de 1.533 horas), desde el 10/10/2026 (Orden DEF/1064/2026). Especial Dedicación = 37,5 h/sem. Jornada de mañana: horario fijo de 9:00 a 14:00 (L-V) y el resto en horario flexible, entre 7:00 y 9:00 (L-V), 14:00 y 18:00 (L-J) y 14:00 y 15:30 (V). Pausa de 30 min (en general entre 10:00 y 12:30), que cuenta como trabajo efectivo; en el Ejército de Tierra no se puede juntar con la hora de entrada ni con la de salida. En jornada de mañana y tarde (fijo de 9:00 a 16:30 L-J y de 9:00 a 14:00 V; el resto, flexible entre 7:00 y 9:00 L-V, 16:30 y 18:00 L-J y 14:00 y 15:30 V), la interrupción para comer (mínimo media hora) <strong>no</strong> cuenta. Por necesidades del servicio, el jefe de unidad puede cambiar temporalmente estos horarios, de forma motivada. Cada Ejército puede fijar otros horarios o turnos, pero cumpliendo las mismas horas al año (art. 5.5). En representaciones y agregadurías en el extranjero se sigue el horario de cada una (art. 5.6).</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>9.2 Jornada de Verano</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -882,7 +911,7 @@
             <li><strong>Ampliada (Conciliación):</strong> 1 de junio al 30 de septiembre, con hijos o tutelados de hasta 12 años (incluido el año en que los cumplen) o sin límite de edad si tienen discapacidad ≥33%, que convivan y estén a cargo. Derecho individual de ambos padres.</li>
             <li><em>Ojo: La reducción de jornada laboral no opera sobre la de verano, sino sobre la general de invierno.</em></li>
         </ul>
-        <p class="fuente">ODEF 1363/2016 art. 9 y disp. final 5ª · Guía pág. 67-68</p>
+        <p class="fuente">ODEF 1363/2016 art. <a href="#" data-ley="o1363/a9">9</a> y disp. final <a href="#" data-ley="o1363/df-5">5ª</a> · Guía pág. 67-68</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>9.3 y 9.4 Flexibilidad / Reducción</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -896,7 +925,7 @@
             <li>La flexibilidad <strong>no reduce sueldo</strong> (se cumple la jornada completa) y puede pedirse solo para algunos días de la semana.</li>
             <li><strong>Familia lejos del destino (Ejército de Tierra):</strong> si tu familia vive en otra localidad y la distancia no te permite incorporarte a tiempo, puedes tener un horario distinto el lunes, el viernes o ambos, completando las horas semanales el resto de la semana (sin contar la comida). Siempre que lo permitan las necesidades del servicio; lo conceden los Mandos de Primer Nivel. Las zonas que cuentan son las áreas geográficas de la orden ministerial de viviendas militares. <span class="text-gray-400">(Orientaciones ET ODEF 1363/2016, marzo 2017, apdo. 6)</span></li>
         </ul>
-        <p class="fuente">ODEF 1363/2016 art. 7-9 (modificada por la Orden DEF/1064/2026) · Guía pág. 67-72</p>
+        <p class="fuente">ODEF 1363/2016 art. <a href="#" data-ley="o1363/a7">7</a>-<a href="#" data-ley="o1363/a9">9</a> (modificada por la Orden DEF/1064/2026) · Guía pág. 67-72</p>
     </div>
 </section>
 
@@ -931,7 +960,7 @@
             <p class="faq-question">Normas de Consumo (Crit. DIGENPER)</p>
             <p class="faq-answer">Los adicionales se pueden disfrutar, previa autorización, hasta el 31 de enero del año siguiente al de su concesión. Si las necesidades operativas y del servicio, debidamente justificadas, lo impiden, pasan al 1er semestre del año siguiente. <strong>NUNCA se pierden al cambiar de destino</strong>. <span class="text-gray-400">(Criterio DIGENPER 12/02/2020)</span></p>
         </div>
-        <p class="fuente">ODEF 1363/2016 art. 11.2 a 11.5 · Guía pág. 73-75</p>
+        <p class="fuente">ODEF 1363/2016 art. <a href="#" data-ley="o1363/a1-3">11.2</a> a <a href="#" data-ley="o1363/a1-3">11.5</a> · Guía pág. 73-75</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>10.4 y 10.5 Maniobras, Misiones y Prolongación</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -942,7 +971,7 @@
             <li><strong>Operaciones Fin Misión:</strong> Nunca inferiores a los festivos/no hábiles pasados en zona; se cuentan en días naturales. Si no se pueden disfrutar en el año por servicio, pasan al año natural siguiente (Criterio DIGENPER 26/2/2019). Si la misión dura más de 6 meses, hay descanso a mitad de misión. Los de fin de misión pueden retrasarse para mantener la operatividad de la unidad, su adiestramiento o el mantenimiento del buque. Para el personal del EMAD en operaciones, ver la Directiva JEMAD 09/26.</li>
             <li><strong>Prolongación Ocasional:</strong> El jefe podrá conceder descanso si alarga el horario por operatividad de forma puntual.</li>
         </ul>
-        <p class="fuente">ODEF 1363/2016 art. 12 y disp. finales 2ª y 4ª · Guía pág. 76-77</p>
+        <p class="fuente">ODEF 1363/2016 art. <a href="#" data-ley="o1363/a1-4">12</a> y disp. finales <a href="#" data-ley="o1363/df-2">2ª</a> y <a href="#" data-ley="o1363/df-4">4ª</a> · Guía pág. 76-77</p>
     </div>
 
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mt-4 mb-1 shadow border-l-4 border-orange-300 acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
@@ -968,7 +997,7 @@
                 <li>Autoridad: OM / JEUCO · Límite máximo anual: 10 días DA (art. 11.4)</li>
                 <li>Cuándo: el DO, inmediatamente después de la guardia o el primer día laborable si se hizo en víspera de festivo; el DA, preferentemente en periodos de baja actividad</li>
             </ul>
-            <p class="fuente">Art. 11.1 OM · OR. ET. 8.a · Reflejado en LNRI</p>
+            <p class="fuente">Art. <a href="#" data-ley="o1363/a1-3">11.1</a> OM · OR. ET. 8.a · Reflejado en LNRI</p>
         </div>
 
         <div class="bg-gray-700 p-3 rounded mb-2">
@@ -978,7 +1007,7 @@
                 <li>Autoridad: JEUCO · Límite máximo anual: no fijado</li>
                 <li>Cuándo: cuando lo determine el JEUCO</li>
             </ul>
-            <p class="fuente">Art. 11.2 OM · OR. ET. 8.b · Reflejado en LNRI</p>
+            <p class="fuente">Art. <a href="#" data-ley="o1363/a1-3">11.2</a> OM · OR. ET. 8.b · Reflejado en LNRI</p>
         </div>
 
         <div class="bg-gray-700 p-3 rounded mb-2">
@@ -989,7 +1018,7 @@
                 <li>Autoridad: JEUCO · Límite máximo anual: 10 días DA (art. 11.4)</li>
                 <li>Cuándo: preferentemente en los periodos de baja actividad</li>
             </ul>
-            <p class="fuente">Art. 11.3 OM · OR. ET. 8.d</p>
+            <p class="fuente">Art. <a href="#" data-ley="o1363/a1-3">11.3</a> OM · OR. ET. 8.d</p>
         </div>
 
         <div class="bg-gray-700 p-3 rounded mb-2">
@@ -999,7 +1028,7 @@
                 <li>Autoridad: JEUCO · Límite máximo anual: no fijado</li>
                 <li>Cuándo: cuando lo determine el JEUCO</li>
             </ul>
-            <p class="fuente">Art. 12 OM · OR. ET. 8.e</p>
+            <p class="fuente">Art. <a href="#" data-ley="o1363/a1-4">12</a> OM · OR. ET. 8.e</p>
         </div>
 
         <div class="bg-gray-700 p-3 rounded mb-2">
@@ -1009,7 +1038,7 @@
                 <li>Autoridad: OM / JEUCO · Límite máximo anual: 10 días DA (art. 11.4)</li>
                 <li>Cuándo: el DO, inmediatamente después de la JIC o el primer día laborable si se hizo en víspera de festivo; el DA, preferentemente en periodos de baja actividad</li>
             </ul>
-            <p class="fuente">Art. 11.1 OM · OR. ET. 8.a</p>
+            <p class="fuente">Art. <a href="#" data-ley="o1363/a1-3">11.1</a> OM · OR. ET. 8.a</p>
         </div>
 
         <div class="bg-gray-700 p-3 rounded mb-2">
@@ -1020,7 +1049,7 @@
                 <li>Autoridad: JEUCO · Límite máximo anual: 10 días DPP</li>
                 <li>Cuándo: preferentemente al regreso o en los periodos de baja actividad</li>
             </ul>
-            <p class="fuente">Disposición Final Segunda OM · OR. ET. 9.b · Reflejado en órdenes específicas</p>
+            <p class="fuente">Disposición Final <a href="#" data-ley="o1363/df-2">Segunda</a> OM · OR. ET. 9.b · Reflejado en órdenes específicas</p>
         </div>
 
         <div class="faq-box mt-3">
@@ -1058,7 +1087,7 @@
             <li>No se puede ser subordinado orgánico directo del cónyuge, pareja o pariente hasta 2º grado.</li>
             <li><strong>Concurso de méritos:</strong> puntúan el destino previo del cónyuge o pareja (militar o funcionario) en el municipio de la vacante, el cuidado de hijos menores de 12 años y el cuidado de un familiar hasta 2º grado que no pueda valerse por sí mismo (este último no se suma al de hijos).</li>
         </ul>
-        <p class="fuente">RD 456/2011 art. 7.6, 10, 20.2, 21.9, 22.9 y 22.10 · Guía pág. 78-80</p>
+        <p class="fuente">RD 456/2011 art. <a href="#" data-ley="rd456/a7">7.6</a>, <a href="#" data-ley="rd456/a10">10</a>, <a href="#" data-ley="rd456/a20">20.2</a>, <a href="#" data-ley="rd456/a21">21.9</a>, <a href="#" data-ley="rd456/a22">22.9</a> y <a href="#" data-ley="rd456/a22">22.10</a> · Guía pág. 78-80</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Comisiones y Guardias (Hijos <12)</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -1077,7 +1106,7 @@
             </li>
             <li><strong>Guardias:</strong> si sois pareja estable con un hijo menor de 12 años y lo pedís en vuestra unidad con 1 mes de antelación (cada uno con copia de la solicitud del otro), los jefes <strong>procurarán</strong> que no os coincidan guardias ni servicios. Si estáis en unidades distintas, indicad a cuál se le cambia primero; se permite el contacto directo entre unidades. Depende de las necesidades del servicio. <span class="text-gray-400">(Criterio DIGENPER 22/11/2018)</span></li>
         </ul>
-        <p class="fuente">RD 456/2011 art. 30 · OM 76/2011 art. 19 · Criterios DIGENPER 22/11/2018 y 23/02/2021 · Guía pág. 81-84</p>
+        <p class="fuente">RD 456/2011 art. <a href="#" data-ley="rd456/a30">30</a> · OM 76/2011 art. 19 · Criterios DIGENPER 22/11/2018 y 23/02/2021 · Guía pág. 81-84</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Asignación Temporal Excepcional</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -1085,7 +1114,7 @@
     <div class="accordion-content">
         <p class="text-sm">Por motivos de salud, discapacidad o dependencia del militar o sus familiares (valora una comisión de estudio). Se pide al Mando/Jefatura de Personal o a DIGENPER (cuerpos comunes). Vacante directa en el municipio o creación de un puesto ex profeso. Máx 3 años (ampliables a 5). Sin plazo de mínima permanencia. Solo se puede pedir una vez, salvo que cambien de forma sustancial las causas o cesas por ascenso o por cambios en tu unidad.</p>
         <p class="text-sm mt-2"><strong>Comisiones:</strong> no te pueden nombrar para misiones internacionales, ni fuera del término municipal para cometidos ajenos al destino, cubrir vacantes temporales o reforzar unidades.</p>
-        <p class="fuente">RD 456/2011 art. 27 bis y 29.7 · Guía pág. 80-81</p>
+        <p class="fuente">RD 456/2011 art. <a href="#" data-ley="rd456/a2-2">27 bis</a> y <a href="#" data-ley="rd456/a29">29.7</a> · Guía pág. 80-81</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Puesto en Embarazo y Lactancia</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -1095,7 +1124,20 @@
             <li><strong>Embarazo:</strong> por prescripción facultativa, se puede asignar un puesto adecuado sin perder el destino, preferentemente en tu unidad o, si no hay, en otra del mismo municipio en comisión de servicio.</li>
             <li><strong>Lactancia (&lt;12 meses):</strong> lo mismo, si las ausencias por lactancia son incompatibles con el servicio de tu destino.</li>
         </ul>
-        <p class="fuente">RD 456/2011 art. 26 · Guía pág. 84</p>
+        <p class="fuente">RD 456/2011 art. <a href="#" data-ley="rd456/a26">26</a> · Guía pág. 84</p>
+    </div>
+    <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
+        <span>Destino para Víctimas del Terrorismo</span><span class="chevron text-tactical-orange text-lg">▼</span>
+    </button>
+    <div class="accordion-content">
+        <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Quién:</strong> el militar víctima del terrorismo, o amenazado o coaccionado por organizaciones terroristas. También su cónyuge o pareja y sus hijos, si son militares.</li>
+            <li><strong>Qué:</strong> un destino en el municipio que elijas, si hay vacante en tu Ejército o cuerpo común y cumples los requisitos.</li>
+            <li><strong>Dónde se pide:</strong> directamente al Mando o Jefatura de Personal o, en los cuerpos comunes, a DIGENPER. La tramitación es preferente y urgente.</li>
+            <li><strong>Cuántas veces:</strong> las víctimas, una sola vez y en los 5 años siguientes al reconocimiento, salvo causa justificada o cese por cambios en tu unidad. Los amenazados, siempre que la seguridad lo requiera y sin plazo mínimo de permanencia.</li>
+            <li>Se considera forzoso para los plazos y las indemnizaciones. Las anotaciones se hacen de forma que no se pueda deducir tu situación.</li>
+        </ul>
+        <p class="fuente">RD 456/2011 art. <a href="#" data-ley="rd456/a2-3">27 ter</a></p>
     </div>
 </section>
 
@@ -1117,7 +1159,7 @@
             <li>Si no hay vacante con lo que pides, te comunican las unidades y municipios más cercanos con vacante para que digas cuál prefieres. También se puede usar una comisión de servicio (igual en casos de acoso, abuso o agresión sexual).</li>
             <li><strong>Cómo se acredita:</strong> sentencia condenatoria, orden de protección, informe del Ministerio Fiscal (hasta que haya orden de protección), resolución judicial con medidas cautelares o certificado de atención especializada de un organismo público competente.</li>
         </ul>
-        <p class="fuente">RD 456/2011 art. 27 · Guía pág. 85-86</p>
+        <p class="fuente">RD 456/2011 art. <a href="#" data-ley="rd456/a27">27</a> · Guía pág. 85-86</p>
     </div>
     <button class="w-full text-left bg-tactical-purple p-3 rounded font-bold uppercase mb-1 shadow acordeon-btn flex justify-between items-center" onclick="toggleAccordion(this)">
         <span>Jornada y Excedencia</span><span class="chevron text-tactical-orange text-lg">▼</span>
@@ -1129,7 +1171,7 @@
             <li><strong>Faltas de asistencia:</strong> justificadas en el tiempo y las condiciones que determinen los servicios sociales o de salud.</li>
             <li><strong>Reordenación del horario:</strong> además de reducir la jornada, tienes derecho a adaptar tu horario, aplicar el horario flexible u otras formas de ordenar el tiempo de trabajo (art. 8 ODEF 253/2015). Las víctimas de violencia doméstica tienen además 1 hora diaria de flexibilidad (ODEF 1363/2016, art. 8.3): pregunta en tu unidad si te encaja. <button type="button" class="text-tactical-orange underline font-bold" onclick="abrirPantalla('pantalla9')">Ver en 9. Jornada ❯</button></li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 8 · RD 1111/2015 art. 30 · Guía pág. 86-87</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a8">8</a> · RD 1111/2015 art. <a href="#" data-ley="rd1111/a30">30</a> · Guía pág. 86-87</p>
     </div>
 </section>
 
@@ -1149,7 +1191,7 @@
             <li><strong>Vacaciones y asuntos particulares:</strong> si no pudiste cogerlos en el año por razones operativas justificadas, puedes disfrutarlos en el primer semestre del año siguiente (art. 5.8 y 6.a).</li>
             <li><strong>Permisos y descansos en operaciones en el exterior:</strong> los regula el JEMAD (disp. final 4ª ODEF 253/2015); los descansos de fin de misión, también los Jefes de Estado Mayor (disp. final 4ª ODEF 1363/2016). Personal del EMAD: Directiva JEMAD 09/26.</li>
         </ul>
-        <p class="fuente">ODEF 253/2015 art. 5.8, 6.a, 11 y disp. final 4ª · normas 6ª, 7ª y 7ª bis anexo I</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a5">5.8</a>, <a href="#" data-ley="o253/a6">6.a</a>, <a href="#" data-ley="o253/a11">11</a> y disp. final <a href="#" data-ley="o253/dfcuaa">4ª</a> · normas <a href="#" data-ley="o253/ani~7">6ª</a>, <a href="#" data-ley="o253/ani~8">7ª</a> y <a href="#" data-ley="o253/ani~9">7ª bis</a> anexo I</p>
     </div>
 </section>
 
@@ -1228,7 +1270,7 @@
             <span>Debo desplazarme desde el extranjero (por destino), entre islas, o entre península, islas y Ceuta/Melilla</span>
         </label>
         <div id="cfResultado" class="calc-resultado"></div>
-        <p class="fuente">ODEF 253/2015 normas 3ª y 3ª bis anexo I · Guía pág. 20-22</p>
+        <p class="fuente">ODEF 253/2015 normas <a href="#" data-ley="o253/ani~3">3ª</a> y <a href="#" data-ley="o253/ani~4">3ª bis</a> anexo I · Guía pág. 20-22</p>
     </div>
 
     <!-- CALC 2: PERMISO NACIMIENTO / ADOPCIÓN -->
@@ -1252,7 +1294,7 @@
         <label class="flex items-start gap-2 mt-3 text-sm"><input type="checkbox" id="cnMono" class="mt-1" onchange="calcNacimiento()"><span>Familia monoparental</span></label>
         <label class="flex items-start gap-2 mt-2 text-sm"><input type="checkbox" id="cnDisc" class="mt-1" onchange="calcNacimiento()"><span>Hijo/a con discapacidad</span></label>
         <div id="cnResultado" class="calc-resultado"></div>
-        <p class="fuente">ODEF 253/2015 normas 6ª, 7ª y 7ª bis anexo I · Guía pág. 26-37</p>
+        <p class="fuente">ODEF 253/2015 normas <a href="#" data-ley="o253/ani~7">6ª</a>, <a href="#" data-ley="o253/ani~8">7ª</a> y <a href="#" data-ley="o253/ani~9">7ª bis</a> anexo I · Guía pág. 26-37</p>
     </div>
 
     <!-- CALC 3: LACTANCIA ACUMULADA -->
@@ -1281,7 +1323,7 @@
             <option value="7.5">7,5 h (especial dedicación, 37,5 h/semana)</option>
         </select>
         <div id="clResultado" class="calc-resultado"></div>
-        <p class="fuente">ODEF 253/2015 norma 8ª anexo I · Guía pág. 38-42</p>
+        <p class="fuente">ODEF 253/2015 norma <a href="#" data-ley="o253/ani~11">8ª</a> anexo I · Guía pág. 38-42</p>
     </div>
 
     <!-- CALC 5: SUELDO CON REDUCCIÓN DE JORNADA (ANEXO II ODEF 253/2015) -->
@@ -1328,7 +1370,7 @@
         <label class="calc-label" for="csDiasRed">Días naturales con reducción en esos 6 meses</label>
         <input type="number" id="csDiasRed" class="calc-input" min="0" max="183" value="0" inputmode="numeric" oninput="calcSueldo()">
         <div id="csPagaResultado" class="calc-resultado hidden"></div>
-        <p class="fuente">ODEF 253/2015 art. 22.5-22.6 y Anexo II</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a22">22.5</a>-<a href="#" data-ley="o253/a22">22.6</a> y <a href="#" data-ley="o253/anii">Anexo II</a></p>
     </div>
 
     <!-- CALC 4: DESCANSOS POR GUARDIAS Y ACTIVIDADES (ANEXO I ET) -->
@@ -1379,7 +1421,7 @@
             </div>
             <p id="cdCopiaMsg" class="text-xs mt-1" role="status"></p>
         </div>
-        <p class="fuente">Art. 11 y 12 y Disp. Final 2ª ODEF 1363/2016 · Anexo I Orientaciones ET · Criterio DIGENPER</p>
+        <p class="fuente">Art. <a href="#" data-ley="o1363/a1-3">11</a> y <a href="#" data-ley="o1363/a1-4">12</a> y Disp. Final <a href="#" data-ley="o1363/df-2">2ª</a> ODEF 1363/2016 · Anexo I Orientaciones ET · Criterio DIGENPER</p>
     </div>
 
     <!-- CALC 6: PLAZO DE RESPUESTA (SILENCIO POSITIVO) -->
@@ -1400,7 +1442,7 @@
         <label class="calc-label" for="cpFestivos">Festivos entre semana dentro del plazo (en tu localidad)</label>
         <input type="number" id="cpFestivos" class="calc-input" min="0" value="0" inputmode="numeric" oninput="calcPlazo()">
         <div id="cpResultado" class="calc-resultado"></div>
-        <p class="fuente">ODEF 253/2015 art. 23.3 y 24.3 · Ley 39/2015 art. 24 y 30</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a23">23.3</a> y <a href="#" data-ley="o253/a24">24.3</a> · Ley 39/2015 art. <a href="#" data-ley="l39p/a24">24</a> y <a href="#" data-ley="l39p/a30">30</a></p>
     </div>
 
     <!-- CALC 7: VACACIONES Y ASUNTOS PARTICULARES PROPORCIONALES -->
@@ -1422,7 +1464,7 @@
         <label class="calc-label" for="cvExtranjero">Meses destinado o comisionado en el extranjero (sin estar desplegado en misión)</label>
         <input type="number" id="cvExtranjero" class="calc-input" min="0" max="12" step="0.5" value="0" inputmode="decimal" oninput="calcProporcional()">
         <div id="cvResultado" class="calc-resultado"></div>
-        <p class="fuente">ODEF 253/2015 art. 5.3 y normas 1ª y 2ª anexo I · Criterio DIGENPER 23/04/2019 · Guía pág. 16-20</p>
+        <p class="fuente">ODEF 253/2015 art. <a href="#" data-ley="o253/a5">5.3</a> y normas <a href="#" data-ley="o253/ani~1">1ª</a> y <a href="#" data-ley="o253/ani~2">2ª</a> anexo I · Criterio DIGENPER 23/04/2019 · Guía pág. 16-20</p>
     </div>
 
     <!-- CALC 8: EXCEDENCIA POR CUIDADO DE FAMILIARES -->
@@ -1450,7 +1492,7 @@
             <option value="6">Categoría especial (+6 meses de reserva)</option>
         </select>
         <div id="ceResultado" class="calc-resultado"></div>
-        <p class="fuente">RD 1111/2015 art. 29 · Guía pág. 63-65</p>
+        <p class="fuente">RD 1111/2015 art. <a href="#" data-ley="rd1111/a29">29</a> · Guía pág. 63-65</p>
     </div>
 </section>
 
@@ -1545,12 +1587,43 @@
     </table>
 </section>
 
+<!-- PANTALLA NORMAS -->
+<section id="pantalla_normas" class="pantalla-detalle hidden p-4 fade-in">
+    <h2 class="sticky-section-header text-tactical-orange text-xl font-bold mb-4 border-b border-orange-500 pb-2">TEXTO DE LAS NORMAS</h2>
+    <p class="text-sm text-gray-300 mt-4 mb-3">Toca una norma para leer su <strong>texto literal</strong>. Funciona sin conexión. También puedes tocar los artículos que verás al final de cada apartado de la guía.</p>
+    <button type="button" data-ley="" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-2 border-orange-500 text-sm font-bold">🔍 Buscar una palabra en todas las normas</button>
+    <h3 class="text-tactical-orange font-bold mt-5 mb-2 uppercase text-sm">Vacaciones, permisos y jornada</h3>
+    <button type="button" data-ley="o253" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>Orden DEF/253/2015, vacaciones, permisos, reducciones y licencias</strong><br><span class="text-xs text-gray-300">La norma principal: quién tiene derecho a qué, cómo se pide, plazos y días de cada permiso</span></button>
+    <button type="button" data-ley="o1363" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>Orden DEF/1363/2016, jornada, horario y descansos</strong><br><span class="text-xs text-gray-300">Horario, flexibilidad, jornada de verano y descansos tras guardias y actividades</span></button>
+    <button type="button" data-ley="lo9" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>Ley Orgánica 9/2011, derechos y deberes de los militares</strong><br><span class="text-xs text-gray-300">De dónde sale el derecho a permisos y qué son las necesidades del servicio</span></button>
+    <button type="button" data-ley="rd1148" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>RD 1148/2011, hijos con cáncer o enfermedad grave</strong><br><span class="text-xs text-gray-300">La lista de enfermedades graves que dan derecho a la reducción de jornada</span></button>
+    <h3 class="text-tactical-orange font-bold mt-5 mb-2 uppercase text-sm">Excedencias y destinos</h3>
+    <button type="button" data-ley="rd1111" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>RD 1111/2015, situaciones administrativas</strong><br><span class="text-xs text-gray-300">Tiempo de servicio y excedencias: requisitos, plazos y efectos</span></button>
+    <button type="button" data-ley="rd456" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>RD 456/2011, reglamento de destinos</strong><br><span class="text-xs text-gray-300">Parejas de militares, embarazo, violencia, terrorismo, comisiones e incorporación</span></button>
+    <button type="button" data-ley="l39" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>Ley 39/2007, de la carrera militar</strong><br><span class="text-xs text-gray-300">Conciliación, destinos, excedencias y lo que hay que devolver al Estado</span></button>
+    <h3 class="text-tactical-orange font-bold mt-5 mb-2 uppercase text-sm">Protección y recursos</h3>
+    <button type="button" data-ley="lo1" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>Ley Orgánica 1/2004, violencia de género</strong><br><span class="text-xs text-gray-300">Con qué documentos se acredita</span></button>
+    <button type="button" data-ley="l39p" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>Ley 39/2015, procedimiento administrativo</strong><br><span class="text-xs text-gray-300">Silencio, cómputo de plazos, tus derechos y recursos de alzada y reposición</span></button>
+    <button type="button" data-ley="l29" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>Ley 29/1998, contencioso-administrativo</strong><br><span class="text-xs text-gray-300">El plazo para ir a los tribunales</span></button>
+    <button type="button" data-ley="o111" class="w-full text-left bg-gray-800 p-3 rounded mb-2 border-l-4 border-tactical-orange text-sm"><strong>Orden DEF/111/2019, Observatorio Militar para la Igualdad</strong><br><span class="text-xs text-gray-300">Quién informa los recursos y a quién preguntar</span></button>
+    <h3 class="text-tactical-orange font-bold mt-5 mb-2 uppercase text-sm">Otras</h3>
+    <p class="text-sm mb-2"><a class="text-tactical-orange underline" href="https://bajas.appsfas.com/#norma" target="_blank" rel="noopener noreferrer">Instrucción 1/2013, bajas temporales</a>: completa en la app Bajas FAS.</p>
+    <div class="bg-gray-800 p-3 rounded mt-4 text-xs text-gray-300">
+        <p class="font-bold text-white mb-1">Lo que no está aquí</p>
+        <ul class="list-disc pl-5 space-y-1">
+            <li>De las leyes largas solo están los artículos que afectan a la conciliación. Cada una avisa y enlaza a la norma completa en el BOE.</li>
+            <li>La Orden Ministerial 76/2011, la 66/2016, los criterios de DIGENPER y las orientaciones del Ejército de Tierra no se publican en el BOE. La guía los explica, pero no lleva su texto.</li>
+        </ul>
+    </div>
+</section>
+
 <!-- PANTALLA MARCO LEGAL -->
 <section id="pantalla_legal" class="pantalla-detalle hidden p-4 fade-in">
     <h2 class="sticky-section-header text-white text-xl font-bold mb-4 border-b border-white pb-2 uppercase">MARCO NORMATIVO Y AVISO LEGAL</h2>
     <div class="bg-gray-800 p-4 rounded-lg shadow-lg mb-6 text-sm text-gray-200 border-l-4 border-white mt-4">
         <h3 class="text-tactical-orange font-bold mb-2 uppercase">Base Legislativa</h3>
         <p class="mb-2">Desarrollo íntegro basado en la <strong class="text-white">"Guía de Aplicación de Medidas de Conciliación 2026"</strong> (edición de noviembre de 2026) de la División de Igualdad y Apoyo Social al Personal (Ministerio de Defensa).</p>
+        <button type="button" onclick="abrirPantalla('pantalla_normas')" class="w-full text-left bg-gray-700 p-3 rounded my-3 font-bold">📚 Leer el texto de las normas ❯</button>
         <p class="mb-2 font-bold text-white mt-4">Normativa consolidada de referencia:</p>
         <ul class="list-disc pl-5 space-y-1 mb-4 text-xs text-gray-400">
             <li>Ley Orgánica 9/2011 (Derechos y Deberes).</li>
@@ -3155,9 +3228,10 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-22-v79',items:[
-    '<strong>Baja por email:</strong> hay unidades que lo admiten. Pregunta en la tuya.',
-    '<strong>Si te dan la baja:</strong> revisado punto por punto con la norma. Añadido qué lleva el parte, quién decide, el seguimiento, el alta y la baja por embarazo o lactancia.'
+  var NOV={id:'2026-12-22-v80',items:[
+    '<strong>Texto de las normas:</strong> ya puedes leer las leyes y órdenes en la app, artículo por artículo. Toca el artículo al final de cada apartado.',
+    '<strong>Excedencia por sector público:</strong> añadidos los años mínimos, los efectos y cómo volver.',
+    '<strong>Cambio de destino:</strong> añadidos los días para incorporarte, y el destino para víctimas del terrorismo.'
   ]};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)

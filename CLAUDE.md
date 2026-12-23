@@ -75,3 +75,9 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 ## Sueldo de baja (conciliacion-v74, 22/12/2026)
 - La Instrucción 1/2013 (bajas) está modificada por la **Instrucción 77/2018** (BOD 241, 12/12/2018): 100 % del sueldo en todas las bajas, recaída en menos de 6 meses y residencia fuera del domicilio solo en España, con permiso del jefe e informe de la Sanidad Militar. No vuelvas al texto de 2013.
 - También la modificó la **Instrucción 35/2016** (BOD 108, 03/06/2016), añadida en v75: disposición adicional 3ª (en activo pendiente de destino: decide el Delegado o Subdelegado de Defensa o el jefe de la unidad de dependencia; la baja cuenta desde la fecha del informe médico) y casilla de recaída en el informe.
+
+## Texto de las normas (conciliacion-v80, 23/12/2026)
+- `leyes.json`: texto literal de 11 normas del BOE, cotejado con su API oficial. Formato: `{id, g (grupo), t (título), s (de qué va), f (id del BOE), v (última actualización), todo (¿entera?), a: [[ancla, título, html, capítulo]]}`. Las normas del Anexo I de la Orden DEF/253/2015 son `ani~1` a `ani~12`.
+- `normas.js`: visor en ventana (`<dialog id="ajn">`). Cualquier elemento con `data-ley="o253/a5"` abre ese artículo; `verNorma(ref, busqueda)` hace lo mismo desde código. Pantalla `pantalla_normas` con la lista.
+- Los artículos de las líneas `.fuente` llevan enlace `data-ley`. Si añades un apartado, enlaza también sus artículos.
+- Si el BOE modifica una norma, hay que actualizar `leyes.json` además de la explicación. Regla del propietario: no resumir quitando cosas; texto literal completo aparte y avisar de lo que no se incluya (la OM 76/2011, la 66/2016, los criterios de DIGENPER y las orientaciones del ET no están en el BOE).
