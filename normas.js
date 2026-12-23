@@ -54,7 +54,7 @@
       busca(c, L); return;
     }
     var cap = '', dia = n.v.indexOf('Texto') === 0, url = n.pdf || (dia ? DIA : BOE) + n.f;
-    c = pon(n.t.split(',')[0], '<p style="margin:0"><b>' + n.t + '</b></p><p class="nn">Texto literal. ' + n.v + '. ' + (n.todo ? 'Está la norma completa.' : 'Aquí están solo los artículos que tienen que ver con esta app.') + ' No es una versión oficial: vale la del <a href="' + url + '" target="_blank" rel="noopener noreferrer">' + (n.pdf ? 'Boletín Oficial de Defensa (PDF)' : 'BOE') + '</a>.</p>' + (n.n ? '<p class="nn">' + n.n + '</p>' : '')
+    c = pon(n.t.split(',')[0], '<p style="margin:0"><b>' + n.t + '</b></p><p class="nn">' + (n.src || 'Texto literal. ' + n.v + '. ' + (n.todo ? 'Está la norma completa.' : 'Aquí están solo los artículos que tienen que ver con esta app.') + ' No es una versión oficial: vale la del <a href="' + url + '" target="_blank" rel="noopener noreferrer">' + (n.pdf ? 'Boletín Oficial de Defensa (PDF)' : 'BOE') + '</a>.') + '</p>' + (n.n ? '<p class="nn">' + n.n + '</p>' : '')
       + (n.a.length > 5 ? caj('Busca en esta norma') : '<div class="no">')
       + n.a.map(function (a) { var t = a[3] && a[3] !== cap ? '<h3>' + a[3] + '</h3>' : ''; cap = a[3]; return t + '<details id="ajn-' + a[0] + '"' + (a[0] === q[1] || n.a.length === 1 ? ' open' : '') + '><summary>' + a[1] + '</summary><div class="na">' + a[2] + '</div></details>'; }).join('') + '</div>');
     if (n.a.length > 5) busca(c, [n]);
