@@ -84,3 +84,7 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - v81: añadida la OM 76/2011 completa (`om76`, del BOD; el campo `pdf` cambia el enlace del visor). Es copia de la de la app Vacantes: si cambia, actualiza las dos. El art. 19 está copiado de la guía oficial porque falta el BOD de la OM 12/2013.
 - v82: `om66` (OM 66/2016 completa, **derogada**: 66/2016 → 35/2019 → 6/2022 → 51/2023) porque la cita el art. 13 de la Orden DEF/253/2015, y `om51` (solo áreas geográficas de la OM 51/2023, la vigente; copia de la app Compensación, actualiza las dos). El PDF de la 66/2016 está en la web del INVIED con la letra codificada: cotejada carácter a carácter.
 - v83: `crit` = los nueve criterios de DIGENPER que cita la guía de noviembre de 2026 (copiados de la guía; los de 23/04/2019 y 08/07/2026 la guía los parafrasea). El campo `src` sustituye la frase de procedencia del visor. Con cada guía nueva, revisa si hay criterios nuevos.
+
+## Aviso RDL 42/2026 convalidado (conciliacion-v84, 23/12/2026)
+- Texto único: constante `AVISO_RDL` en `index.html`; rellena todos los `.txt-aviso-rdl` (inicio y fichas/calculadoras de fallecimiento y nacimiento). Con `''` desaparece de todas partes.
+- El desplegable «Ver qué cambia» y las notas `notaRdl()` van aparte: revisarlos también cuando salga la orden de Defensa.
