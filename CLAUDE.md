@@ -5,18 +5,33 @@ PWA estática (sin servidor ni dependencias): `index.html` contiene toda la app,
 Se publica en GitHub Pages (https://conciliacion.appsfas.com/) cada vez
 que se fusiona algo en `main`. Más detalles en `LEEME.txt`.
 
-## Instrucciones del propietario
+## Reglas comunes (iguales en todos los repositorios; 25/12/2026)
 
-- Responde siempre en castellano y con explicaciones sencillas, sin tecnicismos.
-- Cuando termines un cambio y lo hayas probado, crea la pull request hacia `main`
-  y **fusiónala tú** sin esperar a que te lo pida. Después confirma que se ha
-  fusionado.
-- Si las pruebas fallan o el cambio es dudoso, no fusiones: explica el problema
-  y pregunta.
-- Siempre que cambie el contenido de la app, sube la versión en `sw.js`
-  (`conciliacion-vN` → `vN+1`). La versión se muestra al pie del menú
-  principal.
-- No borres ni cambies el archivo `CNAME`.
+### Cómo trabajar
+- Responde en español, directo y sin tecnicismos. Sin preámbulos, sin contar los pasos y sin resumen final: solo el resultado y las dudas.
+- Lee antes de escribir y no releas lo que no ha cambiado.
+- Edita solo lo que cambia; no reescribas archivos enteros ni repitas código sin cambios.
+- No decidas por tu cuenta: pregunta antes y da todas las opciones de una vez, con pros y contras.
+- Si ves un error, un riesgo o una idea excesiva, dilo claramente.
+- Prueba antes de dar algo por terminado. Si no puedes probarlo, dilo.
+
+### Publicar
+- `main` es lo publicado: GitHub Pages lo sube solo. No borres ni cambies `CNAME`.
+- No subas ni fusiones nada en `main` sin confirmación expresa del propietario. Antes di repositorio y rama.
+- En cada cambio de la app sube la versión y la caché (abajo se dice dónde); si no, no sale el aviso «Actualizar».
+- Nunca guardes contraseñas ni tokens en el repositorio.
+- El repositorio es público: en `CLAUDE.md`, `NOTAS.md` y los commits, ni datos personales ni nada de documentos internos.
+
+### Botón atrás
+- Desde cualquier menú, ventana o subpantalla vuelve a la pantalla anterior; nunca cierra la app.
+- Solo se sale desde la pantalla de inicio y con un aviso. En web: `history.pushState` + `popstate`.
+
+### Contenido
+- No inventes nada. No resumas quitando cosas: explicación punto por punto, texto literal aparte y avisar de lo que no se incluya.
+- Si cambia una norma, actualiza el texto literal y la explicación.
+
+## Versión
+- Sube `conciliacion-vN` en `sw.js` (se muestra al pie del menú principal). En `NOV.items`, solo lo nuevo de esa versión.
 
 ## Pruebas
 
@@ -25,66 +40,17 @@ Sirve la carpeta con `python3 -m http.server` y abre `index.html` con Playwright
 la Content-Security-Policy, y que las calculadoras y el contador de descansos
 siguen funcionando.
 
-## Buzón «Pregúntanos» (04/12/2026, conciliacion-v28)
-Bloque al final de index.html (clases `bzaj-`): botón flotante «💬 Pregúntanos» abajo a la derecha y ventana con el formulario.
-Envía por fetch no-cors al formulario de Google común a las apps (cuenta de Gmail aparte del propietario):
-`https://docs.google.com/forms/d/e/1FAIpQLSc4XzfWEud9PoLEq25ov28etiHOUCStXFGeSAMMOui0YPuqNQ/formResponse`
-con `entry.372053091` = «Guía Conciliación», `entry.2126165734` = pregunta, `entry.192458388` = correo opcional.
-Cola de reenvío (conciliacion-v42): si no hay conexión o falla el envío, la pregunta se guarda en `localStorage` (`bzajCola`, máximo 20) y se envía sola al volver la conexión.
-La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`: no la quites o el buzón deja de enviar.
-`window.abrirBuzon(texto)` abre la ventana con la pregunta ya escrita.
+## No romper
+- La Content-Security-Policy necesita `connect-src` con `'self'`, `https://docs.google.com` (buzón) y `https://kasas1978.goatcounter.com` (contadores).
+- `pantalla_calc`: no cambies el orden de las tres primeras calculadoras (`pasarALactancia()` usa el índice 2). Las nuevas van al final.
+- Bajas: rige la Instrucción 1/2013 con los cambios de la 35/2016 y la 77/2018. No vuelvas al texto de 2013.
+- Descansos por guardia «on call» activada: 7.c y 8.b, no 8.c (la tabla del Anexo I tiene una errata).
+- Son «asuntos particulares»; «asuntos propios» es solo la licencia sin sueldo.
+- Buscador: para afinar, añade sinónimos o `data-keywords`; no toques los puntos.
+- Aviso del RDL 42/2026: `AVISO_RDL`, el desplegable y `notaRdl()` van aparte. Revisa los tres cuando salga la orden de Defensa.
+- `leyes.json`: `om76` está también en la app Vacantes y `om51` en Compensación. Si cambian, actualiza las dos.
+- `.well-known/assetlinks.json` tiene la huella vacía a propósito (la app no está en Google Play). No inventes huellas ni copies las de Residencias.
+- Si cambia qué datos recoge la app, actualiza `privacidad.html`.
 
-## Herramientas añadidas en v30 (05/12/2026)
-- Pantallas nuevas: `pantalla_quien` («¿Qué me corresponde?», reglas en `calcQuien()` y `QM_SIT`), `pantalla_modelos` (borradores, `MS_TIPOS`) y `pantalla_glosario`.
-- Calculadoras nuevas en `pantalla_calc` (van al final; `pasarALactancia()` usa el índice 2, no cambies el orden de las tres primeras): plazo de respuesta (`calcPlazo`), vacaciones y AP proporcionales (`calcProporcional`), excedencia por cuidado (`calcExcedencia`).
-- Calendario: `eventosCal[clave]` + `descargarICS(clave, nombre)`. Copia del contador: `exportarDescansos()` / `importarDescansos()`.
-- Botón «Compartir» de la cabecera: `compartirPantalla()`. Días por antigüedad: `diasVacaciones()` y `diasAP()`.
-- Cabecera con el degradado común (#7e22ce → #f97316) y theme_color #7e22ce. Fuente de contenido: Guía de Conciliación de noviembre de 2026 (en el Drive del propietario).
-
-## Cambios v31 (05/12/2026)
-- Calculadora de fallecimiento/enfermedad: `cfGrado` tiene varias opciones con el mismo valor (`1`, `2`, `conviviente`, `no` = 3er grado o más).
-- `irACalc(idBoton)` abre una calculadora concreta; `recordatorioEnero()` descarga el .ics del 31 de enero (botón `btnRecordatorio` de la calculadora de antigüedad).
-- `MS_TIPOS`: el 6º elemento, si existe, sustituye al destinatario (excedencia → Subsecretario de Defensa).
-- Numeración de las pantallas 8 y 10 igualada a la de la guía. Los 6 días se llaman siempre «asuntos particulares»; «asuntos propios» es solo la licencia sin sueldo.
-- v34: apartado «Si te dan la baja» en la pantalla 3 y modelo de parte de baja, según la Instrucción 1/2013 de la **Subsecretaría** de Defensa (no SEDEF). Las orientaciones del ET de descansos no están en BOE ni BOD; la tabla de su Anexo I (orientaciones de marzo de 2017, cotejadas enteras en v36) remite por error al 8.c para las guardias «on call» activadas: lo correcto (texto del cuerpo) es 7.c y, si hay activación, 8.b.
-
-## Contador GoatCounter (v47)
-`kasas1978.goatcounter.com`: visitas `/conciliacion` y evento `instalacion-conciliacion` (una vez, `localStorage` `gcInstalada`). No cuenta los dispositivos con `noContar`.
-
-## Contadores visibles (conciliacion-v48)
-Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalaciones» leyendo `kasas1978.goatcounter.com/counter/<ruta>.json` (visitas = la ruta de la app; instalaciones = el evento `instalacion-<app>`). Necesita activar en GoatCounter > Settings «Allow adding visitor counts on your website». Los últimos números se guardan en `localStorage` (`gcVisitas`, `gcInst`) y no se muestra nada si falla. Leer el contador no suma visitas, así que la exclusión `noContar` no cambia. La Content-Security-Policy necesita `connect-src` con `https://kasas1978.goatcounter.com`: no la quites.
-
-## Preparación para Google Play (conciliacion-v57, 16/12/2026)
-- `privacidad.html`: política de privacidad (la pide Play), enlazada desde «Marco Legal y Aviso». Si cambias qué datos recoge la app, actualízala.
-- `.well-known/assetlinks.json`: lleva el paquete `com.guiaconciliacion.app` y **`sha256_cert_fingerprints` vacío a propósito**: a 20/12/2026 Conciliación no está en Google Play (solo Residencias). Mientras no se publique en Play, no molesta a nadie. No inventar huellas ni copiar las de Residencias (cada app tiene su clave).
-- Cuando se suba a Play (hecho así en Residencias, 20/12/2026): Play Console › la app › *Firma de apps* (Integridad de la app) › «Clave de firma de la app». Copiar la **SHA-256 de la «Clave clásica»** (imprescindible: es la que comprueban hoy los móviles) y, si se quiere, la SHA-256 de la «Clave de criptografía poscuántica» (beta, no estorba). Las SHA-1 no hacen falta. Si la huella de la clave de subida (PWABuilder) es distinta, añadirla también. Validar el JSON, publicar y comprobar que `https://conciliacion.appsfas.com/.well-known/assetlinks.json` las sirve. Si un tester ve la barra del navegador, que desinstale y reinstale (Android guarda la comprobación en caché).
-- `play/`: icono 512, gráfico de función 1024×500 y 3 capturas 780×1560 (Play exige proporción máxima 2:1; las de `screenshots/` miden 780×1688).
-
-## Aviso del RDL 42/2026 (conciliacion-v67, 20/12/2026)
-- En el menú, `<details id="avisoRdl">`: cerrado solo se ve el titular y «Ver qué cambia».
-- Calculadoras: `notaRdl(texto)` añade la nota del personal civil en fallecimiento (`cfGrado` índices 0-1 = 10 días; el resto, 3 o 5) y en nacimiento/adopción con fecha desde el 26/11/2026. Cuando Defensa adapte la Orden DEF/253/2015, cambia los cálculos y quita estas notas.
-- Ventana de novedades: `NOV.items` lleva solo lo nuevo de cada versión (antes acumulaba 14 puntos).
-
-## Buscador del menú (conciliacion-v68, 20/12/2026)
-- `terminosBusqueda()` devuelve grupos: cada palabra útil (sin `PALABRAS_VACIAS`) se busca por su raíz (`raiz()`) o por sus alternativas de `SINONIMOS` (muerte → fallec/duelo, caso → matrimonio/boda, familiares, hospital, sueldo, mudanza, examen…). `cumple(texto, grupos)`: todas las palabras, cualquier alternativa.
-- Los resultados se ordenan por puntos (palabras clave del botón 3, título de apartado 2, texto 1; frase exacta +5; con faltas, la puntuación de MiniSearch) moviendo los botones de `#listaMenu`; sin búsqueda vuelve el orden original.
-- Si ningún apartado coincide pero sí el aviso del RDL (eutanasia, paliativos…), se despliega `#avisoRdl`. Si no hay nada, `#msgSinResultados` ofrece «Pregúntanos» con el texto buscado.
-- Batería de 42 frases en la prueba: el apartado esperado sale entre los 3 primeros en 42 (antes 16). Para afinar, mejor añadir sinónimos o palabras clave (`data-keywords`) que tocar los puntos.
-- Mientras hay búsqueda (v71-v72), `#calculadoraGlobal`, el botón de Telegram (`.tgx`) y `#avisoRdl` llevan la clase `oculto-busqueda` (el aviso se ve si coincide). En pruebas con Playwright, toca el buscador antes de escribir: sin un toque el navegador no activa el control del botón atrás y la ✕ abre «¿Salir de la aplicación?» (solo pasa en la prueba).
-
-## Sueldo de baja (conciliacion-v74, 22/12/2026)
-- La Instrucción 1/2013 (bajas) está modificada por la **Instrucción 77/2018** (BOD 241, 12/12/2018): 100 % del sueldo en todas las bajas, recaída en menos de 6 meses y residencia fuera del domicilio solo en España, con permiso del jefe e informe de la Sanidad Militar. No vuelvas al texto de 2013.
-- También la modificó la **Instrucción 35/2016** (BOD 108, 03/06/2016), añadida en v75: disposición adicional 3ª (en activo pendiente de destino: decide el Delegado o Subdelegado de Defensa o el jefe de la unidad de dependencia; la baja cuenta desde la fecha del informe médico) y casilla de recaída en el informe.
-
-## Texto de las normas (conciliacion-v80, 23/12/2026)
-- `leyes.json`: texto literal de 11 normas del BOE, cotejado con su API oficial. Formato: `{id, g (grupo), t (título), s (de qué va), f (id del BOE), v (última actualización), todo (¿entera?), a: [[ancla, título, html, capítulo]]}`. Las normas del Anexo I de la Orden DEF/253/2015 son `ani~1` a `ani~12`.
-- `normas.js`: visor en ventana (`<dialog id="ajn">`). Cualquier elemento con `data-ley="o253/a5"` abre ese artículo; `verNorma(ref, busqueda)` hace lo mismo desde código. Pantalla `pantalla_normas` con la lista.
-- Los artículos de las líneas `.fuente` llevan enlace `data-ley`. Si añades un apartado, enlaza también sus artículos.
-- Si el BOE modifica una norma, hay que actualizar `leyes.json` además de la explicación. Regla del propietario: no resumir quitando cosas; texto literal completo aparte y avisar de lo que no se incluya (las orientaciones del ET no están en el BOE).
-- v81: añadida la OM 76/2011 completa (`om76`, del BOD; el campo `pdf` cambia el enlace del visor). Es copia de la de la app Vacantes: si cambia, actualiza las dos. El art. 19 está copiado de la guía oficial porque falta el BOD de la OM 12/2013.
-- v82: `om66` (OM 66/2016 completa, **derogada**: 66/2016 → 35/2019 → 6/2022 → 51/2023) porque la cita el art. 13 de la Orden DEF/253/2015, y `om51` (solo áreas geográficas de la OM 51/2023, la vigente; copia de la app Compensación, actualiza las dos). El PDF de la 66/2016 está en la web del INVIED con la letra codificada: cotejada carácter a carácter.
-- v83: `crit` = los nueve criterios de DIGENPER que cita la guía de noviembre de 2026 (copiados de la guía; los de 23/04/2019 y 08/07/2026 la guía los parafrasea). El campo `src` sustituye la frase de procedencia del visor. Con cada guía nueva, revisa si hay criterios nuevos.
-
-## Aviso RDL 42/2026 convalidado (conciliacion-v84, 23/12/2026)
-- Texto único: constante `AVISO_RDL` en `index.html`; rellena todos los `.txt-aviso-rdl` (inicio y fichas/calculadoras de fallecimiento y nacimiento). Con `''` desaparece de todas partes.
-- El desplegable «Ver qué cambia» y las notas `notaRdl()` van aparte: revisarlos también cuando salga la orden de Defensa.
+## Detalle
+`NOTAS.md`: buzón, calculadoras, calendario, contadores, Google Play, RDL 42/2026, buscador, bajas y texto de las normas. Lee solo el apartado que vayas a tocar y apunta ahí los cambios de cada versión, no aquí.
