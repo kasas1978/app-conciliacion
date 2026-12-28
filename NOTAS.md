@@ -81,3 +81,8 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - Cotejados también calculadoras, «¿Qué me corresponde?», modelos, tabla del Anexo I, glosario y áreas geográficas (`om51` y `om76` son idénticas a las publicadas en Compensación y Vacantes).
 - Orientaciones del ET (marzo de 2017): ya cotejadas enteras en la v36; ese texto no ha cambiado desde entonces. Directiva JEMAD 09/26, Resolución 430/03314/25 y OM 12/2013: la app solo recoge lo que dice la guía de noviembre de 2026, ya cotejada. No están pendientes: no volver a pedirlas al propietario; los originales solo servirían para ampliar.
 - v86: bajas cotejadas con el texto de la Instrucción 1/2013 de la app Bajas FAS (`app-bajasmedicas`), sin contradicciones. El detalle vive allí: aquí solo lo básico y el enlace, no lo repitas. En el modelo de parte de baja se añadió el apartado quinto (contingencia profesional) y el aviso del código de diagnóstico del anexo II.
+
+## Lista de control (28/12/2026)
+- `control.py` (igual en Conciliación y Compensación) compara cada apartado con la huella guardada en `control.json` y las fechas por artículo de la API del BOE. `CONTROL.md` se genera solo. No forma parte de la app: no va en `sw.js` ni necesita subir versión.
+- Pantalla, función o norma nueva: el programa avisa de que no está en la lista. Añádela a `apartados` en `control.json` (o a `no_es_contenido` si es solo funcionamiento).
+- No ve los cambios del BOD, de la guía ni de la web del INVIED: salen en «A mano».

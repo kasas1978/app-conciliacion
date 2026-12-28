@@ -40,6 +40,12 @@ Sirve la carpeta con `python3 -m http.server` y abre `index.html` con Playwright
 la Content-Security-Policy, y que las calculadoras y el contador de descansos
 siguen funcionando.
 
+## Lista de control (no repetir cotejos)
+- Antes de decir que algo está bien, mal o pendiente, ejecuta `python3 control.py` y responde con eso. `CONTROL.md` dice qué se revisó, contra qué y cuándo.
+- Revisa solo lo que el programa marque (texto cambiado, norma cambiada, sin revisar) o lo que alguien avise. No vuelvas a cotejar el resto ni pidas al propietario documentos ya usados.
+- Después de cotejar un apartado cambiado: `python3 control.py --revisado CLAVE "qué se comprobó"`. Nunca lo apuntes sin haberlo comprobado. Si cambia el BOE, primero `leyes.json` y la explicación, y luego `--boe-revisado NORMA`.
+- Ejecútalo antes de cada publicación. «Al día» significa sin cambios desde su revisión, no que sea imposible un error.
+
 ## No romper
 - La Content-Security-Policy necesita `connect-src` con `'self'`, `https://docs.google.com` (buzón) y `https://kasas1978.goatcounter.com` (contadores).
 - `pantalla_calc`: no cambies el orden de las tres primeras calculadoras (`pasarALactancia()` usa el índice 2). Las nuevas van al final.
