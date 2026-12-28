@@ -199,14 +199,24 @@
 <!-- MENÚ PRINCIPAL -->
 <main id="menuPrincipal" class="p-4 fade-in">
     <details id="avisoRdl" class="aviso-jefe aviso-rdl" style="margin-top:0;margin-bottom:1rem;font-size:0.85rem"><summary><strong class="text-tactical-orange">📢 NOVEDAD:</strong> <span class="txt-aviso-rdl"></span> <span class="ver-mas">Ver qué cambia</span></summary>
-        <p class="mt-2">Nota informativa, revisada el 23/12/2026. El decreto-ley se publicó en el BOE el 25/11/2026, está en vigor desde el 26/11/2026 y fue <strong>convalidado el 22/12/2026</strong>. Amplía varios permisos de los trabajadores y de los funcionarios civiles.</p>
-        <p class="mt-2">Vuestros permisos están en la Orden DEF/253/2015, y el decreto-ley no la cambia. La propia orden dice que el Subsecretario de Defensa adaptará sus anexos cuando cambien los permisos de la Administración General del Estado. A 23/12/2026 esa adaptación no se ha publicado en el BOE. <strong>Los días que ves en esta guía siguen siendo los de la Orden DEF/253/2015.</strong></p>
+        <p class="mt-2">Nota informativa, revisada con el texto del BOE el 28/12/2026. El decreto-ley se publicó en el BOE el 25/11/2026, está en vigor desde el 26/11/2026 y fue <strong>convalidado el 22/12/2026</strong> (BOE del 24/12/2026). Amplía varios permisos de los trabajadores y de los funcionarios civiles.</p>
+        <p class="mt-2">Vuestros permisos están en la Orden DEF/253/2015, y el decreto-ley no la cambia. La propia orden dice que el Subsecretario de Defensa adaptará sus anexos cuando cambien los permisos de la Administración General del Estado. A 28/12/2026 esa adaptación no se ha publicado en el BOE. <strong>Los días que ves en esta guía siguen siendo los de la Orden DEF/253/2015.</strong></p>
         <p class="mt-2">Lo que cambia para los funcionarios civiles, y es previsible que Defensa adapte:</p>
         <ul class="list-disc pl-5 mt-2 space-y-1">
             <li><strong>Duelo por fallecimiento:</strong> 10 días hábiles por cónyuge, pareja de hecho, padres o hijos. 3 días hábiles, o 5 si es en otra localidad, por suegros, yernos, nueras, hermanos, abuelos, nietos y cuñados. Se puede empezar en las 4 semanas siguientes al fallecimiento y, si el servicio lo permite, tomar en días sueltos.</li>
             <li><strong>Eutanasia:</strong> el día de la prestación de ayuda para morir, si la persona te ha designado para acompañarla.</li>
             <li><strong>Cuidados paliativos:</strong> nuevo motivo de reducción de jornada, con la reducción de sueldo que corresponda, para cuidar a tu cónyuge, pareja de hecho o un familiar hasta 2.º grado.</li>
-            <li><strong>Nacimiento y cuidado del menor:</strong> de 19 a 20 semanas por progenitor (de 32 a 34 en familias monoparentales), para nacimientos desde el 26/11/2026. La semana nueva se puede pedir desde el 01/03/2027.</li>
+            <li><strong>Reducción por cuidado directo de un familiar:</strong> ahora nombra al cónyuge y a la pareja de hecho, e incluye a los familiares consanguíneos de la pareja de hecho.</li>
+            <li><strong>Nacimiento, adopción, guarda con fines de adopción y acogimiento:</strong> de 19 a 20 semanas para cada progenitor, adoptante, guardador o acogedor (de 32 a 34 en familias monoparentales), para nacimientos o resoluciones desde el 26/11/2026. La semana nueva (2 en monoparentales) se suma a las que se pueden coger hasta que el menor cumpla 8 años y se puede pedir desde el 01/03/2027.</li>
+            <li><strong>Hijo con discapacidad, o parto, adopción, guarda o acogimiento múltiple:</strong> 2 semanas más por el hijo con discapacidad y por cada hijo a partir del segundo, una para cada progenitor. Si solo hay un progenitor, le corresponden las dos.</li>
+            <li><strong>Reducción por hijo con cáncer u otra enfermedad grave:</strong>
+                <ul class="list-disc pl-5 mt-1 space-y-1">
+                    <li>Incluye expresamente a las familias monoparentales.</li>
+                    <li>Ya no exige un ingreso hospitalario de larga duración: basta con que la enfermedad grave requiera cuidado directo, continuo y permanente, acreditado con el informe médico.</li>
+                    <li>Si en la familia hay más de una persona enferma a cargo, pueden tener el permiso los dos progenitores, siempre que cada uno cumpla los requisitos y cuide a una persona distinta.</li>
+                    <li>En caso de nulidad, separación, divorcio, fin de la pareja de hecho o violencia de género, es para quien conviva con la persona enferma. Si los dos tienen derecho, para quien acuerden; y si no hay acuerdo ni lo dice el juez, para quien tenga la custodia (si es compartida, para quien la tenga en cada periodo).</li>
+                    <li>Para prolongarla más allá de los límites de edad pide gran discapacidad o grado III de dependencia (antes decía «gran dependencia»).</li>
+                </ul></li>
         </ul>
         <p class="mt-2"><a class="text-tactical-orange underline" href="https://www.boe.es/eli/es/rdl/2026/11/24/42" target="_blank" rel="noopener noreferrer">Texto oficial del Real Decreto-ley 42/2026 en el BOE</a></p></details>
     <div class="space-y-3" id="listaMenu">
@@ -2244,6 +2254,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 
         const notas = [];
         if (finSeguido > limiteVoluntarias) notas.push('Ojo: el bloque seguido acaba después del límite de los 12 meses (' + fmt(limiteVoluntarias) + '). Revisa el reparto con tu unidad.');
+        if (disc) notas.push('<span class="text-tactical-orange">Hijo con discapacidad: aquí se suman 2 semanas para ti, porque la guía de Defensa dice que el permiso «se amplía en dos semanas». La Orden DEF/253/2015 también se puede leer como 1 semana para cada progenitor. Confírmalo en tu unidad antes de contar con las 2.</span>');
         if (hospIntroducido > 91) notas.push('La ampliación por hospitalización tiene un máximo de 13 semanas (91 días).');
         notas.push('Las semanas no obligatorias van por semanas completas y, si se disfrutan de forma interrumpida, requieren 15 días de preaviso por periodo.');
         if (adopcion) notas.push('Adopción internacional con desplazamiento: hasta 2 meses más (solo retribuciones básicas) y puede empezar hasta 4 semanas antes de la resolución.');
@@ -3307,8 +3318,9 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-28-v86',items:[
-    '<strong>Modelo de parte de baja:</strong> cita también el apartado quinto, para las bajas por el servicio, y aclara cuándo te piden el código de diagnóstico.'
+  var NOV={id:'2026-12-28-v87',items:[
+    '<strong>Aviso del Real Decreto-ley 42/2026 (personal civil):</strong> revisado con el BOE. Añade adopción y acogimiento, hijo con discapacidad o parto múltiple, cuidado de familiares e hijo con cáncer o enfermedad grave.',
+    '<strong>Calculadora de nacimiento:</strong> si marcas «Hijo/a con discapacidad», avisa de que confirmes en tu unidad si son 2 semanas o 1 para cada progenitor.'
   ]};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
