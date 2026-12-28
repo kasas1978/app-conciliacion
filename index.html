@@ -3018,6 +3018,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
     const QM_SIT = [
         ['mono', 'Soy familia monoparental'],
         ['parejamil', 'Mi pareja también es militar'],
+        ['conyuge', 'Mi cónyuge vive en otra localidad porque tiene allí un puesto fijo como funcionario o laboral (Administración, Unión Europea u organización internacional)'],
         ['mision', 'El otro progenitor, también militar, está en una operación, despliegue o misión'],
         ['forzoso', 'El otro progenitor, también militar, ha sido destinado o comisionado de forma forzosa a otra zona'],
         ['custodia', 'Tengo la custodia compartida'],
@@ -3088,6 +3089,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
                 m('Si os nombran comisiones a la vez, uno puede quedarse; y procurarán que no os coincidan guardias', 'pantalla11');
             }
         }
+        if (si('conyuge')) m('Excedencia por agrupación familiar, si tu cónyuge reside en otra localidad por su puesto de trabajo definitivo (sin sueldo ni reserva de destino)', 'pantalla8');
         if (si('mision')) m(hijo12 ? 'Reducción de jornada mientras el otro progenitor está en misión; te libra directamente de guardias'
             : 'La reducción por misión del otro progenitor exige tener un hijo menor de 12 años', 'pantalla5');
         if (si('forzoso')) {
