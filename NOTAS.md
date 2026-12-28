@@ -66,6 +66,7 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - Texto único: constante `AVISO_RDL` en `index.html`; rellena todos los `.txt-aviso-rdl` (inicio y fichas/calculadoras de fallecimiento y nacimiento). Con `''` desaparece de todas partes.
 - El desplegable «Ver qué cambia» y las notas `notaRdl()` van aparte: revisarlos también cuando salga la orden de Defensa.
 - v87 (28/12/2026): desplegable cotejado con el BOE (BOE-A-2026-24700, art. 2.º, comparado con la redacción anterior de los art. 48 y 49 del EBEP; convalidación BOE-A-2026-27039). No se detalla lo del Estatuto de los Trabajadores.
+- v88: monoparental con parto o adopción múltiple: la calculadora suma 1 semana por hijo a partir del segundo (guía, pág. 30) y avisa de que la norma 6ª no aclara si le corresponden las 2; el EBEP ya dice que sí para los civiles.
 - Hijo con discapacidad: la calculadora suma 2 semanas por progenitor (guía, pág. 30) y avisa de que la norma 6ª se puede leer como 1 para cada uno, que es lo que dice ahora el EBEP.
 
 ## Licencia por estudios (conciliacion-v85, 28/12/2026)

@@ -2255,6 +2255,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         const notas = [];
         if (finSeguido > limiteVoluntarias) notas.push('Ojo: el bloque seguido acaba después del límite de los 12 meses (' + fmt(limiteVoluntarias) + '). Revisa el reparto con tu unidad.');
         if (disc) notas.push('<span class="text-tactical-orange">Hijo con discapacidad: aquí se suman 2 semanas para ti, porque la guía de Defensa dice que el permiso «se amplía en dos semanas». La Orden DEF/253/2015 también se puede leer como 1 semana para cada progenitor. Confírmalo en tu unidad antes de contar con las 2.</span>');
+        if (mono && hijos > 1) notas.push('<span class="text-tactical-orange">Familia monoparental con ' + hijos + ' hijos a la vez: aquí se suma 1 semana por cada hijo a partir del segundo, como dice la guía de Defensa. La Orden DEF/253/2015 habla de 2 semanas por hijo, una para cada progenitor, y no aclara si al progenitor único le corresponden las 2. Pregúntalo en tu unidad.</span>');
         if (hospIntroducido > 91) notas.push('La ampliación por hospitalización tiene un máximo de 13 semanas (91 días).');
         notas.push('Las semanas no obligatorias van por semanas completas y, si se disfrutan de forma interrumpida, requieren 15 días de preaviso por periodo.');
         if (adopcion) notas.push('Adopción internacional con desplazamiento: hasta 2 meses más (solo retribuciones básicas) y puede empezar hasta 4 semanas antes de la resolución.');
@@ -3318,9 +3319,8 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
 <script>
 /* novedades: en cada versión nueva cambia NOV.id y NOV.items; se muestra una sola vez a cada usuario */
 (function(){
-  var NOV={id:'2026-12-28-v87',items:[
-    '<strong>Aviso del Real Decreto-ley 42/2026 (personal civil):</strong> revisado con el BOE. Añade adopción y acogimiento, hijo con discapacidad o parto múltiple, cuidado de familiares e hijo con cáncer o enfermedad grave.',
-    '<strong>Calculadora de nacimiento:</strong> si marcas «Hijo/a con discapacidad», avisa de que confirmes en tu unidad si son 2 semanas o 1 para cada progenitor.'
+  var NOV={id:'2026-12-28-v88',items:[
+    '<strong>Calculadora de nacimiento:</strong> en familias monoparentales con parto, adopción o acogimiento múltiple, avisa de que preguntes en tu unidad si te corresponden 2 semanas por hijo en lugar de 1.'
   ]};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
