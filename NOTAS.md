@@ -68,3 +68,11 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 
 ## Licencia por estudios (conciliacion-v85, 28/12/2026)
 - El 6.2 recoge todos los puntos de los artículos 17, 19 y 24 de la Orden DEF/253/2015. No volver a resumirlo.
+
+## Cotejo completo con las normas y la guía (conciliacion-v85, 28/12/2026)
+- Apartados 1 a 12 comparados con `leyes.json` y con la guía de noviembre de 2026. Al editar, no vuelvas a quitar esos detalles.
+- Silencio: positivo en permisos, reducciones y licencias (Orden DEF/253/2015, art. 23 y 24); **negativo a los 3 meses** en excedencias (RD 1111/2015, art. 45.3) y destinos (RD 456/2011, art. 31.3).
+- Mudanza: «sin cambio de localidad de destino», no «misma localidad».
+- Interrupción de vacaciones: el art. 5.7 no nombra la lactancia acumulada ni el riesgo en embarazo o lactancia; los añade la guía (pág. 18). La app lo dice así.
+- Hijo con cáncer: lo que solo está en el RD 1148/2011 (Seguridad Social) va aparte y con aviso de confirmarlo en la unidad.
+- Sin cotejar: bajas, orientaciones del ET, Directiva del JEMAD, calculadoras, modelos, glosario y áreas geográficas.
