@@ -65,3 +65,6 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 ## Aviso RDL 42/2026 convalidado (conciliacion-v84, 23/12/2026)
 - Texto único: constante `AVISO_RDL` en `index.html`; rellena todos los `.txt-aviso-rdl` (inicio y fichas/calculadoras de fallecimiento y nacimiento). Con `''` desaparece de todas partes.
 - El desplegable «Ver qué cambia» y las notas `notaRdl()` van aparte: revisarlos también cuando salga la orden de Defensa.
+
+## Licencia por estudios (conciliacion-v85, 28/12/2026)
+- El 6.2 recoge todos los puntos de los artículos 17, 19 y 24 de la Orden DEF/253/2015. No volver a resumirlo.
