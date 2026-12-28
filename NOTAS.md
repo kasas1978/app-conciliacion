@@ -75,4 +75,5 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - Mudanza: «sin cambio de localidad de destino», no «misma localidad».
 - Interrupción de vacaciones: el art. 5.7 no nombra la lactancia acumulada ni el riesgo en embarazo o lactancia; los añade la guía (pág. 18). La app lo dice así.
 - Hijo con cáncer: lo que solo está en el RD 1148/2011 (Seguridad Social) va aparte y con aviso de confirmarlo en la unidad.
-- Sin cotejar: bajas, orientaciones del ET, Directiva del JEMAD, calculadoras, modelos, glosario y áreas geográficas.
+- Cotejados también calculadoras, «¿Qué me corresponde?», modelos, tabla del Anexo I, glosario y áreas geográficas (`om51` y `om76` son idénticas a las publicadas en Compensación y Vacantes).
+- Sin cotejar por no tener el texto: bajas (Instrucción 1/2013 y sus cambios), orientaciones del ET y Directiva del JEMAD.

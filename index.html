@@ -3003,7 +3003,8 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
             'Hay que firmar una declaración responsable de que no tienes otra actividad que impida el cuidado. Si otra persona da derecho a una nueva excedencia, al empezar la nueva termina la anterior.',
             '<span class="text-tactical-orange">Tropa y complemento con menos de 6 años de servicio: si no vuelves al servicio activo antes de que pasen 2 años desde la fecha en que terminaba tu compromiso, causas baja en las Fuerzas Armadas.</span>'
         ];
-        if (usado && hijo) notas.push('Si ya la disfrutaste antes por este hijo, la reserva de destino y el año que cuenta como servicio pueden estar ya gastados en parte: confírmalo en tu unidad.');
+        notas.push('Si en 3 meses no te contestan, la solicitud se entiende denegada (RD 1111/2015, art. 45.3).');
+        if (usado) notas.push('Si ya la disfrutaste antes por esta misma persona, la reserva de destino y el año que cuenta como servicio pueden estar ya gastados en parte: confírmalo en tu unidad.');
         html += '<ul class="list-disc pl-5 space-y-1 text-xs text-gray-300 mt-2">' + notas.map(n => '<li>' + n + '</li>').join('') + '</ul>';
         eventosCal.exc = [
             { fecha: reserva, titulo: 'Fin de la reserva de destino (excedencia por cuidado)' },
@@ -3080,6 +3081,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         if (si('parejamil')) {
             m('Pedir vacantes condicionadas a que los dos obtengáis destino en la misma provincia', 'pantalla11');
             m('Sin plazo mínimo para pedir vacante en la provincia a la que destinen a tu pareja', 'pantalla11');
+            m('Excedencia por agrupación familiar, si tu cónyuge reside en otra localidad por su destino (sin sueldo ni reserva de destino)', 'pantalla8');
             if (hijo12) {
                 m('Al menos 5 días de vacaciones en las mismas fechas en verano', 'pantalla2');
                 m('No os pueden destinar forzosos a otra provincia si estáis en la misma', 'pantalla11');
@@ -3105,6 +3107,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
             m('Tiempo para reuniones en su centro, acompañarla al médico o hacer gestiones', 'pantalla4');
             m('Flexibilidad de 1 hora (hasta 2 horas si es un hijo con discapacidad)', 'pantalla9');
             m('Jornada de verano ampliada sin límite de edad, si es tu hijo, descendiente o tutelado con discapacidad del 33 % o más', 'pantalla9');
+            m('Destino temporal por circunstancias excepcionales de salud, discapacidad o dependencia', 'pantalla11');
             m('Excedencia por cuidado de un familiar hasta 2º grado que no puede valerse por sí mismo (hasta 3 años)', 'pantalla8');
         }
         if (si('mayor')) {
@@ -3131,14 +3134,17 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
             m('El permiso por nacimiento se amplía tantos días como esté hospitalizado (máximo 13 semanas)', 'pantalla4');
             m('Ausencia de hasta 2 horas al día sin perder sueldo (y 2 más con descuento); te libra de guardias', 'pantalla5');
         }
-        if (si('cancer')) m('Reducción de al menos la mitad de la jornada con sueldo íntegro; te libra de guardias', 'pantalla5');
+        if (si('cancer')) m('Reducción de al menos la mitad de la jornada, si trabajáis los dos progenitores; el sueldo íntegro es solo para uno. Te libra de guardias', 'pantalla5');
         if (si('vg')) {
             m('Cambio de destino inmediato, sin plazo de permanencia y con reserva del destino de origen', 'pantalla12');
             m('Reducción o reordenación de la jornada (sin perder sueldo si reduces un tercio o menos)', 'pantalla12');
             m('Excedencia sin tiempo mínimo, con los 2 primeros meses cobrando', 'pantalla12');
             m('Adaptar o flexibilizar tu horario para hacer efectiva tu protección', 'pantalla12');
         }
-        if (si('terror')) m('Reducción de jornada para víctimas del terrorismo', 'pantalla5');
+        if (si('terror')) {
+            m('Reducción de jornada para víctimas del terrorismo', 'pantalla5');
+            m('Destino en el municipio que elijas, si hay vacante y cumples los requisitos', 'pantalla11');
+        }
         if (si('adop')) {
             m(si('mono') ? 'Permiso por adopción, guarda o acogimiento de 32 semanas (familia monoparental)' : 'Permiso por adopción, guarda o acogimiento: 19 semanas para cada adoptante', 'pantalla4');
             m('Tiempo para las sesiones informativas y los informes psicológicos y sociales previos a la idoneidad', 'pantalla4');
@@ -3158,10 +3164,10 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         if (si('baja')) m('Cómo se pide la baja, qué hay que entregar y cuánto cobras (el 100 %)', 'pantalla3');
         if (si('baja')) m('Si la baja coincide con tus vacaciones, las disfrutas en otra fecha (hasta 18 meses después del final del año)', 'pantalla2');
         if (si('boda')) m('Permiso por matrimonio o pareja de hecho: 15 días naturales', 'pantalla4');
-        if (si('mudanza')) m('Permiso de 1 día por traslado de domicilio', 'pantalla3');
+        if (si('mudanza')) m('Permiso de 1 día por traslado de domicilio, sin cambio de localidad de destino', 'pantalla3');
         if (si('estudios')) {
             m('Tiempo para exámenes finales y pruebas de aptitud (y el viaje si es fuera)', 'pantalla7');
-            m('Licencia por estudios: hasta 40 horas cobrando las básicas o hasta 3 meses sin sueldo', 'pantalla6');
+            m('Licencia por estudios, de forma seguida: hasta 40 horas hábiles cobrando las básicas o hasta 3 meses sin sueldo', 'pantalla6');
         }
         if (si('salud')) {
             m('Flexibilidad de 1 hora si eres apto con limitaciones', 'pantalla9');
@@ -3187,7 +3193,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         ['Vacaciones', 'las vacaciones', 'artículo 5 y norma primera del anexo I de la Orden DEF/253/2015', 'No es necesario aportar justificación.', 'En periodos de al menos 5 días hábiles seguidos (puedes pedir hasta 5 días sueltos al año).'],
         ['Enfermedad grave de un familiar', 'el permiso por accidente o enfermedad grave, hospitalización o intervención quirúrgica de un familiar', 'artículo 6.b y norma tercera del anexo I de la Orden DEF/253/2015', 'Informe médico o justificante de hospitalización y documento que acredite el parentesco (se puede aportar después).', 'Indica en el detalle el parentesco y si tienes que desplazarte.'],
         ['Fallecimiento de un familiar', 'el permiso por fallecimiento de un familiar', 'artículo 6.b bis y norma tercera bis del anexo I de la Orden DEF/253/2015', 'Certificado de defunción y documento que acredite el parentesco (se puede aportar después).', 'Indica en el detalle el parentesco y la localidad.'],
-        ['Traslado de domicilio', 'el permiso por traslado de domicilio', 'artículo 6.c y norma cuarta del anexo I de la Orden DEF/253/2015', 'Justificante del cambio de domicilio.', ''],
+        ['Traslado de domicilio', 'el permiso por traslado de domicilio', 'artículo 6.c y norma cuarta del anexo I de la Orden DEF/253/2015', 'Justificante del cambio de domicilio.', 'Es para mudanzas sin cambio de localidad de destino. Si cambias de destino, se aplican los plazos de incorporación (apartado 3.4).'],
         ['Deber inexcusable', 'el permiso por cumplimiento de un deber inexcusable', 'artículo 6.g de la Orden DEF/253/2015', 'Citación o documento que acredite el deber.', 'Indica en el detalle cuál es el deber y el tiempo que necesitas.'],
         ['Matrimonio o pareja de hecho', 'el permiso por matrimonio o constitución de pareja de hecho', 'artículo 7.a y norma quinta del anexo I de la Orden DEF/253/2015', 'Certificado de matrimonio o de inscripción de la pareja de hecho (se puede aportar después).', ''],
         ['Permiso por nacimiento', 'el permiso por nacimiento', 'artículo 7.e o 7.f y normas sexta o séptima del anexo I de la Orden DEF/253/2015', 'Certificado de nacimiento o libro de familia.', 'Indica en el detalle cómo repartes las semanas; si es a trozos, pide cada periodo con 15 días de antelación.'],
@@ -3200,17 +3206,17 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
         ['Flexibilidad horaria', 'la flexibilidad horaria', 'artículo 8 de la Orden DEF/1363/2016', 'Documento que acredite tu situación (libro de familia, discapacidad, etc.).', 'Indica en el detalle la hora de entrada y de salida que propones.'],
         ['Jornada de verano ampliada', 'la jornada de verano ampliada, del 1 de junio al 30 de septiembre', 'artículo 9.3 de la Orden DEF/1363/2016', 'Libro de familia o documento que acredite la edad o la discapacidad.', ''],
         ['Licencia por asuntos propios', 'la licencia por asuntos propios', 'artículos 18 y 24 de la Orden DEF/253/2015', 'Ninguna (si es por enfermedad grave de un familiar de 1er grado, informe médico).', 'Indica en el detalle el lugar donde la vas a pasar (la norma lo exige). La resuelve el Mando o Jefatura de Personal en 1 mes: pídela con antelación. Es sin sueldo.'],
-        ['Licencia por estudios', 'la licencia por estudios', 'artículos 19 y 24 de la Orden DEF/253/2015', 'Justificante de matrícula y características de los estudios.', 'Indica en el detalle la modalidad (hasta 40 horas hábiles o hasta 3 meses) y el lugar donde los harás.'],
+        ['Licencia por estudios', 'la licencia por estudios', 'artículos 19 y 24 de la Orden DEF/253/2015', 'Justificante de matrícula y características de los estudios.', 'Indica en el detalle la modalidad (hasta 40 horas hábiles o hasta 3 meses) y el lugar donde los harás. Se disfruta de forma seguida.'],
         ['Días de descanso adicional', 'el disfrute de los días de descanso adicional concedidos', 'artículo 11 de la Orden DEF/1363/2016', 'No es necesario aportar justificación.', 'Indica el periodo de baja actividad en que quieres disfrutarlos.'],
         ['Permiso de gestación', 'el permiso por gestación', 'artículo 7.i y norma novena del anexo I de la Orden DEF/253/2015', 'Informe médico con las semanas de embarazo y la fecha probable del parto.', 'Desde el primer día de la semana 37 de embarazo (35 si es múltiple) hasta el parto.'],
         ['Exámenes prenatales o preparación al parto', 'el permiso para la realización de exámenes prenatales y técnicas de preparación al parto', 'artículo 7.d de la Orden DEF/253/2015', 'Justificante de la cita que acredite que debe hacerse dentro de la jornada.', 'Indica en el detalle el día y la hora de la cita.'],
         ['Reducción por hijo prematuro u hospitalizado', 'la ausencia del trabajo y, en su caso, la reducción de jornada por nacimiento de hijo prematuro o que debe permanecer hospitalizado', 'artículo 15 de la Orden DEF/253/2015', 'Certificado del hospital que acredite la hospitalización.', 'Hasta 2 horas al día sin perder sueldo y otras 2 con descuento. Indica en el detalle cuántas horas y en qué horario.'],
         ['Reducción por hijo con cáncer o enfermedad grave', 'la reducción de jornada para el cuidado de hijo afectado por cáncer u otra enfermedad grave', 'artículo 16 de la Orden DEF/253/2015', 'Informe del servicio público de salud (o, en su caso, de la entidad sanitaria concertada) y documento que acredite que el otro progenitor trabaja.', 'Al menos la mitad de la jornada. Indica en el detalle el porcentaje y el horario.'],
-        ['Medidas por violencia de género o sexual', 'la reducción de jornada o la reordenación del tiempo de trabajo por razón de violencia de género o violencia sexual', 'artículo 8 de la Orden DEF/253/2015', 'Documento que acredite la situación (orden de protección, sentencia, informe del Ministerio Fiscal o certificado de un organismo público de atención especializada).', 'Indica en el detalle la reducción o el horario que necesitas. La normativa protege tu intimidad y tus datos.'],
+        ['Medidas por violencia de género o sexual', 'la reducción de jornada o la reordenación del tiempo de trabajo por razón de violencia de género o violencia sexual', 'artículo 8 de la Orden DEF/253/2015', 'Documento que acredite la situación (orden de protección, sentencia, informe del Ministerio Fiscal certificado de un organismo público de atención especializada o informe de los servicios sociales o de acogida).', 'Indica en el detalle la reducción o el horario que necesitas. La normativa protege tu intimidad y tus datos.'],
         ['Que no coincidan las guardias (pareja de militares con hijo menor de 12 años)', 'la medida para que no coincidan las guardias y servicios de ambos progenitores', 'Criterio de DIGENPER de 22 de noviembre de 2018', 'Documento que acredite la convivencia y el hijo menor de 12 años, y copia de la solicitud de mi pareja.', 'Con 1 mes de antelación. Si estáis en unidades distintas, indica en el detalle a cuál de los dos se le cambia primero la guardia.'],
         ['Aplazamiento de comisión en el exterior', 'el aplazamiento de la comisión de servicio para participar en operaciones fuera del territorio nacional', 'artículo 19 de la Orden Ministerial 76/2011', 'Documento que acredite el motivo (citación judicial, fecha probable del parto, certificado de defunción o resolución de lanzamiento).', 'Hasta 6 meses (9 si vas a ser padre y la comisión coincide con la fecha probable del parto). Indica en el detalle el motivo.'],
         ['Parte de solicitud de baja temporal', 'la baja temporal para el servicio', 'apartado cuarto de la Instrucción 1/2013, de la Subsecretaría de Defensa', 'Informe o parte médico de baja.', 'Entrégalo como máximo 3 días después del informe médico, por cualquier medio disponible que proteja tus datos médicos. La norma habla de sobre cerrado; hay unidades que lo admiten por email. Indica en el detalle si es por enfermedad común o por el servicio, la duración prevista y dónde estarás (dirección y teléfono). No hace falta poner el diagnóstico en la solicitud.'],
-        ['Excedencia por cuidado de familiares', 'la situación de excedencia por cuidado de familiares', 'artículo 29 del Real Decreto 1111/2015', 'Documentos que acreditan el parentesco y la situación (Resolución 430/03314/25 de DIGENPER) y declaración responsable de que no realizo ninguna actividad que impida el cuidado.', 'Va dirigida al Subsecretario de Defensa y se entrega por conducto reglamentario en tu unidad. Indica en el detalle a quién cuidas y la duración prevista.', 'EXCMO./EXCMA. SR./SRA. SUBSECRETARIO/A DE DEFENSA']
+        ['Excedencia por cuidado de familiares', 'la situación de excedencia por cuidado de familiares', 'artículo 29 del Real Decreto 1111/2015', 'Documentos que acreditan el parentesco y la situación (Resolución 430/03314/25 de DIGENPER) y declaración responsable de que no realizo ninguna actividad que impida el cuidado.', 'Va dirigida al Subsecretario de Defensa y se entrega por conducto reglamentario en tu unidad. Indica en el detalle a quién cuidas y la duración prevista. Si en 3 meses no contestan, se entiende denegada.', 'EXCMO./EXCMA. SR./SRA. SUBSECRETARIO/A DE DEFENSA']
     ];
     function iniciarModelos() {
         document.getElementById('msTipo').innerHTML = MS_TIPOS.map((t, i) => '<option value="' + i + '">' + t[0] + '</option>').join('');
@@ -3305,7 +3311,7 @@ var dateFns=(()=>{var l=Object.defineProperty;var O=Object.getOwnPropertyDescrip
     '<strong>Excedencias (8) y destinos (11):</strong> si no te contestan en 3 meses, se entienden denegados.',
     '<strong>Agrupación familiar (8.4):</strong> también si tu cónyuge tiene un destino militar o trabaja en la Unión Europea o en organizaciones internacionales.',
     '<strong>Hijo con cáncer o enfermedad grave (5):</strong> también vale el informe de la entidad sanitaria concertada.',
-    '<strong>Resto de apartados (1 a 12):</strong> completados con los detalles que faltaban de las normas y de la guía de noviembre de 2026.'
+    '<strong>Resto de apartados (1 a 12), «¿Qué me corresponde?» y modelos:</strong> completados con los detalles que faltaban de las normas y de la guía de noviembre de 2026.'
   ]};
   var key='novedades-'+location.host, last=null, usuario=null;
   // Ya usaba la app si tiene guardado cualquier dato suyo (ayuda, antigüedad, descansos o letra grande)
