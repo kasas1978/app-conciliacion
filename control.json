@@ -166,14 +166,14 @@
    "id": "pantalla5",
    "contra": "Normas y guía de noviembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "29/12/2026",
+    "version": "v89",
+    "que": "Aviso del RDL 31/2026 cotejado con el BOE (LGSS art. 190-192, ET art. 37.6 y Orden DEF/253/2015 art. 16); el resto no cambia"
    },
    "huella": {
     "(principio)": "3806540838",
     "Normas Comunes a Todas las Reducciones": "b1f0a03768",
-    "Detalle por Casos": "f6e7611e38",
+    "Detalle por Casos": "61e8ab99ab",
     "5.8 Resumen: ¿Qué Exonera Guardias?": "d51600ebda"
    }
   },

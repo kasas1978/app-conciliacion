@@ -82,6 +82,12 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - Orientaciones del ET (marzo de 2017): ya cotejadas enteras en la v36; ese texto no ha cambiado desde entonces. Directiva JEMAD 09/26, Resolución 430/03314/25 y OM 12/2013: la app solo recoge lo que dice la guía de noviembre de 2026, ya cotejada. No están pendientes: no volver a pedirlas al propietario; los originales solo servirían para ampliar.
 - v86: bajas cotejadas con el texto de la Instrucción 1/2013 de la app Bajas FAS (`app-bajasmedicas`), sin contradicciones. El detalle vive allí: aquí solo lo básico y el enlace, no lo repitas. En el modelo de parte de baja se añadió el apartado quinto (contingencia profesional) y el aviso del código de diagnóstico del anexo II.
 
+## Aviso del RDL 31/2026 (conciliacion-v89, 29/12/2026)
+- En la ficha del cáncer (pantalla5). Cotejado entero con el BOE (BOE-A-2026-21872; convalidación BOE-A-2026-24292): no toca la Orden DEF/253/2015 ni el EBEP; cambia los art. 190 a 192 de la LGSS y el 37.6 del Estatuto de los Trabajadores. Es distinto del RDL 42/2026.
+- Las bajas especiales (semana 39, menstruación, menopausia) de su art. 4 son solo para funcionarias civiles del ISFAS (art. 18 del RDLeg 1/2000), no para militares.
+- Sin aclarar: si el militar conserva el sueldo íntegro cuando el otro cobra la prestación al 50 % a la vez (art. 16.2 de la Orden). La app dice que se pregunte en la unidad.
+- Pensiones (viudedad, orfandad, terrorismo): fuera de la app a propósito.
+
 ## Lista de control (28/12/2026)
 - `control.py` (igual en Conciliación y Compensación) compara cada apartado con la huella guardada en `control.json` y las fechas por artículo de la API del BOE. `CONTROL.md` se genera solo. No forma parte de la app: no va en `sw.js` ni necesita subir versión.
 - Pantalla, función o norma nueva: el programa avisa de que no está en la lista. Añádela a `apartados` en `control.json` (o a `no_es_contenido` si es solo funcionamiento).
