@@ -186,11 +186,11 @@
    "revisado": {
     "fecha": "01/01/2027",
     "version": "v90",
-    "que": "Ficha 6.2: art. 24.5 literal, igual que el texto de la norma en leyes.json; el resto no cambia"
+    "que": "Fichas 6.1 y 6.2: art. 24.5 literal, igual que el texto de la norma en leyes.json; el resto no cambia"
    },
    "huella": {
     "(principio)": "9a8c12727c",
-    "6.1 Asuntos Propios": "0d0744bfea",
+    "6.1 Asuntos Propios": "f56235703c",
     "6.2 Por Estudios": "8336e85952"
    }
   },

@@ -10,7 +10,7 @@ Para saber si algo ha cambiado desde entonces: `python3 control.py`.
 | `pantalla3` | 3. PERMISOS GENERALES | Normas y guía de noviembre de 2026; bajas: Instrucción 1/2013 (35/2016 y 77/2018) | 28/12/2026 | v86 | Punto por punto con las normas y la guía; bajas, con la app Bajas FAS |
 | `pantalla4` | 4. CONCILIACIÓN Y NACIMIENTO | Normas y guía de noviembre de 2026 | 28/12/2026 | v85 | Punto por punto con las normas y la guía |
 | `pantalla5` | 5. REDUCCIÓN DE JORNADA | Normas y guía de noviembre de 2026 | 29/12/2026 | v89 | Aviso del RDL 31/2026 cotejado con el BOE (LGSS art. 190-192, ET art. 37.6 y Orden DEF/253/2015 art. 16); el resto no cambia |
-| `pantalla6` | 6. LICENCIAS | Normas y guía de noviembre de 2026 | 01/01/2027 | v90 | Ficha 6.2: art. 24.5 literal, igual que el texto de la norma en leyes.json; el resto no cambia |
+| `pantalla6` | 6. LICENCIAS | Normas y guía de noviembre de 2026 | 01/01/2027 | v90 | Fichas 6.1 y 6.2: art. 24.5 literal, igual que el texto de la norma en leyes.json; el resto no cambia |
 | `pantalla7` | 7. APOYO A LA FORMACIÓN | Normas y guía de noviembre de 2026 | 28/12/2026 | v85 | Punto por punto con las normas y la guía |
 | `pantalla8` | 8. EXCEDENCIAS | Normas y guía de noviembre de 2026 | 28/12/2026 | v85 | Punto por punto con las normas y la guía |
 | `pantalla9` | 9. MEDIDAS DE JORNADA | Normas y guía de noviembre de 2026 | 28/12/2026 | v85 | Punto por punto con las normas y la guía |

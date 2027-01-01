@@ -93,5 +93,5 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - Pantalla, función o norma nueva: el programa avisa de que no está en la lista. Añádela a `apartados` en `control.json` (o a `no_es_contenido` si es solo funcionamiento).
 - No ve los cambios del BOD, de la guía ni de la web del INVIED: salen en «A mano».
 
-## Licencia por estudios (conciliacion-v90, 01/01/2027)
-- Ficha 6.2: el punto del disfrute lleva el texto literal del art. 24.5 de la Orden DEF/253/2015. Se quita el ejemplo de «una hora cada día», que no está en la norma.
+## Licencias (conciliacion-v90, 01/01/2027)
+- Fichas 6.1 y 6.2: el punto del disfrute lleva el texto literal del art. 24.5 de la Orden DEF/253/2015. En la 6.2 se quita el ejemplo de «una hora cada día», que no está en la norma.
