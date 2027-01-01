@@ -92,3 +92,6 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - `control.py` (igual en Conciliación y Compensación) compara cada apartado con la huella guardada en `control.json` y las fechas por artículo de la API del BOE. `CONTROL.md` se genera solo. No forma parte de la app: no va en `sw.js` ni necesita subir versión.
 - Pantalla, función o norma nueva: el programa avisa de que no está en la lista. Añádela a `apartados` en `control.json` (o a `no_es_contenido` si es solo funcionamiento).
 - No ve los cambios del BOD, de la guía ni de la web del INVIED: salen en «A mano».
+
+## Licencia por estudios (conciliacion-v90, 01/01/2027)
+- Ficha 6.2: el punto del disfrute lleva el texto literal del art. 24.5 de la Orden DEF/253/2015. Se quita el ejemplo de «una hora cada día», que no está en la norma.

@@ -184,14 +184,14 @@
    "id": "pantalla6",
    "contra": "Normas y guía de noviembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "01/01/2027",
+    "version": "v90",
+    "que": "Ficha 6.2: art. 24.5 literal, igual que el texto de la norma en leyes.json; el resto no cambia"
    },
    "huella": {
     "(principio)": "9a8c12727c",
     "6.1 Asuntos Propios": "0d0744bfea",
-    "6.2 Por Estudios": "a0b385b042"
+    "6.2 Por Estudios": "8336e85952"
    }
   },
   {
