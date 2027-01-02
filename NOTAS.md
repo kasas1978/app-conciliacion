@@ -16,7 +16,7 @@ La Content-Security-Policy necesita `connect-src 'self' https://docs.google.com`
 - Calculadoras nuevas en `pantalla_calc` (van al final; `pasarALactancia()` usa el índice 2, no cambies el orden de las tres primeras): plazo de respuesta (`calcPlazo`), vacaciones y AP proporcionales (`calcProporcional`), excedencia por cuidado (`calcExcedencia`).
 - Calendario: `eventosCal[clave]` + `descargarICS(clave, nombre)`. Copia del contador: `exportarDescansos()` / `importarDescansos()`.
 - Botón «Compartir» de la cabecera: `compartirPantalla()`. Días por antigüedad: `diasVacaciones()` y `diasAP()`.
-- Cabecera con el degradado común (#7e22ce → #f97316) y theme_color #7e22ce. Fuente de contenido: Guía de Conciliación de noviembre de 2026 (en el Drive del propietario).
+- Cabecera con el degradado común (#7e22ce → #f97316) y theme_color #7e22ce. Fuente de contenido: Guía de Conciliación de diciembre de 2026.
 
 ## Cambios v31 (05/12/2026)
 - Calculadora de fallecimiento/enfermedad: `cfGrado` tiene varias opciones con el mismo valor (`1`, `2`, `conviviente`, `no` = 3er grado o más).
@@ -39,7 +39,7 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 
 ## Aviso del RDL 42/2026 (conciliacion-v67, 20/12/2026)
 - En el menú, `<details id="avisoRdl">`: cerrado solo se ve el titular y «Ver qué cambia».
-- Calculadoras: `notaRdl(texto)` añade la nota del personal civil en fallecimiento (`cfGrado` índices 0-1 = 10 días; el resto, 3 o 5) y en nacimiento/adopción con fecha desde el 26/11/2026. Cuando Defensa adapte la Orden DEF/253/2015, cambia los cálculos y quita estas notas.
+- `notaRdl()` ya no existe (v91): las calculadoras dan directamente los días del criterio.
 - Ventana de novedades: `NOV.items` lleva solo lo nuevo de cada versión (antes acumulaba 14 puntos).
 
 ## Buscador del menú (conciliacion-v68, 20/12/2026)
@@ -60,14 +60,13 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 - Si el BOE modifica una norma, hay que actualizar `leyes.json` además de la explicación. Regla del propietario: no resumir quitando cosas; texto literal completo aparte y avisar de lo que no se incluya (las orientaciones del ET no están en el BOE).
 - v81: añadida la OM 76/2011 completa (`om76`, del BOD; el campo `pdf` cambia el enlace del visor). Es copia de la de la app Vacantes: si cambia, actualiza las dos. El art. 19 está copiado de la guía oficial porque falta el BOD de la OM 12/2013.
 - v82: `om66` (OM 66/2016 completa, **derogada**: 66/2016 → 35/2019 → 6/2022 → 51/2023) porque la cita el art. 13 de la Orden DEF/253/2015, y `om51` (solo áreas geográficas de la OM 51/2023, la vigente; copia de la app Compensación, actualiza las dos). El PDF de la 66/2016 está en la web del INVIED con la letra codificada: cotejada carácter a carácter.
-- v83: `crit` = los nueve criterios de DIGENPER que cita la guía de noviembre de 2026 (copiados de la guía; los de 23/04/2019 y 08/07/2026 la guía los parafrasea). El campo `src` sustituye la frase de procedencia del visor. Con cada guía nueva, revisa si hay criterios nuevos.
+- v83: `crit` = los criterios de DIGENPER que cita la guía (nueve; diez desde la v91, con el del 17/12/2026) (copiados de la guía; los de 23/04/2019 y 08/07/2026 la guía los parafrasea). El campo `src` sustituye la frase de procedencia del visor. Con cada guía nueva, revisa si hay criterios nuevos.
 
 ## Aviso RDL 42/2026 convalidado (conciliacion-v84, 23/12/2026)
 - Texto único: constante `AVISO_RDL` en `index.html`; rellena todos los `.txt-aviso-rdl` (inicio y fichas/calculadoras de fallecimiento y nacimiento). Con `''` desaparece de todas partes.
 - El desplegable «Ver qué cambia» y las notas `notaRdl()` van aparte: revisarlos también cuando salga la orden de Defensa.
 - v87 (28/12/2026): desplegable cotejado con el BOE (BOE-A-2026-24700, art. 2.º, comparado con la redacción anterior de los art. 48 y 49 del EBEP; convalidación BOE-A-2026-27039). No se detalla lo del Estatuto de los Trabajadores.
-- v88: monoparental con parto o adopción múltiple: la calculadora suma 1 semana por hijo a partir del segundo (guía, pág. 30) y avisa de que la norma 6ª no aclara si le corresponden las 2; el EBEP ya dice que sí para los civiles.
-- Hijo con discapacidad: la calculadora suma 2 semanas por progenitor (guía, pág. 30) y avisa de que la norma 6ª se puede leer como 1 para cada uno, que es lo que dice ahora el EBEP.
+- Discapacidad y parto múltiple: ver la v91.
 
 ## Licencia por estudios (conciliacion-v85, 28/12/2026)
 - El 6.2 recoge todos los puntos de los artículos 17, 19 y 24 de la Orden DEF/253/2015. No volver a resumirlo.
@@ -95,3 +94,12 @@ Al pie de la app, el elemento `#vis` muestra «👁 N visitas · 📲 M instalac
 
 ## Licencias (conciliacion-v90, 01/01/2027)
 - Fichas 6.1 y 6.2: el punto del disfrute lleva el texto literal del art. 24.5 de la Orden DEF/253/2015. En la 6.2 se quita el ejemplo de «una hora cada día», que no está en la norma.
+
+## Guía de diciembre de 2026 (conciliacion-v91, 02/01/2027)
+- Comparada palabra por palabra con la de noviembre. Todo lo nuevo viene del criterio de DIGENPER del 17/12/2026 (`crit/c261217`), que aplica a los militares la Ley 4/2026 y el RDL 42/2026. El propietario decidió ponerlo como dato principal; la Orden DEF/253/2015 sigue sin cambiar y la app lo avisa.
+- Fallecimiento: 10 días (`cfGrado` índices 0-1) o 3/5. Los +2 por desplazamiento no se suman: la guía no aclara si siguen.
+- Nacimiento y adopción: `semanaNueva` si la fecha es desde el 26/11/2026. `semanasAmpliacion()`: 1 semana por progenitor (2 si es monoparental) por discapacidad y por cada hijo a partir del segundo (guía, pág. 31).
+- Lactancia acumulada: mínimo semana 17, o 28 en monoparentales (`clMono`).
+- Sin aclarar en la guía: fecha de efecto en fallecimiento, las 13 semanas restantes de la norma 7ª y si en el cáncer sigue haciendo falta el ingreso de larga duración.
+- Páginas citadas actualizadas a la edición de diciembre: desde la 25 se desplazan entre 1 y 4.
+- Cuando cambie la Orden: `leyes.json`, `AVISO_RDL`, el desplegable y las frases «aún no se ha modificado».

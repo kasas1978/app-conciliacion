@@ -73,9 +73,9 @@
   "iniciarModelos"
  ],
  "a_mano": [
-  "Guía de conciliación del Ministerio: ¿hay una edición posterior a la de noviembre de 2026? Trae también los criterios de DIGENPER.",
+  "Guía de conciliación del Ministerio: ¿hay una edición posterior a la de diciembre de 2026? Trae también los criterios de DIGENPER.",
   "BOD: OM 76/2011, OM 51/2023 e Instrucción 1/2013 de bajas (y sus cambios 35/2016 y 77/2018).",
-  "Orden de Defensa que aplique el RDL 42/2026: cuando salga, revisar `rdl42`, las fichas y `leyes.json`.",
+  "Cambio de la Orden DEF/253/2015 por el RDL 42/2026: cuando salga, revisar `rdl42`, las fichas y `leyes.json`.",
   "Orientaciones de descansos del Ejército de Tierra (documento interno)."
  ],
  "sin_confirmar": [],
@@ -85,16 +85,16 @@
    "nombre": "1. CONSIDERACIONES GENERALES",
    "tipo": "seccion",
    "id": "pantalla1",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
     "(principio)": "57f19f2a64",
     "1.1 y 1.2 Derechos y Necesidades": "36e670b8f6",
-    "1.3 Solicitud de Vacaciones y Permisos": "6e26ddf480",
+    "1.3 Solicitud de Vacaciones y Permisos": "cb6aabdb57",
     "¿Cuánto tarda el jefe en contestar? (Plazos)": "fe66c78776",
     "1.4 Solicitud de Reducciones de Jornada": "db47def0a1",
     "1.5 a 1.7 Licencias, Excedencias y Recursos": "320cf89370",
@@ -106,7 +106,7 @@
    "nombre": "2. VACACIONES",
    "tipo": "seccion",
    "id": "pantalla2",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
     "fecha": "28/12/2026",
     "version": "v85",
@@ -123,18 +123,18 @@
    "nombre": "3. PERMISOS GENERALES",
    "tipo": "seccion",
    "id": "pantalla3",
-   "contra": "Normas y guía de noviembre de 2026; bajas: Instrucción 1/2013 (35/2016 y 77/2018)",
+   "contra": "Normas y guía de diciembre de 2026; bajas: Instrucción 1/2013 (35/2016 y 77/2018)",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v86",
-    "que": "Punto por punto con las normas y la guía; bajas, con la app Bajas FAS"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
     "(principio)": "6e682332f7",
     "3.1 Asuntos Particulares (AP)": "6739bd76dc",
-    "3.2 y 3.3 Enfermedad y Fallecimiento": "ced661554f",
-    "¿Quién es 1er y 2º Grado? (Parentesco)": "21cb5d3318",
-    "3.4 a 3.6 Otros Permisos": "7a8814c39a",
+    "3.2 y 3.3 Enfermedad y Fallecimiento": "17834778c8",
+    "¿Quién es 1er y 2º Grado? (Parentesco)": "5ee5bed8b5",
+    "3.4 a 3.7 Otros Permisos": "fef2c95e5e",
     "Ausencias por enfermedad sin baja (Días AZ)": "1ee3654e62",
     "Si te dan la baja (Incapacidad Temporal)": "c67f35485c"
    }
@@ -144,19 +144,19 @@
    "nombre": "4. CONCILIACIÓN Y NACIMIENTO",
    "tipo": "seccion",
    "id": "pantalla4",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
     "(principio)": "f0c05a45d2",
     "Matrimonio, Fecundación y Médicos": "4698ebd8cb",
-    "Nacimiento": "8100608d43",
-    "Adopción, Guarda y Acogimiento": "91fdb50a41",
+    "Nacimiento": "3000503244",
+    "Adopción, Guarda y Acogimiento": "7d8eab9ced",
     "Permiso de Gestación (Art. 7.i)": "4f77a9333e",
-    "Lactancia y Parental": "63d6f0687c"
+    "Lactancia y Parental": "617108767a"
    }
   },
   {
@@ -164,16 +164,16 @@
    "nombre": "5. REDUCCIÓN DE JORNADA",
    "tipo": "seccion",
    "id": "pantalla5",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "29/12/2026",
-    "version": "v89",
-    "que": "Aviso del RDL 31/2026 cotejado con el BOE (LGSS art. 190-192, ET art. 37.6 y Orden DEF/253/2015 art. 16); el resto no cambia"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
     "(principio)": "3806540838",
     "Normas Comunes a Todas las Reducciones": "b1f0a03768",
-    "Detalle por Casos": "61e8ab99ab",
+    "Detalle por Casos": "52a52bda08",
     "5.8 Resumen: ¿Qué Exonera Guardias?": "d51600ebda"
    }
   },
@@ -182,16 +182,16 @@
    "nombre": "6. LICENCIAS",
    "tipo": "seccion",
    "id": "pantalla6",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "01/01/2027",
-    "version": "v90",
-    "que": "Fichas 6.1 y 6.2: art. 24.5 literal, igual que el texto de la norma en leyes.json; el resto no cambia"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Guía de diciembre comparada palabra por palabra con la de noviembre: este apartado no cambia; páginas citadas actualizadas"
    },
    "huella": {
     "(principio)": "9a8c12727c",
-    "6.1 Asuntos Propios": "f56235703c",
-    "6.2 Por Estudios": "8336e85952"
+    "6.1 Asuntos Propios": "9a45a5c5b0",
+    "6.2 Por Estudios": "e3f192fe85"
    }
   },
   {
@@ -199,16 +199,16 @@
    "nombre": "7. APOYO A LA FORMACIÓN",
    "tipo": "seccion",
    "id": "pantalla7",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Guía de diciembre comparada palabra por palabra con la de noviembre: este apartado no cambia; páginas citadas actualizadas"
    },
    "huella": {
     "(principio)": "bde16a7265",
-    "7.1 Exámenes y Cursos": "071ce46f8e",
-    "7.2 Formación Empleo (MTM)": "3434903fe1"
+    "7.1 Exámenes y Cursos": "b3cf7b125d",
+    "7.2 Formación Empleo (MTM)": "bbdc0f0c75"
    }
   },
   {
@@ -216,19 +216,19 @@
    "nombre": "8. EXCEDENCIAS",
    "tipo": "seccion",
    "id": "pantalla8",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Guía de diciembre comparada palabra por palabra con la de noviembre: este apartado no cambia; páginas citadas actualizadas"
    },
    "huella": {
     "(principio)": "c624be2549",
-    "8.1 Tiempo de Servicio y Servicios Efectivos": "5dc845fcaa",
+    "8.1 Tiempo de Servicio y Servicios Efectivos": "0c95bff380",
     "8.2 Sector Público": "64457410f1",
     "8.3 Interés Particular": "05ad1b2dad",
-    "8.4 y 8.5 Agrupación Familiar y Cuidado de Familiares": "3dca7e9a85",
-    "8.6 Violencia Género / Sexual": "527d5f85ef"
+    "8.4 y 8.5 Agrupación Familiar y Cuidado de Familiares": "6495d96963",
+    "8.6 Violencia Género / Sexual": "1c163b00d6"
    }
   },
   {
@@ -236,16 +236,16 @@
    "nombre": "9. MEDIDAS DE JORNADA",
    "tipo": "seccion",
    "id": "pantalla9",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Guía de diciembre comparada palabra por palabra con la de noviembre: este apartado no cambia; páginas citadas actualizadas"
    },
    "huella": {
     "(principio)": "81ebc1cfa6",
-    "9.2 Jornada de Verano": "fbfb356c40",
-    "9.3 y 9.4 Flexibilidad / Reducción": "45e8657c50"
+    "9.2 Jornada de Verano": "ce7a68ad95",
+    "9.3 y 9.4 Flexibilidad / Reducción": "c2ffff13b1"
    }
   },
   {
@@ -253,17 +253,17 @@
    "nombre": "10. DESCANSOS OBLIG/ADIC.",
    "tipo": "seccion",
    "id": "pantalla10",
-   "contra": "Normas y guía de noviembre de 2026 y orientaciones del ET (marzo de 2017)",
+   "contra": "Normas y guía de diciembre de 2026 y orientaciones del ET (marzo de 2017)",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía. Orientaciones del ET: cotejadas enteras en la v36 (05/12/2026) y sin cambios"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Guía de diciembre comparada palabra por palabra con la de noviembre: este apartado no cambia; páginas citadas actualizadas"
    },
    "huella": {
     "(principio)": "b514096fb0",
     "10.3 Descanso Obligatorio (Guardias 24h)": "74c21c4ca1",
-    "10.3 Descansos Adicionales": "b1e8d9be15",
-    "10.4 y 10.5 Maniobras, Misiones y Prolongación": "98357aa6ee",
+    "10.3 Descansos Adicionales": "2790799102",
+    "10.4 y 10.5 Maniobras, Misiones y Prolongación": "d6b8a03882",
     "Orientaciones del ET: Descansos por Actividad": "18d6594ce2"
    }
   },
@@ -272,18 +272,18 @@
    "nombre": "11. PAREJAS Y AGRUPACIÓN",
    "tipo": "seccion",
    "id": "pantalla11",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Guía de diciembre comparada palabra por palabra con la de noviembre: este apartado no cambia; páginas citadas actualizadas"
    },
    "huella": {
     "(principio)": "3c9009fdce",
-    "Vacantes y Exenciones Forzosas": "7483a75040",
-    "Comisiones y Guardias (Hijos <12)": "955eaf5541",
-    "Asignación Temporal Excepcional": "f052770d2b",
-    "Puesto en Embarazo y Lactancia": "4667726a1c",
+    "Vacantes y Exenciones Forzosas": "7bb762476b",
+    "Comisiones y Guardias (Hijos <12)": "3cc5a32c89",
+    "Asignación Temporal Excepcional": "b707163e1e",
+    "Puesto en Embarazo y Lactancia": "4569251f2f",
     "Destino para Víctimas del Terrorismo": "34c5d6f6ed"
    }
   },
@@ -292,16 +292,16 @@
    "nombre": "12. VIOLENCIA GÉNERO / SEXUAL",
    "tipo": "seccion",
    "id": "pantalla12",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Guía de diciembre comparada palabra por palabra con la de noviembre: este apartado no cambia; páginas citadas actualizadas"
    },
    "huella": {
     "(principio)": "bcaea24e61",
-    "Asignación de Destino Inmediato": "d3db0b5460",
-    "Jornada y Excedencia": "aab295eb11"
+    "Asignación de Destino Inmediato": "aff04ea7b6",
+    "Jornada y Excedencia": "4fca5eb18c"
    }
   },
   {
@@ -309,7 +309,7 @@
    "nombre": "13. MISIONES Y OPERACIONES",
    "tipo": "seccion",
    "id": "pantalla13",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
     "fecha": "28/12/2026",
     "version": "v88",
@@ -325,15 +325,15 @@
    "nombre": "ANEXO I: TABLA RÁPIDA DE DÍAS",
    "tipo": "seccion",
    "id": "pantalla_anexo",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
     "(principio)": "4ba58f70cf",
-    "Normas 1ª a 9ª del Anexo I": "8edc21f02c",
+    "Normas 1ª a 9ª del Anexo I": "5c5c8ee6a2",
     "Los Otros Anexos: ¿Cuál es Cuál?": "e021a4beed"
    }
   },
@@ -342,22 +342,22 @@
    "nombre": "CALCULADORAS DE PERMISOS",
    "tipo": "seccion",
    "id": "pantalla_calc",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Punto por punto con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
-    "(principio)": "a83886ec90",
-    "Días por Fallecimiento o Enfermedad Grave": "3990210345",
-    "Fechas del Permiso por Nacimiento o Adopción": "29368cbc05",
-    "Días de Lactancia Acumulada": "ebc5d94e93",
+    "(principio)": "e86b24e865",
+    "Días por Fallecimiento o Enfermedad Grave": "97e99c8254",
+    "Fechas del Permiso por Nacimiento o Adopción": "946a64e6d5",
+    "Días de Lactancia Acumulada": "0bedbc412f",
     "Sueldo con Reducción de Jornada": "31b30b0b5f",
     "Descansos por Guardias y Actividades": "c6a4eb004c",
     "¿Hasta Cuándo Tiene el Jefe para Contestar?": "043eea297b",
     "Vacaciones y Asuntos Particulares Proporcionales": "1b3dee4810",
-    "Excedencia por Cuidado de Familiares": "54ad6b77d8"
+    "Excedencia por Cuidado de Familiares": "9303239d4c"
    }
   },
   {
@@ -365,7 +365,7 @@
    "nombre": "¿QUÉ ME CORRESPONDE?",
    "tipo": "seccion",
    "id": "pantalla_quien",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
     "fecha": "28/12/2026",
     "version": "v85",
@@ -380,7 +380,7 @@
    "nombre": "MODELOS DE SOLICITUD",
    "tipo": "seccion",
    "id": "pantalla_modelos",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
     "fecha": "28/12/2026",
     "version": "v85",
@@ -395,7 +395,7 @@
    "nombre": "GLOSARIO DE SIGLAS",
    "tipo": "seccion",
    "id": "pantalla_glosario",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
     "fecha": "28/12/2026",
     "version": "v85",
@@ -410,7 +410,7 @@
    "nombre": "TEXTO DE LAS NORMAS",
    "tipo": "seccion",
    "id": "pantalla_normas",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
     "fecha": "28/12/2026",
     "version": "v88",
@@ -425,14 +425,14 @@
    "nombre": "MARCO NORMATIVO Y AVISO LEGAL",
    "tipo": "seccion",
    "id": "pantalla_legal",
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v88",
-    "que": "Correo y teléfono de la OMI comparados con la guía; lista de normas leída, sin abrir las que no están en la app"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
-    "(principio)": "fecbbf9085"
+    "(principio)": "383b38a2af"
    }
   },
   {
@@ -466,19 +466,20 @@
     "irACalcSueldo",
     "leerFecha",
     "sumarDias",
-    "sumarAnios"
+    "sumarAnios",
+    "semanasAmpliacion"
    ],
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v88",
-    "que": "Reglas y textos comparados con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
-    "filaResultado": "70f9b78cdd",
-    "calcFamiliar": "dfd3e63e89",
-    "calcNacimiento": "2b027ef256",
-    "calcLactancia": "d421922f29",
+    "filaResultado": "a24241888a",
+    "calcFamiliar": "55c257c02f",
+    "calcNacimiento": "2a51a8c645",
+    "calcLactancia": "f6b01eb19e",
     "TIPOS_DESCANSO": "6311a07c3c",
     "calcDescansos": "c6c1b285d8",
     "calcSueldo": "3d0fec358e",
@@ -492,7 +493,7 @@
     "siguienteLaborable": "200bbac498",
     "calcularYGuardarDias": "8dc55fe49c",
     "recordatorioEnero": "41a044c8ba",
-    "pasarALactancia": "12240bf30c",
+    "pasarALactancia": "10fe2c1888",
     "esFinDeSemana": "9116242c59",
     "TOPE_ANUAL": "4e9359f2c7",
     "anadirDescanso": "69e8fa973d",
@@ -501,7 +502,8 @@
     "irACalcSueldo": "f1ec8df9fc",
     "leerFecha": "6ea6b1d17f",
     "sumarDias": "f32eb3b941",
-    "sumarAnios": "d0318aecac"
+    "sumarAnios": "d0318aecac",
+    "semanasAmpliacion": "e77dd8d1ba"
    }
   },
   {
@@ -513,16 +515,16 @@
     "QM_NOMBRES",
     "calcQuien"
    ],
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v85",
-    "que": "Reglas y textos comparados con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
     "QM_SIT": "21270f505d",
     "QM_NOMBRES": "a6257ee392",
-    "calcQuien": "1f608a4dce"
+    "calcQuien": "d168416f79"
    }
   },
   {
@@ -533,14 +535,14 @@
     "MS_TIPOS",
     "generarSolicitud"
    ],
-   "contra": "Normas y guía de noviembre de 2026",
+   "contra": "Normas y guía de diciembre de 2026",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v86",
-    "que": "Reglas y textos comparados con las normas y la guía"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Lo que cambia con la guía de diciembre (criterio DIGENPER 17/12/2026), comparado con la guía; el resto no cambia"
    },
    "huella": {
-    "MS_TIPOS": "6bcef189ec",
+    "MS_TIPOS": "9100d63b2d",
     "generarSolicitud": "cb4ec7193b"
    }
   },
@@ -550,21 +552,17 @@
    "tipo": "js+bloque",
    "id": "avisoRdl",
    "nombres": [
-    "AVISO_RDL",
-    "MILITARES_RDL",
-    "notaRdl"
+    "AVISO_RDL"
    ],
-   "contra": "BOE (RDL 42/2026 y convalidación)",
+   "contra": "Guía de diciembre de 2026 y BOE",
    "revisado": {
-    "fecha": "28/12/2026",
-    "version": "v87",
-    "que": "Comparado con el BOE"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Comparado con la guía de diciembre de 2026"
    },
    "huella": {
-    "desplegable": "816214b697",
-    "AVISO_RDL": "38b5d2a5c5",
-    "MILITARES_RDL": "1e9220969b",
-    "notaRdl": "0a7edf7e2b"
+    "desplegable": "82630f8974",
+    "AVISO_RDL": "b0c8f087f5"
    }
   },
   {
@@ -756,11 +754,11 @@
    "nombre": "Texto: Criterios de la Dirección General de Personal (DIGENPER)",
    "tipo": "norma",
    "id": "crit",
-   "contra": "Guía oficial de noviembre de 2026",
+   "contra": "Guía oficial de diciembre de 2026",
    "revisado": {
-    "fecha": "23/12/2026",
-    "version": "v83",
-    "que": "Copiado de la guía oficial: no se ha visto el escrito original"
+    "fecha": "02/01/2027",
+    "version": "v91",
+    "que": "Criterio del 17/12/2026 copiado de la guía de diciembre; los otros nueve no cambian. No se ha visto el escrito original"
    },
    "huella": {
     "c180525": "0ac1aa2422",
@@ -771,7 +769,8 @@
     "c210223": "1d0a44ecd4",
     "c240718": "2ce45f13e1",
     "c241218": "6cc4390606",
-    "c260708": "d3afb2b3eb"
+    "c260708": "d3afb2b3eb",
+    "c261217": "f527d815d7"
    }
   },
   {

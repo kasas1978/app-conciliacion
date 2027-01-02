@@ -53,7 +53,7 @@ siguen funcionando.
 - Descansos por guardia «on call» activada: 7.c y 8.b, no 8.c (la tabla del Anexo I tiene una errata).
 - Son «asuntos particulares»; «asuntos propios» es solo la licencia sin sueldo.
 - Buscador: para afinar, añade sinónimos o `data-keywords`; no toques los puntos.
-- Aviso del RDL 42/2026: `AVISO_RDL`, el desplegable y `notaRdl()` van aparte. Revisa los tres cuando salga la orden de Defensa.
+- RDL 42/2026: ya se aplica a los militares (criterio DIGENPER 17/12/2026). Cuando cambie la Orden DEF/253/2015, revisa `AVISO_RDL`, el desplegable y las frases «aún no se ha modificado».
 - `leyes.json`: `om76` está también en la app Vacantes y `om51` en Compensación. Si cambian, actualiza las dos.
 - `.well-known/assetlinks.json` tiene la huella vacía a propósito (la app no está en Google Play). No inventes huellas ni copies las de Residencias.
 - Si cambia qué datos recoge la app, actualiza `privacidad.html`.
